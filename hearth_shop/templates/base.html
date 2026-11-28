@@ -213,6 +213,64 @@
                   </div>
                 </div>
               </form>
+              <script>
+                (function () {
+                  var mcContainer = document.getElementById("mc_embed_signup");
+                  if (!mcContainer) return;
+                
+                  var mcUrl = "https://s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js";
+                  var loaded = false;
+                  var loadingPromise = null;
+                  var pendingSubmitForm = null;
+                
+                  function loadMailchimpScript() {
+                    if (loaded) return Promise.resolve();
+                    if (loadingPromise) return loadingPromise;
+                  
+                    loadingPromise = new Promise(function (resolve, reject) {
+                      var script = document.createElement("script");
+                      script.src = mcUrl;
+                      script.async = true;
+                      script.onload = function () {
+                        loaded = true;
+                        resolve();
+                        if (pendingSubmitForm) {
+                          var formToSubmit = pendingSubmitForm;
+                          pendingSubmitForm = null;
+                          formToSubmit.submit();
+                        }
+                      };
+                      script.onerror = function () {
+                        loadingPromise = null;
+                        reject(new Error("Failed to load Mailchimp validation script"));
+                        if (pendingSubmitForm) {
+                          var fallbackForm = pendingSubmitForm;
+                          pendingSubmitForm = null;
+                          fallbackForm.submit();
+                        }
+                      };
+                      document.body.appendChild(script);
+                    });
+                  
+                    return loadingPromise;
+                  }
+                
+                  ["focusin", "pointerdown", "keydown"].forEach(function (eventName) {
+                    mcContainer.addEventListener(eventName, function () {
+                      loadMailchimpScript();
+                    }, { once: true, passive: true });
+                  });
+                
+                  mcContainer.addEventListener("submit", function (event) {
+                    if (loaded) return;
+                    var form = event.target.closest("form");
+                    if (!form) return;
+                    event.preventDefault();
+                    pendingSubmitForm = form;
+                    loadMailchimpScript();
+                  });
+                })();
+              </script>
             </div>
             <script src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
             <script>
