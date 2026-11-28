@@ -81,27 +81,27 @@
       {% endif %}
     </ul>
 
-    <ul class="nav-group">  
-       <li class="nav-item">
+    <ul class="nav-group">
+      <li class="nav-item">
         <form action="{% url 'custom_set_language' %}" method="post" id="language-form" class="language-form">
-            {% csrf_token %}
-    
-            <input type="hidden" name="next" value="{{ request.get_full_path }}">
-
-            <label for="language-select" class="visually-hidden">
-              {% trans "Select Language" %}
-            </label>
-
-            <select name="language" class="nav-control" id="language-select" onchange="this.form.submit()">
-              {% get_current_language as CURRENT_LANG %}
-              {% get_available_languages as LANGUAGES %}
-
-              {% for lang, lang_name in LANGUAGES %}
-                <option value="{{ lang }}" {% if lang|lower == CURRENT_LANG|lower %}selected{% endif %}>
-                  {{ lang_name }}
-                </option>
-              {% endfor %}
-            <select>
+          {% csrf_token %}
+        
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        
+          <label for="language-select" class="visually-hidden">
+            {% trans "Select Language" %}
+          </label>
+        
+          <select name="language" class="nav-control" id="language-select" onchange="this.form.submit()">
+            {% get_current_language as CURRENT_LANG %}
+            {% get_available_languages as LANGUAGES %}
+          
+            {% for lang, lang_name in LANGUAGES %}
+              <option value="{{ lang }}" {% if lang|lower == CURRENT_LANG|lower %}selected{% endif %}>
+                {{ lang_name }}
+              </option>
+            {% endfor %}
+          </select>
         </form>
       </li>
     </ul>
