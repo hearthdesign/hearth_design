@@ -25,12 +25,14 @@ The platform includes artwork browsing, theme-based filtering, shopping cart fun
 - [Neon DB Storage Setup](#neon-db-storage-setup)
 - [Stripe Setup](#stripe-setup)
 - [Heroku Deployment](#heroku-deployment)
+- [Deployment](#deployment)
 - [Internationalization](#internationalization)
 - [Manual Testing](#manual-testing)
 - [Automated Testing](#automated-testing)
 - [Validation Testing](#validation-testing)
+- [Lighthouse Performance](#lighthouse-performance)
 - [PEP8 tested with Ruff (`charliermarsh.ruff`) extension](#pep8-tested-with-ruff-charliermarshruff-extension)
-- [Project Documentation](#project-documentation)
+- [Additional Project Documentation](#project-documentation)
 - [License](#license)
 
 ---
@@ -753,12 +755,8 @@ Create a `.env` file:
 SECRET_KEY=your_django_secret
 DEBUG=True
 
-## Database
-DB_NAME=postgres
-DB_USER=your_db_user
-DB_PASSWORD=your_db_password
-DB_HOST=db.<project>.supabase.co
-DB_PORT=5432
+## PostgreSQL / Neon DB
+DATABASE_URL=postgresql://<user>:<password>@<neon-hostname>/<dbname>?sslmode=require
 
 ## Cloudinary
 CLOUDINARY_CLOUD_NAME=your_cloud_name
@@ -768,6 +766,7 @@ CLOUDINARY_API_SECRET=your_api_secret
 ## Stripe
 STRIPE_SECRET_KEY=sk_test_xxx
 STRIPE_PUBLISHABLE_KEY=pk_test_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx
 ```
 ---
 
@@ -817,7 +816,8 @@ Cloudinary handles:
 
 ## NEON-DB Storage Setup
 
-NEON-DB is used for document and backup storage.
+Neon DB & django-storages: 
+Provides the production PostgreSQL database (DATABASE_URL) and storage/document handling via django-storages and custom storage modules (storage_cloudinary.py, storage_backups.py).
 
 1. Go to NEON-DB Dashboard 
 
@@ -906,17 +906,41 @@ heroku open
 
 ---
 
+## Deployment
+
+### Complete these checks before or right after deploying to Heroku:
+
+  1. Compile Translation Catalogs: Run python manage.py compilemessages so .mo files match updated .po catalogs under shop/locale/.
+
+  2. Run Django Security & System Checks: Run python manage.py check and python manage.py check --deploy with production environment variables active (DEBUG=False, a strong SECRET_KEY, and HTTPS redirect/cookie flags configured).
+
+  3. Verify STRIPE_WEBHOOK_SECRET: Confirm STRIPE_WEBHOOK_SECRET is set in Heroku Config Vars (heroku config:get STRIPE_WEBHOOK_SECRET) and verified against request.body and HTTP_STRIPE_SIGNATURE in your webhook handler.
+
+  4. Collect Static Files: Run python manage.py collectstatic --noinput so WhiteNoise updates hashed asset filenames (logo.<hash>.avif, the_world.<hash>.avif, style.<hash>.css).
+
+---
+
 ## Internationalization
 
-The application supports multiple languages using Django's built-in translation framework.
+HEARTH Shop uses Django's internationalization framework (USE_I18N = True) across 8 supported locales (en, es, de, fr, it, ja, pt, zh-Hans) with native language labels in the navigation bar.
 
 ### In the Templates 
-Translations are implemented using:
+- Translations are implemented using:
 
 ```django
 {% trans %}
 {% blocktrans %}
 ```
+normalizing language codes with |lower so switching between /en/ and /zh-hans/ keeps active and selectable states accurate.
+
+- Redirect Safety: custom_set_language in shop/views.py parses target URLs with urlsplit and normalizes locale prefixes cleanly.
+
+- Catalog Commands:
+  ```PowerShell
+  python manage.py makemessages -l zh_Hans --ignore="hvenv/*" --ignore="staticfiles/*"
+  python manage.py compilemessages
+  ```
+
 
 ### Configure languages in settings.py:
 
@@ -1041,7 +1065,7 @@ The most complex function has a cyclomatic complexity value of 6 while the media
 
 ---
 
-## Lighthouse
+## Lighthouse Performance
 
 ![alt text](docs\readme\image.png)
 
@@ -1138,6 +1162,25 @@ Passed audits (8)
 - Image elements have [alt] attributes
 - Document has a valid hreflang
 
+Latest production Lighthouse audit on 
+[https://hearth-design-044ecd91e469.herokuapp.com/en/](https://hearth-design-044ecd91e469.herokuapp.com/en/) (emulated mobile Slow 4G):
+
+Performance: 98
+
+Accessibility: 100
+
+Best Practices: 100
+
+SEO: 100
+
+Core Metrics: FCP 1.2 s, LCP 2.2 s, TBT 0 ms, CLS 0, Speed Index 1.4 s, TTFB ~120 ms
+
+Remaining optimization targets:
+
+Resize logo.avif to match its displayed size (~412x180, or up to 824x360 for retina) and re-compress the_world.avif to capture the ~49 KiB image savings, then run collectstatic and redeploy.
+
+Lazy-load mc-validate.js on newsletter form interaction/submit so the ~140 KiB script does not load during initial page render.
+
 ---
 
 ### HTTPS Testing
@@ -1225,7 +1268,7 @@ All checks passed!
 
 ---
 
-## Project Documentation
+## Additional Project Documentation
 
 Additional documentation is available in the `docs/` directory:
 

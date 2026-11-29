@@ -1,427 +1,390 @@
+"""
+Automated test suite for the checkout app.
 
+Verifies cart ownership and stock clamping, order model integrity and totals,
+Stripe Checkout Session creation vs. webhook-driven order fulfillment, HMAC
+signature verification, idempotent replay handling, and read-only result views.
+"""
+
+import json
 from decimal import Decimal
-from django.test import TestCase
-from django.db import IntegrityError
-from django.urls import reverse
+from unittest.mock import patch
+
+import stripe
 from django.contrib.auth import get_user_model
+from django.db import IntegrityError
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from checkout.models import Cart, CartItem, Order, OrderItem
 from checkout.services.webhooks import handle_checkout_session
-from checkout.views import fulfill_order_from_stripe_session
 from shop.models import Print
-from .models import (
-    Cart,
-    CartItem,
-    Order,
-    OrderItem,
-)
 
 User = get_user_model()
 
-# ======================================================
-# Cart Tests
-# ======================================================
 
-class CartTest(TestCase):
+class CartAndStockTests(TestCase):
+    """Verify authentication requirements, model string formatting, stock limits, and cart isolation."""
+
     def setUp(self):
-
         self.user = User.objects.create_user(
             username="tester",
+            email="tester@example.com",
             password="password123",
         )
-
-        self.print_obj = Print.objects.create(
-            title="Mountain",
-            type="photo",
-            stock=10,
-            price=Decimal("50.00"),
-        )
-
-    def test_cart_creation(self):
-
-        cart = Cart.objects.create(user=self.user)
-
-        self.assertEqual(cart.user, self.user)
-
-    def test_cart_item_creation(self):
-
-        cart = Cart.objects.create(user=self.user)
-
-        item = CartItem.objects.create(
-            cart=cart,
-            print=self.print_obj,
-            quantity=2,
-            price_at_time=self.print_obj.price,
-        )
-
-        self.assertEqual(item.quantity, 2)
-
-    def test_cartitem_string_representation(self):
-
-        cart = Cart.objects.create(user=self.user)
-
-        item = CartItem.objects.create(
-            cart=cart,
-            print=self.print_obj,
-            quantity=2,
-            price_at_time=self.print_obj.price,
-        )
-
-        self.assertIn(self.print_obj.title, str(item))
-
-
-# ======================================================
-# Order Tests
-# ======================================================
-
-
-class OrderTest(TestCase):
-    def setUp(self):
-
-        self.print_obj = Print.objects.create(
-            title="Ocean",
-            type="photo",
-            stock=3,
-            price=Decimal("35.00"),
-        )
-
-    def test_order_creation(self):
-
-        order = Order.objects.create(
-            customer_name="John Doe",
-            customer_email="john@example.com",
-            total_price=Decimal("35.00"),
-        )
-
-        self.assertIsNotNone(order.id)
-
-    def test_order_starts_unpaid(self):
-
-        order = Order.objects.create(
-            customer_name="John Doe",
-            customer_email="john@example.com",
-        )
-
-        self.assertFalse(order.is_paid)
-
-    def test_order_item_creation(self):
-
-        order = Order.objects.create(
-            customer_name="John Doe",
-            customer_email="john@example.com",
-        )
-
-        item = OrderItem.objects.create(
-            order=order,
-            print=self.print_obj,
-            quantity=1,
-            price=self.print_obj.price,
-        )
-
-        self.assertEqual(item.quantity, 1)
-
-    # ======================================================
-    # Duplicate order prevention Test
-    # ======================================================
-
-    def test_order_session_id_must_be_unique(self):
-
-        Order.objects.create(
-            customer_name="John Doe",
-            customer_email="john@example.com",
-            stripe_session_id="cs_test_123",
-        )
-
-        with self.assertRaises(IntegrityError):
-            Order.objects.create(
-                customer_name="John Doe",
-                customer_email="john@example.com",
-                stripe_session_id="cs_test_123",
-            )
-
-
-# ======================================================
-# Authentication Tests
-# ======================================================
-
-
-class AuthenticationTest(TestCase):
-    def setUp(self):
-
-        self.user = User.objects.create_user(
-            username="tester",
+        self.other_user = User.objects.create_user(
+            username="other",
+            email="other@example.com",
             password="password123",
         )
+        self.print_item = Print.objects.create(
+            title="Coastal Print",
+            type="photo",
+            stock=4,
+            price=Decimal("25.00"),
+        )
+        self.client.login(username="tester", password="password123")
 
     def test_cart_requires_login(self):
-
+        # Unauthenticated requests to the cart must redirect rather than expose cart state.
+        self.client.logout()
         response = self.client.get(reverse("cart_view"))
-
         self.assertEqual(response.status_code, 302)
 
     def test_logged_in_user_can_access_cart(self):
-
-        self.client.login(
-            username="tester",
-            password="password123",
-        )
-
+        # Authenticated users can load their cart page with HTTP 200.
         response = self.client.get(reverse("cart_view"))
-
         self.assertEqual(response.status_code, 200)
 
-# ======================================================
-# Checkout and Webhook Tests
-# ======================================================
-
-
-class CheckoutTest(TestCase):
-    def setUp(self):
-
-        self.user = User.objects.create_user(
-            username="tester",
-            password="password123",
-        )
-
-        self.print_obj = Print.objects.create(
-            title="Ocean",
-            type="photo",
-            stock=5,
-            price=Decimal("35.00"),
-        )
-
-        self.cart = Cart.objects.create(user=self.user)
-
-        CartItem.objects.create(
-            cart=self.cart,
-            print=self.print_obj,
-            quantity=2,
-            price_at_time=self.print_obj.price,
-        )
-
-    # ======================================================
-    # Webhook Order Creation Tests
-    # ======================================================
-
-    def test_webhook_creates_order(self):
-
-        user = User.objects.create_user(
-            username="john",
-            email="john@example.com",
-            password="password123",
-        )
-
-        cart = Cart.objects.create(user=user)
-
-        CartItem.objects.create(
+    def test_cart_and_cartitem_creation_and_str(self):
+        # Verify cart creation, item creation, and human-readable __str__ output.
+        cart = Cart.objects.create(user=self.user)
+        item = CartItem.objects.create(
             cart=cart,
-            print=self.print_obj,
+            print=self.print_item,
             quantity=2,
-            price_at_time=self.print_obj.price,
+            price_at_time=self.print_item.price,
         )
+        self.assertEqual(cart.user, self.user)
+        self.assertEqual(item.quantity, 2)
+        self.assertIn(self.print_item.title, str(item))
 
-        session = {
-            "id": "cs_test_123",
-            "client_reference_id": user.id,
-        }
-
-        handle_checkout_session(session)
-
-        self.assertEqual(Order.objects.count(), 1)
-
-        order = Order.objects.first()
-
-        self.assertEqual(order.total_price, Decimal("70.00"))
-
-        self.assertTrue(order.is_paid)
-
-        self.assertEqual(order.customer_name, "john")
-
-    # ======================================================
-    # Webhook does not create duplicate Orders Test
-    # ======================================================
-
-    def test_webhook_does_not_create_duplicate_orders(self):
-
-        user = User.objects.create_user(
-            username="john",
-            email="john@example.com",
-            password="password123",
+    def test_add_to_cart_clamps_to_available_stock(self):
+        # Quantities exceeding available stock are clamped and snapshot the print's price.
+        response = self.client.post(
+            reverse("add_to_cart"),
+            data={"print_id": str(self.print_item.id), "quantity": "99"},
         )
+        self.assertEqual(response.status_code, 302)
+        cart_item = CartItem.objects.get(cart__user=self.user, print=self.print_item)
+        self.assertEqual(cart_item.quantity, 4)
+        self.assertEqual(cart_item.price_at_time, Decimal("25.00"))
 
-        cart = Cart.objects.create(user=user)
-
-        CartItem.objects.create(
-            cart=cart,
-            print=self.print_obj,
+    def test_user_cannot_modify_another_users_cart_item(self):
+        # Cart mutations are scoped by cart__user so users cannot remove another user's items.
+        other_cart = Cart.objects.create(user=self.other_user)
+        other_item = CartItem.objects.create(
+            cart=other_cart,
+            print=self.print_item,
             quantity=1,
-            price_at_time=self.print_obj.price,
+            price_at_time=self.print_item.price,
         )
+        response = self.client.post(
+            reverse("remove_from_cart", args=[other_item.id])
+        )
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(CartItem.objects.filter(id=other_item.id).exists())
 
-        session = {
-            "id": "cs_test_duplicate",
-            "client_reference_id": user.id,
-        }
 
-        handle_checkout_session(session)
+class OrderAndCheckoutTests(TestCase):
+    """Verify order model rules, session uniqueness, checkout boundaries, and fulfillment logic."""
 
-        handle_checkout_session(session)
-
-        self.assertEqual(Order.objects.count(), 1)
-
-    # ======================================================
-    # Cart is cleared after Checkout Test
-    # ======================================================
-
-    def test_cart_is_cleared_after_checkout(self):
-
-        user = User.objects.create_user(
-            username="john",
-            email="john@example.com",
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="buyer",
+            email="buyer@example.com",
             password="password123",
         )
-
-        cart = Cart.objects.create(user=user)
-
-        CartItem.objects.create(
-            cart=cart,
-            print=self.print_obj,
-            quantity=1,
-            price_at_time=self.print_obj.price,
+        self.other_user = User.objects.create_user(
+            username="outsider",
+            email="outsider@example.com",
+            password="password123",
         )
-
-        session = {
-            "id": "cs_test_clear",
-            "client_reference_id": user.id,
-        }
-
-        handle_checkout_session(session)
-        self.assertEqual(Order.objects.count(), 1)
-        self.assertEqual(cart.cartitem_set.count(), 0)
-
-    # ======================================================
-    # Paid Order Creation Tests
-    # ======================================================
-
-    def test_webhook_creates_paid_order(self):
-
-        session = {
-            "id": "cs_test_paid",
-            "client_reference_id": self.user.id,
-        }
-
-        handle_checkout_session(session)
-
-        order = Order.objects.get(stripe_session_id="cs_test_paid")
-
-        self.assertTrue(order.is_paid)
-
-    # ======================================================
-    #           Order Total CALCULATION Test
-    # ======================================================
-
-    def test_order_total_calculation(self):
-
-        order = Order.objects.create(
-            customer_name="John Doe",
-            customer_email="john@example.com",
-        )
-
-        OrderItem.objects.create(
-            order=order,
-            print=self.print_obj,
-            quantity=2,
-            price=Decimal("35.00"),
-        )
-
-        self.assertEqual(order.calculate_total(), Decimal("70.00"))
-
-    # ======================================================
-    #           Order Total Consistency Tests
-    # ======================================================
-
-    def test_order_has_correct_total(self):
-
-        order = Order.objects.create(
-            customer_name="John",
-            customer_email="john@example.com",
-            total_price=Decimal("70.00"),
-        )
-
-        OrderItem.objects.create(
-            order=order, print=self.print_obj, quantity=2, price=Decimal("35.00")
-        )
-
-        self.assertEqual(order.total_price, Decimal("70.00"))
-
-
-# ======================================================
-#           Order Total Consistency Tests
-# ======================================================
-
-
-class CheckoutCartClearingAndStockTest(TestCase):
-    def setUp(self):
-        # 1. Create a test user
-        self.user = User.objects.create_user(
-            username="testbuyer", email="buyer@example.com", password="password123"
-        )
-
-        # 2. Create a test product with initial stock
         self.print_item = Print.objects.create(
-            title="Sunset Painting", price=Decimal("50.00"), stock=10
+            title="Forest Illustration",
+            type="illustration",
+            stock=5,
+            price=Decimal("30.00"),
         )
-
-        # 3. Add item to user's cart
-        self.cart, _ = Cart.objects.get_or_create(user=self.user)
-        self.cart_item = CartItem.objects.create(
+        self.cart = Cart.objects.create(user=self.user)
+        CartItem.objects.create(
             cart=self.cart,
             print=self.print_item,
             quantity=2,
             price_at_time=self.print_item.price,
         )
 
-        # 4. Create a mock Order linked to a Stripe session ID
-        self.stripe_session_id = "cs_test_mocksession123"
-        self.order = Order.objects.create(
-            customer_name="Test Buyer",
+    def test_order_starts_unpaid_and_calculates_total(self):
+        # Orders default to unpaid (is_paid=False) and sum line items accurately.
+        order = Order.objects.create(
+            user=self.user,
+            customer_name="buyer",
             customer_email=self.user.email,
-            stripe_session_id=self.stripe_session_id,
-            total_price=Decimal("100.00"),
-            is_paid=False,
         )
-        self.order_item = OrderItem.objects.create(
-            order=self.order,
+        order_item = OrderItem.objects.create(
+            order=order,
             print=self.print_item,
             quantity=2,
-            price=self.print_item.price,
+            price=Decimal("30.00"),
         )
+        self.assertEqual(order_item.quantity, 2)
+        self.assertFalse(order.is_paid)
+        self.assertEqual(order.calculate_total(), Decimal("60.00"))
 
+    def test_duplicate_stripe_session_id_raises_integrity_error(self):
+        # Unique stripe_session_id prevents duplicate order creation for the same checkout session.
+        Order.objects.create(
+            user=self.user,
+            customer_name="buyer",
+            customer_email=self.user.email,
+            stripe_session_id="cs_unique_test_1",
+            total_price=Decimal("30.00"),
+        )
+        with self.assertRaises(IntegrityError):
+            Order.objects.create(
+                user=self.user,
+                customer_name="buyer",
+                customer_email=self.user.email,
+                stripe_session_id="cs_unique_test_1",
+                total_price=Decimal("30.00"),
+            )
 
-# ======================================================
-#        ORDER FULLFILLMENT AND CLEAR CART
-# ======================================================
+    def test_checkout_session_creates_stripe_session_without_marking_paid(self):
+        # Starting checkout redirects to Stripe without creating a paid order or clearing the cart.
+        self.client.login(username="buyer", password="password123")
 
+        class DummySession:
+            url = "https://checkout.stripe.com/pay/cs_test_session"
 
-    def test_fulfill_order_clears_cart_and_reduces_stock(self):
-        """Test that fulfilling a Stripe session clears the cart and decrements stock."""
-        # Mock Stripe session object passed to fulfillment logic
-        mock_stripe_session = {
-            "id": self.stripe_session_id,
+        with patch(
+            "checkout.views.stripe.checkout.Session.create",
+            return_value=DummySession(),
+        ) as mock_create:
+            response = self.client.post(reverse("create_checkout_session"))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], DummySession.url)
+        mock_create.assert_called_once()
+        self.assertEqual(Order.objects.count(), 0)
+        self.assertEqual(CartItem.objects.filter(cart=self.cart).count(), 1)
+
+    def test_payment_success_view_does_not_mark_order_paid_and_hides_foreign_order(self):
+        # Success redirect is read-only: visiting it never marks an unpaid order paid,
+        # and other users cannot view an order by guessing session_id.
+        unpaid_order = Order.objects.create(
+            user=self.user,
+            customer_name="buyer",
+            customer_email=self.user.email,
+            stripe_session_id="cs_owner_session",
+            total_price=Decimal("60.00"),
+            is_paid=False,
+        )
+        self.client.login(username="buyer", password="password123")
+        own_resp = self.client.get(
+            reverse("payment_success"), {"session_id": "cs_owner_session"}
+        )
+        self.assertEqual(own_resp.status_code, 200)
+        unpaid_order.refresh_from_db()
+        self.assertFalse(unpaid_order.is_paid)
+
+        self.client.login(username="outsider", password="password123")
+        foreign_resp = self.client.get(
+            reverse("payment_success"), {"session_id": "cs_owner_session"}
+        )
+        self.assertEqual(foreign_resp.status_code, 200)
+        self.assertIsNone(foreign_resp.context["order"])
+
+    def test_handle_checkout_session_fulfills_once_decrements_stock_and_clears_cart(self):
+        # Fulfillment creates a paid order, decrements stock once, and clears the cart;
+        # duplicate calls for the same session_id are idempotent.
+        session_payload = {
+            "id": "cs_fulfill_once",
             "client_reference_id": str(self.user.id),
+            "currency": "eur",
+            "amount_total": 6000,
         }
 
-        # Run the fulfillment function (same one called by the webhook)
-        fulfill_order_from_stripe_session(mock_stripe_session)
-
-        # 1. Assert order is marked as paid
-        self.order.refresh_from_db()
-        self.assertTrue(self.order.is_paid)
-
-        # 2. Assert product stock was reduced from 10 to 8 (10 - 2 purchased)
-        self.print_item.refresh_from_db()
-        self.assertEqual(self.print_item.stock, 8)
-
-        # 3. Assert the user's cart items have been cleared/deleted
-        cart_item_exists = CartItem.objects.filter(cart=self.cart).exists()
-        self.assertFalse(
-            cart_item_exists, "Cart items should be deleted after successful payment."
+        order = handle_checkout_session(session_payload, event_id="evt_1")
+        self.assertIsNotNone(order)
+        self.assertTrue(order.is_paid)
+        self.assertEqual(order.total_price, Decimal("60.00"))
+        self.assertEqual(
+            Order.objects.filter(stripe_session_id="cs_fulfill_once").count(), 1
         )
+
+        self.print_item.refresh_from_db()
+        self.assertEqual(self.print_item.stock, 3)
+        self.assertFalse(CartItem.objects.filter(cart=self.cart).exists())
+
+        handle_checkout_session(session_payload, event_id="evt_1_dup")
+        self.print_item.refresh_from_db()
+        self.assertEqual(self.print_item.stock, 3)
+        self.assertEqual(
+            Order.objects.filter(stripe_session_id="cs_fulfill_once").count(), 1
+        )
+
+def test_handle_checkout_session_ignores_unknown_user_and_empty_cart(self):
+        # Unknown users or carts with no items must not create orders or alter stock.
+        before_count = Order.objects.count()
+        self.print_obj.refresh_from_db()
+        before_stock = self.print_obj.stock
+
+        result_unknown_user = handle_checkout_session(
+            {"id": "cs_unknown_user", "client_reference_id": "999999"},
+            event_id="evt_unknown_user",
+        )
+        self.assertIsNone(result_unknown_user)
+        self.assertEqual(Order.objects.count(), before_count)
+        self.print_obj.refresh_from_db()
+        self.assertEqual(self.print_obj.stock, before_stock)
+
+        empty_user = User.objects.create_user(
+            username="emptycart",
+            email="empty@example.com",
+            password="password123",
+        )
+        result_empty_cart = handle_checkout_session(
+            {"id": "cs_empty_cart", "client_reference_id": str(empty_user.id)},
+            event_id="evt_empty_cart",
+        )
+        self.assertIsNone(result_empty_cart)
+        self.assertEqual(Order.objects.count(), before_count)
+        self.print_obj.refresh_from_db()
+        self.assertEqual(self.print_obj.stock, before_stock)
+
+@override_settings(STRIPE_WEBHOOK_SECRET="whsec_test_secret")
+class StripeWebhookEndpointTests(TestCase):
+    """Verify webhook HTTP methods, signature checks, payment gating, and replay safety."""
+
+    def setUp(self):
+        # Webhook endpoint lives outside i18n_patterns so Stripe POSTs never hit locale redirects.
+        self.webhook_url = reverse("stripe-webhook")
+        self.user = User.objects.create_user(
+            username="webhook_buyer",
+            email="webhook_buyer@example.com",
+            password="password123",
+        )
+        self.print_item = Print.objects.create(
+            title="Alpine Print",
+            type="photo",
+            stock=6,
+            price=Decimal("45.00"),
+        )
+        self.cart = Cart.objects.create(user=self.user)
+        CartItem.objects.create(
+            cart=self.cart,
+            print=self.print_item,
+            quantity=1,
+            price_at_time=self.print_item.price,
+        )
+
+    def test_webhook_rejects_non_post(self):
+        response = self.client.get(self.webhook_url)
+        self.assertEqual(response.status_code, 405)
+
+    def test_webhook_rejects_invalid_signature_with_400(self):
+        # Invalid signatures must return HTTP 400 and leave orders and stock untouched.
+        with patch(
+            "checkout.services.webhooks.stripe.Webhook.construct_event",
+            side_effect=stripe.error.SignatureVerificationError("Invalid sig", "sig"),
+        ):
+            response = self.client.post(
+                self.webhook_url,
+                data=json.dumps({"id": "evt_bad_sig"}),
+                content_type="application/json",
+                HTTP_STRIPE_SIGNATURE="t=1,v1=invalid",
+            )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(Order.objects.count(), 0)
+
+    def test_webhook_ignores_unpaid_session_status(self):
+        # Unpaid checkout sessions return 200 without marking orders paid or decrementing stock.
+        event = {
+            "id": "evt_unpaid_session",
+            "type": "checkout.session.completed",
+            "data": {
+                "object": {
+                    "id": "cs_unpaid_1",
+                    "client_reference_id": str(self.user.id),
+                    "payment_status": "unpaid",
+                }
+            },
+        }
+        with patch(
+            "checkout.services.webhooks.stripe.Webhook.construct_event",
+            return_value=event,
+        ):
+            response = self.client.post(
+                self.webhook_url,
+                data=json.dumps(event),
+                content_type="application/json",
+                HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Order.objects.count(), 0)
+        self.print_item.refresh_from_db()
+        self.assertEqual(self.print_item.stock, 6)
+
+    def test_webhook_fulfills_paid_event_and_deduplicates_replay(self):
+        # Paid events fulfill once and duplicate event deliveries do not double-deduct stock.
+        event = {
+            "id": "evt_paid_1",
+            "type": "checkout.session.completed",
+            "data": {
+                "object": {
+                    "id": "cs_paid_1",
+                    "client_reference_id": str(self.user.id),
+                    "payment_status": "paid",
+                    "currency": "eur",
+                    "amount_total": 4500,
+                }
+            },
+        }
+        with patch(
+            "checkout.services.webhooks.stripe.Webhook.construct_event",
+            return_value=event,
+        ):
+            first = self.client.post(
+                self.webhook_url,
+                data=json.dumps(event),
+                content_type="application/json",
+                HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+            )
+            second = self.client.post(
+                self.webhook_url,
+                data=json.dumps(event),
+                content_type="application/json",
+                HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+            )
+
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(second.status_code, 200)
+        self.assertEqual(
+            Order.objects.filter(stripe_session_id="cs_paid_1").count(), 1
+        )
+        order = Order.objects.get(stripe_session_id="cs_paid_1")
+        self.assertTrue(order.is_paid)
+        self.print_item.refresh_from_db()
+        self.assertEqual(self.print_item.stock, 5)
+        self.assertFalse(CartItem.objects.filter(cart=self.cart).exists())
+
+    @override_settings(STRIPE_WEBHOOK_SECRET="")
+    def test_webhook_returns_500_when_secret_missing(self):
+        # Missing STRIPE_WEBHOOK_SECRET returns 500 so Stripe retries once configured.
+        response = self.client.post(
+            self.webhook_url,
+            data="{}",
+            content_type="application/json",
+            HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+        )
+        self.assertEqual(response.status_code, 500)

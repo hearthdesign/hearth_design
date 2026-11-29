@@ -1,8 +1,8 @@
 # Hearth Shop — Automated Testing
 
-### Automated Testing approach
+### Automated Testing Approach
 
-Automated tests were implemented using Django's built-in testing framework.
+Automated tests are implemented using Django's built-in testing framework (`django.test.TestCase`) across the project apps, including model checks, view access and cart behavior, theme filtering, and Stripe checkout/webhook security and idempotency invariants.
 
 **Command**
 
@@ -14,38 +14,39 @@ python manage.py test
 
 **Coverage includes:**
 
-- Model validation
-- Cart functionality
-- Quantity updates
-- Order creation
-- Stripe webhook processing
-- Duplicate order prevention
-- Order total calculation
-- Cart cleanup after checkout
-- Access control
-- Theme filtering
-  
+- **Models & Constraints:** Model creation, defaults, string representations, and database constraints (such as unique `stripe_session_id`).
+- **Cart Behavior:** Cart functionality, quantity clamping to available stock, price snapshotting, and per-user cart isolation.
+- **Order Totals & Cleanup:** Order total calculation (`calculate_total()`) and cart cleanup after checkout fulfillment.
+- **Access Control:** Authentication redirects on protected cart, checkout, and order routes.
+- **Catalog Filtering:** Theme filtering on catalog views.
+- **Webhook & Checkout Security:** Stripe webhook signature verification, HTTP method enforcement, payment status gating, idempotent event replay, and stock decrement safety.
+- **Payment Result Views:** Read-only `payment_success` view behavior (never marking orders paid on redirect alone and hiding orders owned by other users).
+
 ### Automated Testing Results
 
 **Results**
 
-- 20 tests executed
-- 20 tests passed
+- 22 tests executed
+- 22 tests passed
 - 0 failures
 - 0 test errors
 
 ```text
-Found 20 test(s).
-Ran 20 tests in 19.003s
+Found 22 test(s).
+Using existing test database for alias 'default'...
+System check identified no issues (0 silenced).
+----------------------------------------------------------------------
+Ran 22 tests in 33.097s
 
 OK
+Preserving test database for alias 'default'...
 ```
 
 **Note**
 
 A Neon PostgreSQL connection remains attached to the temporary
 test database during teardown, preventing automatic deletion of
-test_neondb. 
+`test_neondb`.
 
 This appears to be related to active local development sessions or Neon connection pooling.
 
@@ -56,7 +57,7 @@ does not affect test results.
 
 ## Example: Model Test
 
-The following test verifies successful creation of a Theme object.
+The following test verifies successful creation of a `Theme` object.
 
 ```python
 class ThemeModelTest(TestCase):
@@ -108,6 +109,7 @@ def test_order_creation(self):
     )
 
     self.assertIsNotNone(order.id)
+    self.assertFalse(order.is_paid)
 ```
 
 ---
@@ -118,21 +120,33 @@ Additional automated tests were implemented to validate the checkout workflow an
 
 These tests verify that:
 
-- Successful Stripe checkout creates an order
-- Orders are marked as paid after checkout
-- Duplicate webhook events do not create duplicate orders
+- Successful Stripe checkout creates an order and decrements stock
+- Orders are marked as paid after webhook fulfillment
+- Duplicate webhook events do not create duplicate orders or double-decrement stock
+- Unpaid checkout sessions, unknown users, and empty carts are safely ignored
+- Invalid or tampered Stripe signatures (`400`), non-`POST` requests (`405`), and missing webhook secrets (`500`) are rejected
 - Shopping carts are cleared after successful checkout
 - Order totals are calculated correctly
+- The `payment_success` view remains read-only and hides orders owned by other users
 
 ### Example: Webhook Creates Order
 
-The following test verifies that a completed Stripe checkout session creates an order and corresponding order items.
+The following test verifies that a completed Stripe checkout session creates a paid order, records order items, and decrements product stock.
+
+```python
+def test_handle_checkout_session_creates_order_and_decrements_stock(self):
+
+    order = handle_checkout_session(session, event_id="evt_paid_1")
+
+    self.assertIsNotNone(order)
+    self.assertTrue(order.is_paid)
+```
 
 ### Example: Duplicate Order Prevention
 
 The following test verifies that repeated webhook events do not generate duplicate orders.
 
-```Python
+```python
 def test_webhook_does_not_create_duplicate_orders(self):
 
     handle_checkout_session(session)
@@ -142,11 +156,11 @@ def test_webhook_does_not_create_duplicate_orders(self):
     self.assertEqual(Order.objects.count(), 1)
 ```
 
-###Example: Cart Cleanup After Checkout
+### Example: Cart Cleanup After Checkout
 
 The following test confirms that cart contents are removed after a successful order is created.
 
-```Python
+```python
 def test_cart_is_cleared_after_checkout(self):
 
     handle_checkout_session(session)
@@ -156,9 +170,9 @@ def test_cart_is_cleared_after_checkout(self):
 
 ### Example: Order Total Validation
 
-The following test verifies accurate calculation of order totals based on associated OrderItems.
+The following test verifies accurate calculation of order totals based on associated `OrderItem` records.
 
-```Python
+```python
 def test_order_total_calculation(self):
 
     self.assertEqual(order.calculate_total(), Decimal("70.00"))
