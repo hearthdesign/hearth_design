@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import stripe
 from django.contrib.auth import get_user_model
-from django.core.mail import mail
+from django.core import mail
 from django.db import IntegrityError
 from django.test import TestCase, override_settings
 from django.urls import reverse
