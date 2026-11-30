@@ -434,19 +434,19 @@ msgstr ""
 
 #: .\hearth_shop\settings.py:224
 msgid "English"
-msgstr "English"
+msgstr "Inglês"
 
 #: .\hearth_shop\settings.py:225
 msgid "Deutsch"
-msgstr "Deutsch"
+msgstr "Alemão"
 
 #: .\hearth_shop\settings.py:226
 msgid "Français"
-msgstr "Français"
+msgstr "Francês"
 
 #: .\hearth_shop\settings.py:227
 msgid "Español"
-msgstr "Español"
+msgstr "Espanhol"
 
 #: .\hearth_shop\settings.py:228
 msgid "Italiano"
@@ -458,11 +458,11 @@ msgstr "Português"
 
 #: .\hearth_shop\settings.py:230
 msgid "中文"
-msgstr "中文"
+msgstr "Chinês"
 
 #: .\hearth_shop\settings.py:231
 msgid "日本語"
-msgstr "日本語"
+msgstr "Japonês"
 
 #: .\hearth_shop\templates\base.html:10 .\hearth_shop\templates\base.html:28
 #: .\shop\templates\registration\delete_account.html:9
