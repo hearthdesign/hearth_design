@@ -101,7 +101,7 @@ def handle_checkout_session(session, event_id=None):
         # Create or fetch the unique Order for this stripe_session_id, then lock
         # the row with select_for_update() to serialize concurrent deliveries.
         try:
-            order, _created = Order.objects.get_or_create(
+            order, created = Order.objects.get_or_create(
                 stripe_session_id=session_id,
                 defaults={
                     "user": user,
@@ -113,6 +113,7 @@ def handle_checkout_session(session, event_id=None):
             )
         except IntegrityError:
             order = Order.objects.get(stripe_session_id=session_id)
+            created = False
 
         order = Order.objects.select_for_update().get(pk=order.pk)
         if order.is_paid:
@@ -132,10 +133,13 @@ def handle_checkout_session(session, event_id=None):
         # state on retry), log and bail out cleanly without marking paid.
         if not cart_items and not order.items.exists():
             logger.warning(
-                "No cart items or order items found for session %s and user %s.",
+                "No cart items or order items found for "
+                "session %s and user %s.",
                 session_id,
                 user.id,
             )
+            if created:
+                order.delete()
             return None
 
         # Persist OrderItem rows using price_at_time so historical order totals are
