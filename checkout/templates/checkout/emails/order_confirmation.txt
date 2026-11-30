@@ -1,0 +1,9 @@
+{% load i18n %}{% blocktrans with name=order.customer_name %}Thank you for your order, {{ name }}!{% endblocktrans %}
+
+{% blocktrans with order_id=order.id %}Order Reference: #{{ order_id }}{% endblocktrans %}
+{% if order.stripe_session_id %}{% blocktrans with session_id=order.stripe_session_id %}Session Reference: {{ session_id }}{% endblocktrans %}
+{% endif %}
+{% trans "Items Purchased:" %}
+{% for item in items %}- {% blocktrans with qty=item.quantity title=item.print.title price=item.price %}{{ qty }} x {{ title }} ({{ price }} each){% endblocktrans %}
+{% endfor %}
+{% blocktrans with total=order.total_price %}Total: {{ total }} EUR{% endblocktrans %}

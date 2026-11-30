@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hearth_design\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 03:42+0100\n"
+"POT-Creation-Date: 2026-11-30 01:44+0100\n"
 "PO-Revision-Date: 2026-11-11 00:00+0000\n"
 "Last-Translator: Silvio Streddi <1.space.channel.1@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -32,21 +32,26 @@ msgstr "Artículo del carrito"
 msgid "Cart Items"
 msgstr "Artículos del carrito"
 
-#: .\checkout\models.py:88
+#: .\checkout\models.py:89
 msgid "Order"
 msgstr "Pedido"
 
-#: .\checkout\models.py:89
+#: .\checkout\models.py:90
 msgid "Orders"
 msgstr "Pedidos"
 
-#: .\checkout\models.py:112
+#: .\checkout\models.py:113
 msgid "Order Item"
 msgstr "Artículo del pedido"
 
-#: .\checkout\models.py:113
+#: .\checkout\models.py:114
 msgid "Order Items"
 msgstr "Artículos del pedido"
+
+#: .\checkout\services\emails.py:55
+#, python-format
+msgid "Order Confirmation — Order #%(id)s"
+msgstr "Confirmación de pedido — Pedido #%(id)s"
 
 #: .\checkout\templates\checkout\cart.html:9
 msgid "Shopping Cart"
@@ -113,11 +118,11 @@ msgstr "Subtotal:"
 #: .\checkout\templates\checkout\cart.html:75
 #, python-format
 msgid "Remove %(title)s from cart"
-msgstr "Quitar %(title)s del carrito"
+msgstr "Eliminar %(title)s del carrito"
 
 #: .\checkout\templates\checkout\cart.html:76
 msgid "Remove Item"
-msgstr "Quitar artículo"
+msgstr "Eliminar artículo"
 
 #: .\checkout\templates\checkout\cart.html:85
 msgid "Cart summary"
@@ -139,7 +144,7 @@ msgstr "Pago seguro con Stripe"
 #: .\checkout\templates\checkout\checkout_thanks.html:8
 #: .\shop\templates\shop\thank_you.html:8
 msgid "Thank You"
-msgstr "Gracias"
+msgstr "¡Gracias!"
 
 #: .\checkout\templates\checkout\checkout_thanks.html:12
 msgid "Thank You!"
@@ -154,7 +159,7 @@ msgstr ""
 
 #: .\checkout\templates\checkout\checkout_thanks.html:18
 msgid "Thank you page actions"
-msgstr ""
+msgstr "Acciones de la página de agradecimiento"
 
 #: .\checkout\templates\checkout\checkout_thanks.html:19
 #: .\shop\templates\registration\logged_out.html:19
@@ -168,6 +173,67 @@ msgstr "Volver a la página principal de la tienda"
 #: .\shop\templates\registration\password_change_done.html:18
 msgid "Back to Home"
 msgstr "Volver al inicio"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:5
+#, python-format
+msgid "Order Confirmation — Order #%(order_id)s"
+msgstr "Confirmación de pedido — Pedido #%(order_id)s"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:8
+#: .\checkout\templates\checkout\emails\order_confirmation.txt:1
+#, python-format
+msgid "Thank you for your order, %(name)s!"
+msgstr "¡Gracias por tu pedido, %(name)s!"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:9
+msgid "Order Reference:"
+msgstr "Referencia del pedido:"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:11
+msgid "Checkout Reference:"
+msgstr "Referencia de pago:"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:17
+#: .\shop\models.py:29 .\shop\models.py:139
+msgid "Print"
+msgstr "Lámina"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:18
+msgid "Qty"
+msgstr "Cant."
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:19
+#: .\shop\templates\shop\themed_gallery.html:83
+msgid "Price"
+msgstr "Precio"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.html:33
+msgid "Total Paid:"
+msgstr "Total pagado:"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.txt:3
+#, python-format
+msgid "Order Reference: #%(order_id)s"
+msgstr "Referencia del pedido: #%(order_id)s"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.txt:4
+#, python-format
+msgid "Session Reference: %(session_id)s"
+msgstr "Referencia de sesión: %(session_id)s"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.txt:6
+msgid "Items Purchased:"
+msgstr "Artículos comprados:"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.txt:7
+#, python-format
+msgid "%(qty)s x %(title)s (%(price)s each)"
+msgstr "%(qty)s x %(title)s (%(price)s c/u)"
+
+#: .\checkout\templates\checkout\emails\order_confirmation.txt:9
+#, python-format
+msgid "Total: %(total)s EUR"
+msgstr "Total: %(total)s EUR"
 
 #: .\checkout\templates\checkout\order_history.html:9
 #: .\checkout\templates\checkout\order_history.html:13
@@ -209,7 +275,7 @@ msgstr "Pendiente"
 #: .\checkout\templates\checkout\order_history.html:42
 #, python-format
 msgid "Items in Order #%(order_id)s"
-msgstr "Artículos del pedido #%(order_id)s"
+msgstr "Artículos en el pedido #%(order_id)s"
 
 #: .\checkout\templates\checkout\order_history.html:51
 #, python-format
@@ -218,7 +284,7 @@ msgstr "Escribir una reseña para %(title)s"
 
 #: .\checkout\templates\checkout\order_history.html:52
 msgid "Write a review"
-msgstr "Escribir reseña"
+msgstr "Escribir una reseña"
 
 #: .\checkout\templates\checkout\order_history.html:61
 msgid "Total:"
@@ -235,7 +301,7 @@ msgstr "Pago cancelado"
 
 #: .\checkout\templates\checkout\payment_cancel.html:15
 msgid "Your payment was cancelled or interrupted. No charges were made."
-msgstr "Tu pago se canceló o interrumpió. No se realizó ningún cargo."
+msgstr "Tu pago se canceló o se interrumpió. No se realizó ningún cargo."
 
 #: .\checkout\templates\checkout\payment_cancel.html:18
 msgid "Payment cancellation actions"
@@ -276,7 +342,8 @@ msgid ""
 "We received your checkout session and payment confirmation is still in "
 "progress."
 msgstr ""
-"Hemos recibido tu sesión de pago y la confirmación aún está en proceso."
+"Hemos recibido tu sesión de pago y la confirmación del pago aún está en "
+"proceso."
 
 #: .\checkout\templates\checkout\payment_success.html:30
 msgid "Your order status will update automatically once payment is confirmed."
@@ -289,8 +356,8 @@ msgid ""
 "If you completed a checkout, your order status will appear in your orders "
 "once payment is confirmed."
 msgstr ""
-"Si completaste el pago, el estado aparecerá en tus pedidos una vez que se "
-"confirme."
+"Si completaste un pago, el estado de tu pedido aparecerá en tus pedidos una "
+"vez que se confirme."
 
 #: .\checkout\templates\checkout\payment_success.html:37
 msgid "Payment result actions"
@@ -342,7 +409,7 @@ msgstr "Se añadió \"%(title)s\" a tu carrito."
 #: .\checkout\views.py:162
 #, python-format
 msgid "Quantity of \"%(title)s\" increased to %(qty)s."
-msgstr "Cantidad de \"%(title)s\" aumentada a %(qty)s."
+msgstr "La cantidad de \"%(title)s\" aumentó a %(qty)s."
 
 #: .\checkout\views.py:169
 msgid "No additional stock is available for this item."
@@ -351,7 +418,7 @@ msgstr "No hay stock adicional disponible para este artículo."
 #: .\checkout\views.py:184
 #, python-format
 msgid "Quantity of \"%(title)s\" decreased to %(qty)s."
-msgstr "Cantidad de \"%(title)s\" reducida a %(qty)s."
+msgstr "La cantidad de \"%(title)s\" se redujo a %(qty)s."
 
 #: .\checkout\views.py:196 .\checkout\views.py:215
 #, python-format
@@ -416,7 +483,7 @@ msgid ""
 "acceptance, imagination, and feeling at home in the world."
 msgstr ""
 "Descubre ilustraciones y colecciones creativas que celebran la amabilidad, "
-"la aceptación, la imaginación y sentirse en casa en el mundo."
+"la aceptación, la imaginación y el sentimiento de estar en casa en el mundo."
 
 #: .\hearth_shop\templates\base.html:65
 msgid "Shop"
@@ -428,7 +495,7 @@ msgstr "[ TIENDA ]"
 
 #: .\hearth_shop\templates\base.html:99
 msgid "Close modal"
-msgstr "Cerrar ventana"
+msgstr "Cerrar ventana emergente"
 
 #: .\hearth_shop\templates\base.html:115
 msgid "Add print to cart"
@@ -448,7 +515,7 @@ msgstr "Imagen anterior"
 
 #: .\hearth_shop\templates\base.html:129
 msgid "Next image"
-msgstr "Imagen siguiente"
+msgstr "Siguiente imagen"
 
 #: .\hearth_shop\templates\base.html:137
 msgid "Back to top"
@@ -486,27 +553,27 @@ msgstr "Suscribirse"
 msgid "Intuit Mailchimp"
 msgstr "Intuit Mailchimp"
 
-#: .\hearth_shop\templates\base.html:233
+#: .\hearth_shop\templates\base.html:293
 msgid "Footer navigation"
 msgstr "Navegación del pie de página"
 
-#: .\hearth_shop\templates\base.html:234 .\shop\templates\shop\contact.html:8
+#: .\hearth_shop\templates\base.html:294 .\shop\templates\shop\contact.html:8
 #: .\shop\templates\shop\contact.html:12
 msgid "Contact Us"
 msgstr "Contáctanos"
 
-#: .\hearth_shop\templates\base.html:235
+#: .\hearth_shop\templates\base.html:295
 #: .\shop\templates\shop\privacy_policy.html:6
 #: .\shop\templates\shop\privacy_policy.html:10
 msgid "Privacy Policy"
 msgstr "Política de privacidad"
 
-#: .\hearth_shop\templates\base.html:236 .\shop\templates\shop\terms.html:8
+#: .\hearth_shop\templates\base.html:296 .\shop\templates\shop\terms.html:8
 #: .\shop\templates\shop\terms.html:12
 msgid "Terms of Service"
 msgstr "Términos del servicio"
 
-#: .\hearth_shop\templates\base.html:241
+#: .\hearth_shop\templates\base.html:301
 msgid "All rights reserved."
 msgstr "Todos los derechos reservados."
 
@@ -597,11 +664,13 @@ msgstr "Tu mensaje"
 
 #: .\shop\forms.py:47 .\shop\templates\shop\contact.html:87
 msgid "I have read and agree to the Privacy Notice"
-msgstr "He leído y acepto el Aviso de privacidad"
+msgstr "He leído y acepto el aviso de privacidad"
 
 #: .\shop\forms.py:51 .\shop\templates\shop\contact.html:93
 msgid "I would like to receive updates about new art, offers, and newsletters"
-msgstr "Me gustaría recibir novedades sobre nuevas obras, ofertas y boletines"
+msgstr ""
+"Me gustaría recibir novedades sobre nuevas obras de arte, ofertas y "
+"boletines"
 
 #: .\shop\forms.py:96
 msgid "Current Password"
@@ -614,7 +683,8 @@ msgstr "Introduce tu contraseña actual"
 #: .\shop\forms.py:107
 msgid ""
 "I understand that deleting my account is permanent and cannot be undone."
-msgstr "Entiendo que eliminar mi cuenta es permanente y no se puede deshacer."
+msgstr ""
+"Entiendo que eliminar mi cuenta es permanente y no se puede deshacer."
 
 #: .\shop\forms.py:135
 msgid "Incorrect password."
@@ -623,10 +693,6 @@ msgstr "Contraseña incorrecta."
 #: .\shop\models.py:28
 msgid "Info"
 msgstr "Información"
-
-#: .\shop\models.py:29 .\shop\models.py:139
-msgid "Print"
-msgstr "Lámina"
 
 #: .\shop\models.py:30
 msgid "Blog"
@@ -662,15 +728,15 @@ msgstr "Ilustración"
 
 #: .\shop\models.py:109
 msgid "Metal Print"
-msgstr "Impresión en metal"
+msgstr "Lámina en metal"
 
 #: .\shop\models.py:110
 msgid "Wood Print"
-msgstr "Impresión en madera"
+msgstr "Lámina en madera"
 
 #: .\shop\models.py:111
 msgid "Paper Print"
-msgstr "Impresión en papel"
+msgstr "Lámina en papel"
 
 #: .\shop\models.py:140
 msgid "Prints"
@@ -678,11 +744,11 @@ msgstr "Láminas"
 
 #: .\shop\models.py:191
 msgid "Contact Submission"
-msgstr "Envío de contacto"
+msgstr "Mensaje de contacto"
 
 #: .\shop\models.py:192
 msgid "Contact Submissions"
-msgstr "Envíos de contacto"
+msgstr "Mensajes de contacto"
 
 #: .\shop\models.py:213
 msgid "Review"
@@ -706,14 +772,14 @@ msgid ""
 "profile, and active shopping cart."
 msgstr ""
 "Eliminar tu cuenta borrará de forma permanente tus credenciales de inicio de "
-"sesión, tu perfil y tu carrito activo."
+"sesión, tu perfil y tu carrito de compras activo."
 
 #: .\shop\templates\registration\delete_account.html:21
 msgid ""
 "Previously placed orders are retained for record-keeping without your "
 "account link, and any reviews you wrote will remain visible as Anonymous."
 msgstr ""
-"Los pedidos realizados anteriormente se conservan con fines de registro sin "
+"Los pedidos realizados anteriormente se conservan para fines de registro sin "
 "el vínculo a tu cuenta, y las reseñas que hayas escrito seguirán visibles "
 "como Anónimo."
 
@@ -746,7 +812,7 @@ msgstr "Acciones tras cerrar sesión"
 
 #: .\shop\templates\registration\logged_out.html:16
 msgid "Log in to your account"
-msgstr "Inicia sesión en tu cuenta"
+msgstr "Iniciar sesión en tu cuenta"
 
 #: .\shop\templates\registration\logged_out.html:17
 msgid "Log In"
@@ -783,7 +849,7 @@ msgstr "Cambia tu contraseña"
 
 #: .\shop\templates\registration\password_change_form.html:11
 msgid "Change password form"
-msgstr "Formulario de cambio de contraseña"
+msgstr "Formulario para cambiar la contraseña"
 
 #: .\shop\templates\registration\password_change_form.html:40
 #: .\shop\templates\registration\password_reset_confirm.html:45
@@ -797,26 +863,26 @@ msgstr "Cambiar contraseña"
 #: .\shop\templates\registration\password_reset.html:5
 #: .\shop\templates\registration\password_reset.html:9
 msgid "Reset your password"
-msgstr "Restablece tu contraseña"
+msgstr "Restablecer tu contraseña"
 
 #: .\shop\templates\registration\password_reset.html:11
 msgid ""
 "Enter your email address and we'll send you a link to reset your password."
 msgstr ""
-"Introduce tu dirección de correo electrónico y te enviaremos un enlace para "
-"restablecer tu contraseña."
+"Introduce tu correo electrónico y te enviaremos un enlace para restablecer "
+"tu contraseña."
 
 #: .\shop\templates\registration\password_reset.html:19
 msgid "Request password reset form"
-msgstr "Formulario de solicitud de restablecimiento de contraseña"
+msgstr "Formulario para solicitar el restablecimiento de contraseña"
 
 #: .\shop\templates\registration\password_reset.html:48
 msgid "Send password reset link"
-msgstr "Enviar enlace para restablecer contraseña"
+msgstr "Enviar enlace para restablecer la contraseña"
 
 #: .\shop\templates\registration\password_reset.html:49
 msgid "Send reset link"
-msgstr "Enviar enlace"
+msgstr "Enviar enlace de restablecimiento"
 
 #: .\shop\templates\registration\password_reset_complete.html:6
 #: .\shop\templates\registration\password_reset_complete.html:10
@@ -830,7 +896,7 @@ msgstr ""
 
 #: .\shop\templates\registration\password_reset_complete.html:16
 msgid "Password reset completion actions"
-msgstr "Acciones al completar el restablecimiento de contraseña"
+msgstr "Acciones tras restablecer la contraseña"
 
 #: .\shop\templates\registration\password_reset_complete.html:17
 #: .\shop\templates\registration\password_reset_complete.html:18
@@ -853,7 +919,7 @@ msgstr ""
 
 #: .\shop\templates\registration\password_reset_confirm.html:16
 msgid "Set new password form"
-msgstr "Formulario para establecer nueva contraseña"
+msgstr "Formulario para establecer una nueva contraseña"
 
 #: .\shop\templates\registration\password_reset_confirm.html:46
 #: .\shop\templates\registration\password_reset_email.html:5
@@ -865,17 +931,17 @@ msgstr "Restablecer contraseña"
 #: .\shop\templates\registration\password_reset_done.html:5
 #: .\shop\templates\registration\password_reset_done.html:9
 msgid "Password reset email sent"
-msgstr "Correo de restablecimiento de contraseña enviado"
+msgstr "Correo para restablecer la contraseña enviado"
 
 #: .\shop\templates\registration\password_reset_done.html:12
 msgid "Check your inbox for a link to reset your password."
 msgstr ""
-"Revisa tu bandeja de entrada para ver el enlace de restablecimiento de "
+"Revisa tu bandeja de entrada para encontrar un enlace y restablecer tu "
 "contraseña."
 
 #: .\shop\templates\registration\password_reset_done.html:15
 msgid "Password reset follow-up actions"
-msgstr "Acciones tras el restablecimiento de contraseña"
+msgstr "Acciones posteriores al restablecimiento de contraseña"
 
 #: .\shop\templates\registration\password_reset_done.html:16
 msgid "Return to login page"
@@ -891,11 +957,11 @@ msgstr "Haz clic en el siguiente enlace para restablecer tu contraseña:"
 
 #: .\shop\templates\registration\password_reset_email.html:20
 msgid "Reset password using your recovery link"
-msgstr "Restablecer contraseña mediante tu enlace de recuperación"
+msgstr "Restablecer la contraseña mediante tu enlace de recuperación"
 
 #: .\shop\templates\registration\signup.html:11
 msgid "Create new account form"
-msgstr "Formulario de creación de cuenta"
+msgstr "Formulario para crear una cuenta nueva"
 
 #: .\shop\templates\registration\signup.html:22
 msgid "Username:"
@@ -960,13 +1026,13 @@ msgid ""
 "access, correction, or deletion of your data at any time."
 msgstr ""
 "Al enviar este formulario, recopilamos tu nombre, dirección de correo "
-"electrónico y mensaje con el único fin de responder a tu consulta. También "
-"pueden procesarse metadatos técnicos (como la dirección IP en formato hash y "
-"la información del navegador) para garantizar la seguridad y prevenir "
-"abusos. Tus datos no se utilizarán para marketing sin tu consentimiento "
-"explícito. Los envíos se almacenan de forma segura y se eliminan cuando ya "
-"no son necesarios. Tienes derecho a solicitar el acceso, la rectificación o "
-"la eliminación de tus datos en cualquier momento."
+"electrónico y mensaje con el único propósito de responder a tu consulta. "
+"También pueden procesarse metadatos técnicos (como la dirección IP en "
+"formato hash e información del navegador) para garantizar la seguridad y "
+"prevenir abusos. Tus datos no se utilizarán con fines de marketing sin tu "
+"consentimiento explícito. Los envíos se almacenan de forma segura y se "
+"eliminan cuando ya no son necesarios. Tienes derecho a solicitar el acceso, "
+"la rectificación o la eliminación de tus datos en cualquier momento."
 
 #: .\shop\templates\shop\contact.html:99 .\shop\templates\shop\contact.html:100
 msgid "Send Message"
@@ -983,7 +1049,7 @@ msgid ""
 "photographs made to bring calm and warmth into everyday spaces. Feel free to "
 "browse through the collections at your own pace."
 msgstr ""
-"Una selección de ilustraciones y fotografías pensada para la naturaleza, la "
+"Una selección de ilustraciones y fotografías apta para la naturaleza, la "
 "familia y los niños, creada para aportar calma y calidez a los espacios "
 "cotidianos. Explora las colecciones a tu propio ritmo."
 
@@ -1004,9 +1070,9 @@ msgid ""
 "While a hearth already carries its own quiet meaning, HEARTH is also a "
 "gentle wordplay on two values behind our work: heart and earth."
 msgstr ""
-"Aunque \"hearth\" (el hogar) ya lleva su propio significado sereno, HEARTH "
-"también es un sutil juego de palabras con dos valores detrás de nuestro "
-"trabajo: corazón (\"heart\") y tierra (\"earth\")."
+"Aunque un hogar ya lleva en sí un significado sereno, HEARTH es también un "
+"sutil juego de palabras con dos valores que impulsan nuestro trabajo: el "
+"corazón («heart») y la tierra («earth»)."
 
 #: .\shop\templates\shop\homepage.html:39
 msgid ""
@@ -1014,9 +1080,9 @@ msgid ""
 "significant—should look attentively at my pictures and there seek to "
 "recognize what I am and what I want.”"
 msgstr ""
-"“Quien quiera saber algo sobre mí —como artista, que es lo único que importa"
-"— debe mirar con atención mis cuadros y buscar en ellos reconocer lo que soy "
-"y lo que quiero.”"
+"«Quien quiera saber algo sobre mí —como artista, que es lo único "
+"significativo—, debe mirar atentamente mis cuadros y buscar allí reconocer "
+"lo que soy y lo que quiero»."
 
 #: .\shop\templates\shop\homepage.html:41
 msgid "Gustav Klimt"
@@ -1025,7 +1091,7 @@ msgstr "Gustav Klimt"
 #: .\shop\templates\shop\illustration_gallery.html:16
 #: .\shop\templates\shop\photography_gallery.html:16
 msgid "Print & Format Info"
-msgstr "Información de lámina y formato"
+msgstr "Información de impresión y formato"
 
 #: .\shop\templates\shop\illustration_gallery.html:22
 msgid ""
@@ -1033,25 +1099,25 @@ msgid ""
 "format. If you would like other sizes or formats, please reach out through "
 "the contact form in the navigation bar."
 msgstr ""
-"Gráficos originales grabados a láser y coloreados a mano con pinturas "
-"acrílicas en formato A4. Si deseas otros tamaños o formatos, escríbenos a "
-"través del formulario de contacto en la barra de navegación."
+"Gráficos originales grabados con láser y coloreados a mano con pinturas "
+"acrílicas en formato A4. Si deseas otros tamaños o formatos, ponte en "
+"contacto a través del formulario de la barra de navegación."
 
 #: .\shop\templates\shop\illustration_gallery.html:35
 msgid "Illustration gallery"
-msgstr "Galería de ilustración"
+msgstr "Galería de ilustraciones"
 
 #: .\shop\templates\shop\illustration_gallery.html:86
 #: .\shop\templates\shop\photography_gallery.html:87
 #: .\shop\templates\shop\themed_gallery.html:95
 msgid "Average rating"
-msgstr "Valoración media"
+msgstr "Calificación promedio"
 
 #: .\shop\templates\shop\illustration_gallery.html:87
 #: .\shop\templates\shop\photography_gallery.html:88
 #: .\shop\templates\shop\themed_gallery.html:96
 msgid "out of 5 from"
-msgstr "sobre 5 a partir de"
+msgstr "de 5 según"
 
 #: .\shop\templates\shop\illustration_gallery.html:88
 #: .\shop\templates\shop\photography_gallery.html:89
@@ -1085,8 +1151,8 @@ msgid ""
 "Printed on metal in A4 format. If you would like other sizes or formats, "
 "please reach out through the contact form in the navigation bar."
 msgstr ""
-"Impreso en metal en formato A4. Si deseas otros tamaños o formatos, "
-"escríbenos a través del formulario de contacto en la barra de navegación."
+"Impreso en metal en formato A4. Si deseas otros tamaños o formatos, ponte en "
+"contacto a través del formulario de la barra de navegación."
 
 #: .\shop\templates\shop\photography_gallery.html:35
 msgid "Photography gallery"
@@ -1100,9 +1166,9 @@ msgid ""
 "protection laws."
 msgstr ""
 "Nos tomamos muy en serio la protección de tus datos personales. Este sitio "
-"web trata la información personal de conformidad con el Reglamento General "
-"de Protección de Datos (RGPD) y las leyes alemanas y europeas aplicables en "
-"materia de protección de datos."
+"web trata la información personal de acuerdo con el Reglamento General de "
+"Protección de Datos (RGPD) y las leyes de protección de datos alemanas y "
+"europeas aplicables."
 
 #: .\shop\templates\shop\privacy_policy.html:17
 msgid "Data We Collect"
@@ -1114,9 +1180,10 @@ msgid ""
 "may collect your name, email address, billing and shipping information, and "
 "details necessary to process your request."
 msgstr ""
-"Cuando realizas un pedido, nos contactas a través de un formulario o creas "
-"una cuenta, podemos recopilar tu nombre, correo electrónico, información de "
-"facturación y envío y los datos necesarios para procesar tu solicitud."
+"Cuando realizas un pedido, nos contactas mediante un formulario o creas una "
+"cuenta, podemos recopilar tu nombre, dirección de correo electrónico, "
+"información de facturación y envío, y los datos necesarios para procesar tu "
+"solicitud."
 
 #: .\shop\templates\shop\privacy_policy.html:24
 msgid "Purpose of Processing"
@@ -1129,8 +1196,8 @@ msgid ""
 "complying with legal obligations."
 msgstr ""
 "Los datos personales se tratan únicamente con el fin de prestar nuestros "
-"servicios, gestionar pedidos, responder consultas, mantener la seguridad y "
-"cumplir con obligaciones legales."
+"servicios, cumplir con los pedidos, responder consultas, mantener la "
+"seguridad y cumplir con las obligaciones legales."
 
 #: .\shop\templates\shop\privacy_policy.html:31
 msgid "Payments"
@@ -1141,22 +1208,22 @@ msgid ""
 "Payments are processed through trusted third-party payment providers. We do "
 "not store complete payment card information on our servers."
 msgstr ""
-"Los pagos se procesan a través de proveedores de pago terceros de confianza. "
-"No almacenamos los datos completos de tarjetas de pago en nuestros "
-"servidores."
+"Los pagos se procesan a través de proveedores de pago de terceros de "
+"confianza. No almacenamos información completa de tarjetas de pago en "
+"nuestros servidores."
 
 #: .\shop\templates\shop\privacy_policy.html:38
 msgid "Data Storage"
-msgstr "Conservación de datos"
+msgstr "Almacenamiento de datos"
 
 #: .\shop\templates\shop\privacy_policy.html:40
 msgid ""
 "Personal data is stored only for as long as necessary to fulfil contractual, "
 "legal, or operational requirements and is deleted when no longer needed."
 msgstr ""
-"Los datos personales se conservan solo durante el tiempo necesario para "
-"cumplir con requisitos contractuales, legales u operativos y se eliminan "
-"cuando ya no son necesarios."
+"Los datos personales se conservan únicamente durante el tiempo necesario "
+"para cumplir con requisitos contractuales, legales u operativos, y se "
+"eliminan cuando ya no son necesarios."
 
 #: .\shop\templates\shop\privacy_policy.html:45
 msgid "Your Rights"
@@ -1168,9 +1235,9 @@ msgid ""
 "transfer your personal data, as well as the right to object to certain "
 "processing activities."
 msgstr ""
-"Según el RGPD, tienes derecho a acceder, rectificar, limitar, suprimir o "
-"portar tus datos personales, así como a oponerte a determinadas actividades "
-"de tratamiento."
+"De acuerdo con el RGPD, tienes derecho a acceder, rectificar, limitar, "
+"eliminar o transferir tus datos personales, así como a oponerte a "
+"determinadas actividades de tratamiento."
 
 #: .\shop\templates\shop\privacy_policy.html:52
 msgid "Contact"
@@ -1194,7 +1261,7 @@ msgstr "Formulario para escribir una reseña"
 
 #: .\shop\templates\shop\review_form.html:23
 msgid "Rating:"
-msgstr "Valoración:"
+msgstr "Calificación:"
 
 #: .\shop\templates\shop\review_form.html:34
 msgid "Your Review:"
@@ -1211,19 +1278,19 @@ msgstr "Última actualización: noviembre de 2026"
 
 #: .\shop\templates\shop\terms.html:17
 msgid "Acceptance of Terms"
-msgstr "Aceptación de los Términos"
+msgstr "Aceptación de los términos"
 
 #: .\shop\templates\shop\terms.html:19
 msgid ""
 "By accessing and using HEARTH Shop, you accept and agree to be bound by the "
 "terms and provision of this agreement."
 msgstr ""
-"Al acceder y utilizar HEARTH Shop, aceptas y acuerdas quedar vinculado por "
-"los términos y disposiciones de este acuerdo."
+"Al acceder y utilizar HEARTH Shop, aceptas y te comprometes a cumplir los "
+"términos y disposiciones de este acuerdo."
 
 #: .\shop\templates\shop\terms.html:24
 msgid "Products and Orders"
-msgstr "Productos y Pedidos"
+msgstr "Productos y pedidos"
 
 #: .\shop\templates\shop\terms.html:26
 msgid ""
@@ -1245,8 +1312,7 @@ msgid ""
 "activities that occur under the account."
 msgstr ""
 "Si creas una cuenta en el sitio web, eres responsable de mantener la "
-"seguridad de tu cuenta y plenamente responsable de todas las actividades que "
-"ocurran bajo ella."
+"seguridad de tu cuenta y de todas las actividades que ocurran bajo ella."
 
 #: .\shop\templates\shop\terms.html:38
 msgid "Contact Information"
@@ -1262,7 +1328,7 @@ msgstr ""
 
 #: .\shop\templates\shop\thank_you.html:12
 msgid "Thank You for Reaching Out!"
-msgstr "¡Gracias por ponerte en contacto!"
+msgstr "¡Gracias por escribirnos!"
 
 #: .\shop\templates\shop\thank_you.html:16
 msgid ""
@@ -1285,13 +1351,12 @@ msgstr "Volver a la página principal"
 #: .\shop\templates\shop\themed_gallery.html:6
 #, python-format
 msgid "%(theme_name)s Gallery"
-msgstr "Galería %(theme_name)s"
+msgstr "Galería de %(theme_name)s"
 
 #: .\shop\templates\shop\themed_gallery.html:8
-#, fuzzy, python-format
-#| msgid "%(theme_name)s Gallery"
+#, python-format
 msgid "%(name)s Gallery"
-msgstr "Galería %(theme_name)s"
+msgstr "Galería de %(name)s"
 
 #: .\shop\templates\shop\themed_gallery.html:10
 #: .\shop\templates\shop\themed_gallery.html:26
@@ -1299,24 +1364,18 @@ msgid "Themed Gallery"
 msgstr "Galería temática"
 
 #: .\shop\templates\shop\themed_gallery.html:40
-#, fuzzy, python-format
-#| msgid "%(theme_name)s Gallery"
+#, python-format
 msgid "%(theme_name)s gallery"
-msgstr "Galería %(theme_name)s"
+msgstr "Galería de %(theme_name)s"
 
 #: .\shop\templates\shop\themed_gallery.html:40
-#, fuzzy, python-format
-#| msgid "%(theme_name)s Gallery"
+#, python-format
 msgid "%(cat_name)s gallery"
-msgstr "Galería %(theme_name)s"
+msgstr "Galería de %(cat_name)s"
 
 #: .\shop\templates\shop\themed_gallery.html:40
 msgid "Gallery items"
 msgstr "Elementos de la galería"
-
-#: .\shop\templates\shop\themed_gallery.html:83
-msgid "Price"
-msgstr "Precio"
 
 #: .\shop\templates\shop\themed_gallery.html:118
 #, python-format
@@ -1328,10 +1387,8 @@ msgid "View Details"
 msgstr "Ver detalles"
 
 #: .\shop\templates\shop\themed_gallery.html:134
-#, fuzzy
-#| msgid "No prints found."
 msgid "No prints found for this theme."
-msgstr "No se encontraron láminas."
+msgstr "No se encontraron láminas para este tema."
 
 #: .\shop\templates\shop\themed_gallery.html:135
 msgid "No artworks are currently available in this theme."
@@ -1352,12 +1409,12 @@ msgstr "Acciones de subida"
 
 #: .\shop\views.py:354
 msgid "You must agree to the Privacy Notice"
-msgstr "Debes aceptar el Aviso de privacidad"
+msgstr "Debes aceptar el aviso de privacidad"
 
 #: .\shop\views.py:375
 #, python-format
 msgid "New Contact Form Submission from %(name)s"
-msgstr "Nuevo envío del formulario de contacto de %(name)s"
+msgstr "Nuevo mensaje de contacto de %(name)s"
 
 #: .\shop\views.py:383
 msgid "Thank you for contacting Hearth Design"
@@ -1376,26 +1433,26 @@ msgid ""
 msgstr ""
 "Hola %(name)s,\n"
 "\n"
-"Gracias por ponerte en contacto con nosotros. Hemos recibido tu mensaje y te "
+"gracias por ponerte en contacto con nosotros. Hemos recibido tu mensaje y te "
 "responderemos en breve.\n"
 "\n"
 "Saludos cordiales,\n"
-"Equipo de Hearth Design"
+"El equipo de Hearth Design"
 
 #: .\shop\views.py:435
 msgid ""
 "Staff and administrator accounts cannot be deleted through this self-service "
 "form."
 msgstr ""
-"Las cuentas del personal y de administradores no pueden eliminarse mediante "
+"Las cuentas de personal y de administrador no se pueden eliminar mediante "
 "este formulario de autoservicio."
 
 #: .\shop\views.py:448
 msgid ""
 "Too many account deletion attempts. Please wait a few minutes and try again."
 msgstr ""
-"Demasiados intentos de eliminación de cuenta. Espera unos minutos e "
-"inténtalo de nuevo."
+"Demasiados intentos de eliminación de cuenta. Espera unos minutos e inténtalo "
+"de nuevo."
 
 #: .\shop\views.py:476
 msgid "Your account has been permanently deleted."

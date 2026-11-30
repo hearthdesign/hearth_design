@@ -1,0 +1,35 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <title>{% blocktrans with order_id=order.id %}Order Confirmation — Order #{{ order_id }}{% endblocktrans %}</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #222222; background-color: #ffffff; line-height: 1.5; margin: 0; padding: 16px;">
+  <h2 style="margin-top: 0; color: #111111;">{% blocktrans with name=order.customer_name %}Thank you for your order, {{ name }}!{% endblocktrans %}</h2>
+  <p><strong>{% trans "Order Reference:" %}</strong> #{{ order.id }}</p>
+  {% if order.stripe_session_id %}
+    <p><strong>{% trans "Checkout Reference:" %}</strong> {{ order.stripe_session_id }}</p>
+  {% endif %}
+
+  <table cellpadding="6" cellspacing="0" border="1" style="border-collapse: collapse; margin: 12px 0; width: 100%; max-width: 560px;">
+    <thead>
+      <tr>
+        <th scope="col" align="left">{% trans "Print" %}</th>
+        <th scope="col" align="right">{% trans "Qty" %}</th>
+        <th scope="col" align="right">{% trans "Price" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.print.title }}</td>
+        <td align="right">{{ item.quantity }}</td>
+        <td align="right">{{ item.price }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p><strong>{% trans "Total Paid:" %}</strong> {{ order.total_price }} EUR</p>
+</body>
+</html>

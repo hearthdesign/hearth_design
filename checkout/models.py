@@ -81,6 +81,7 @@ class Order(models.Model):
     total_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     is_paid = models.BooleanField(default=False)
+    confirmation_email_sent_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         db_table = "shop_order"

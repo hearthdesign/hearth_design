@@ -8,6 +8,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import F
 
 from checkout.models import Cart, Order, OrderItem
+from checkout.services.emails import send_order_confirmation_email
 from shop.models import Print
 
 # Server-side logger for webhook verification, fulfillment, and anomaly tracking
@@ -193,5 +194,13 @@ def handle_checkout_session(session, event_id=None):
         # status are prepared inside the atomic transaction.
         if cart:
             cart.cartitem_set.all().delete()
+
+    # Send confirmation email only after the paid Order is committed and outside
+    # the atomic lock; send_order_confirmation_email also guards against
+    # duplicate sends via confirmation_email_sent_at and logs any email errors.
+    if order and order.is_paid:
+        send_order_confirmation_email(order.id)
+
+    return order
 
     return order
