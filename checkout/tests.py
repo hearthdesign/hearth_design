@@ -12,13 +12,17 @@ from unittest.mock import patch
 
 import stripe
 from django.contrib.auth import get_user_model
+from django.core.mail import mail
 from django.db import IntegrityError
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone, translation
 
 from checkout.models import Cart, CartItem, Order, OrderItem
+from checkout.services.emails import send_order_confirmation_email
 from checkout.services.webhooks import handle_checkout_session
 from shop.models import Print
+from smtplib import SMTPException
 
 User = get_user_model()
 
@@ -388,3 +392,140 @@ class StripeWebhookEndpointTests(TestCase):
             HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
         )
         self.assertEqual(response.status_code, 500)
+
+class OrderConfirmationEmailFailureTests(TestCase):
+    def setUp(self):
+        user_model = get_user_model()
+        self.user = user_model.objects.create_user(
+            username="buyer",
+            email="buyer@example.com",
+            password="testpassword123",
+        )
+        self.order = Order.objects.create(
+            user=self.user,
+            status="paid",
+            total_amount="45.00",
+            stripe_session_id="cs_test_12345",
+        )
+
+    @patch("checkout.services.emails.EmailMultiAlternatives.send", side_effect=SMTPException("SMTP connection refused"))
+    def test_failed_confirmation_email_is_logged_without_breaking_fulfillment(self, mock_send):
+        with self.assertLogs("checkout.services.emails", level="ERROR") as log_ctx:
+            sent = send_order_confirmation_email(self.order)
+
+        self.order.refresh_from_db()
+
+        self.assertFalse(sent)
+        self.assertIsNone(self.order.confirmation_email_sent_at)
+        self.assertEqual(len(mail.outbox), 0)
+        mock_send.assert_called_once()
+
+        combined_logs = "\n".join(log_ctx.output)
+        self.assertIn(str(self.order.id), combined_logs)
+        self.assertIn("SMTP connection refused", combined_logs)
+
+class OrderConfirmationEmailTests(TestCase):
+    def setUp(self):
+        user_model = get_user_model()
+        self.user = user_model.objects.create_user(
+            username="buyer",
+            email="buyer@example.com",
+            password="testpassword123",
+        )
+        self.user.first_name = "Clara"
+        self.user.save(update_fields=["first_name"])
+
+        self.print_item = Print.objects.create(
+            title="Quiet Meadow",
+            price="25.00",
+            stock=10,
+        )
+        self.order = Order.objects.create(
+            user=self.user,
+            status="paid",
+            total_amount="50.00",
+            stripe_session_id="cs_test_abc123",
+        )
+        OrderItem.objects.create(
+            order=self.order,
+            print_item=self.print_item,
+            quantity=2,
+            unit_price="25.00",
+        )
+
+    def test_sends_confirmation_email_and_sets_timestamp(self):
+        with translation.override("en"):
+            sent = send_order_confirmation_email(self.order)
+
+        self.order.refresh_from_db()
+
+        self.assertTrue(sent)
+        self.assertIsNotNone(self.order.confirmation_email_sent_at)
+        self.assertEqual(len(mail.outbox), 1)
+
+        message = mail.outbox[0]
+        self.assertEqual(message.to, ["buyer@example.com"])
+        self.assertIn(f"#{self.order.id}", message.subject)
+        self.assertIn(str(self.order.id), message.body)
+        self.assertIn("cs_test_abc123", message.body)
+        self.assertIn("Quiet Meadow", message.body)
+        self.assertIn("50.00", message.body)
+
+        html_bodies = [content for content, mimetype in message.alternatives if mimetype == "text/html"]
+        self.assertEqual(len(html_bodies), 1)
+        self.assertIn(f"#{self.order.id}", html_bodies[0])
+        self.assertIn("Quiet Meadow", html_bodies[0])
+
+    def test_confirmation_email_is_idempotent_when_already_sent(self):
+        with translation.override("en"):
+            first_result = send_order_confirmation_email(self.order)
+            self.order.refresh_from_db()
+            first_timestamp = self.order.confirmation_email_sent_at
+
+            second_result = send_order_confirmation_email(self.order)
+            self.order.refresh_from_db()
+
+        self.assertTrue(first_result)
+        self.assertFalse(second_result)
+        self.assertEqual(self.order.confirmation_email_sent_at, first_timestamp)
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_confirmation_email_renders_localized_portuguese_content(self):
+        with translation.override("pt"):
+            sent = send_order_confirmation_email(self.order)
+
+        self.assertTrue(sent)
+        self.assertEqual(len(mail.outbox), 1)
+
+        message = mail.outbox[0]
+        self.assertIn("Confirmação de pedido", message.subject)
+        self.assertIn("Obrigado pelo seu pedido", message.body)
+
+        html_bodies = [content for content, mimetype in message.alternatives if mimetype == "text/html"]
+        self.assertEqual(len(html_bodies), 1)
+        self.assertIn("Total pago:", html_bodies[0])
+
+    @patch("checkout.services.emails.send_order_confirmation_email")
+    def test_webhook_triggers_confirmation_email_on_completed_checkout(self, mock_send_email):
+        mock_send_email.return_value = True
+        payload = {
+            "id": "evt_test_123",
+            "type": "checkout.session.completed",
+            "data": {
+                "object": {
+                    "id": "cs_test_abc123",
+                    "payment_status": "paid",
+                }
+            },
+        }
+
+        with patch("stripe.Webhook.construct_event", return_value=payload):
+            response = self.client.post(
+                "/checkout/stripe/webhook/",
+                data="{}",
+                content_type="application/json",
+                HTTP_STRIPE_SIGNATURE="t=1,v1=fake",
+            )
+
+        self.assertEqual(response.status_code, 200)
+        mock_send_email.assert_called_once()
