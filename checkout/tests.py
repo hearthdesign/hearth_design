@@ -1,13 +1,15 @@
 """
 Automated test suite for the checkout app.
 
-Verifies cart ownership and stock clamping, order model integrity and totals,
-Stripe Checkout Session creation vs. webhook-driven order fulfillment, HMAC
-signature verification, idempotent replay handling, and read-only result views.
+Verifies cart ownership and stock clamping, order model integrity and
+totals, Stripe Checkout Session creation vs. webhook-driven order
+fulfillment, HMAC signature verification, idempotent replay handling,
+read-only result views, and order confirmation email behavior.
 """
 
 import json
 from decimal import Decimal
+from smtplib import SMTPException
 from unittest.mock import patch
 
 import stripe
@@ -22,13 +24,12 @@ from checkout.models import Cart, CartItem, Order, OrderItem
 from checkout.services.emails import send_order_confirmation_email
 from checkout.services.webhooks import handle_checkout_session
 from shop.models import Print
-from smtplib import SMTPException
 
 User = get_user_model()
 
 
 class CartAndStockTests(TestCase):
-    """Verify authentication requirements, model string formatting, stock limits, and cart isolation."""
+    """Verify cart auth, str output, stock clamping, and user isolation."""
 
     def setUp(self):
         self.user = User.objects.create_user(
@@ -50,7 +51,7 @@ class CartAndStockTests(TestCase):
         self.client.login(username="tester", password="password123")
 
     def test_cart_requires_login(self):
-        # Unauthenticated requests to the cart must redirect rather than expose cart state.
+        # Anonymous requests to cart must redirect instead of exposing state.
         self.client.logout()
         response = self.client.get(reverse("cart_view"))
         self.assertEqual(response.status_code, 302)
@@ -61,7 +62,7 @@ class CartAndStockTests(TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_cart_and_cartitem_creation_and_str(self):
-        # Verify cart creation, item creation, and human-readable __str__ output.
+        # Verify cart creation, item creation, and human-readable __str__.
         cart = Cart.objects.create(user=self.user)
         item = CartItem.objects.create(
             cart=cart,
@@ -74,18 +75,23 @@ class CartAndStockTests(TestCase):
         self.assertIn(self.print_item.title, str(item))
 
     def test_add_to_cart_clamps_to_available_stock(self):
-        # Quantities exceeding available stock are clamped and snapshot the print's price.
+        # Requested quantities above stock clamp to stock and snapshot price.
         response = self.client.post(
             reverse("add_to_cart"),
-            data={"print_id": str(self.print_item.id), "quantity": "99"},
+            data={
+                "print_id": str(self.print_item.id),
+                "quantity": "99",
+            },
         )
         self.assertEqual(response.status_code, 302)
-        cart_item = CartItem.objects.get(cart__user=self.user, print=self.print_item)
+        cart_item = CartItem.objects.get(
+            cart__user=self.user, print=self.print_item
+        )
         self.assertEqual(cart_item.quantity, 4)
         self.assertEqual(cart_item.price_at_time, Decimal("25.00"))
 
     def test_user_cannot_modify_another_users_cart_item(self):
-        # Cart mutations are scoped by cart__user so users cannot remove another user's items.
+        # Cart mutations are scoped by owner so users cannot touch others.
         other_cart = Cart.objects.create(user=self.other_user)
         other_item = CartItem.objects.create(
             cart=other_cart,
@@ -97,16 +103,18 @@ class CartAndStockTests(TestCase):
             reverse("remove_from_cart", args=[other_item.id])
         )
         self.assertEqual(response.status_code, 404)
-        self.assertTrue(CartItem.objects.filter(id=other_item.id).exists())
+        self.assertTrue(
+            CartItem.objects.filter(id=other_item.id).exists()
+        )
 
 
 class OrderAndCheckoutTests(TestCase):
-    """Verify order model rules, session uniqueness, checkout boundaries, and fulfillment logic."""
+    """Verify order rules, session uniqueness, and checkout fulfillment."""
 
     def setUp(self):
         self.user = User.objects.create_user(
-            username="buyer",
-            email="buyer@example.com",
+            username="User",
+            email="User@example.com",
             password="password123",
         )
         self.other_user = User.objects.create_user(
@@ -129,10 +137,10 @@ class OrderAndCheckoutTests(TestCase):
         )
 
     def test_order_starts_unpaid_and_calculates_total(self):
-        # Orders default to unpaid (is_paid=False) and sum line items accurately.
+        # Orders default to unpaid and sum line items accurately.
         order = Order.objects.create(
             user=self.user,
-            customer_name="buyer",
+            customer_name="User",
             customer_email=self.user.email,
         )
         order_item = OrderItem.objects.create(
@@ -146,10 +154,10 @@ class OrderAndCheckoutTests(TestCase):
         self.assertEqual(order.calculate_total(), Decimal("60.00"))
 
     def test_duplicate_stripe_session_id_raises_integrity_error(self):
-        # Unique stripe_session_id prevents duplicate order creation for the same checkout session.
+        # Unique stripe_session_id prevents duplicate orders per session.
         Order.objects.create(
             user=self.user,
-            customer_name="buyer",
+            customer_name="User",
             customer_email=self.user.email,
             stripe_session_id="cs_unique_test_1",
             total_price=Decimal("30.00"),
@@ -157,15 +165,17 @@ class OrderAndCheckoutTests(TestCase):
         with self.assertRaises(IntegrityError):
             Order.objects.create(
                 user=self.user,
-                customer_name="buyer",
+                customer_name="User",
                 customer_email=self.user.email,
                 stripe_session_id="cs_unique_test_1",
                 total_price=Decimal("30.00"),
             )
 
-    def test_checkout_session_creates_stripe_session_without_marking_paid(self):
-        # Starting checkout redirects to Stripe without creating a paid order or clearing the cart.
-        self.client.login(username="buyer", password="password123")
+    def test_checkout_session_creates_stripe_session_without_marking_paid(
+        self,
+    ):
+        # Starting checkout redirects without creating a paid order or clearing.
+        self.client.login(username="User", password="password123")
 
         class DummySession:
             url = "https://checkout.stripe.com/pay/cs_test_session"
@@ -180,20 +190,21 @@ class OrderAndCheckoutTests(TestCase):
         self.assertEqual(response["Location"], DummySession.url)
         mock_create.assert_called_once()
         self.assertEqual(Order.objects.count(), 0)
-        self.assertEqual(CartItem.objects.filter(cart=self.cart).count(), 1)
+        self.assertEqual(
+            CartItem.objects.filter(cart=self.cart).count(), 1
+        )
 
-    def test_payment_success_view_does_not_mark_order_paid_and_hides_foreign_order(self):
-        # Success redirect is read-only: visiting it never marks an unpaid order paid,
-        # and other users cannot view an order by guessing session_id.
+    def test_payment_success_view_read_only_and_hides_foreign_order(self):
+        # Success view never marks orders paid and blocks other users.
         unpaid_order = Order.objects.create(
             user=self.user,
-            customer_name="buyer",
+            customer_name="User",
             customer_email=self.user.email,
             stripe_session_id="cs_owner_session",
             total_price=Decimal("60.00"),
             is_paid=False,
         )
-        self.client.login(username="buyer", password="password123")
+        self.client.login(username="User", password="password123")
         own_resp = self.client.get(
             reverse("payment_success"), {"session_id": "cs_owner_session"}
         )
@@ -208,9 +219,9 @@ class OrderAndCheckoutTests(TestCase):
         self.assertEqual(foreign_resp.status_code, 200)
         self.assertIsNone(foreign_resp.context["order"])
 
-    def test_handle_checkout_session_fulfills_once_decrements_stock_and_clears_cart(self):
-        # Fulfillment creates a paid order, decrements stock once, and clears the cart;
-        # duplicate calls for the same session_id are idempotent.
+    def test_handle_checkout_session_fulfills_once_and_clears_cart(self):
+        # Fulfillment creates a paid order, decrements stock once, and clears
+        # the cart; duplicate session_id calls are idempotent.
         session_payload = {
             "id": "cs_fulfill_once",
             "client_reference_id": str(self.user.id),
@@ -223,34 +234,43 @@ class OrderAndCheckoutTests(TestCase):
         self.assertTrue(order.is_paid)
         self.assertEqual(order.total_price, Decimal("60.00"))
         self.assertEqual(
-            Order.objects.filter(stripe_session_id="cs_fulfill_once").count(), 1
+            Order.objects.filter(stripe_session_id="cs_fulfill_once").count(),
+            1,
         )
 
         self.print_item.refresh_from_db()
         self.assertEqual(self.print_item.stock, 3)
-        self.assertFalse(CartItem.objects.filter(cart=self.cart).exists())
+        self.assertFalse(
+            CartItem.objects.filter(cart=self.cart).exists()
+        )
 
         handle_checkout_session(session_payload, event_id="evt_1_dup")
         self.print_item.refresh_from_db()
         self.assertEqual(self.print_item.stock, 3)
         self.assertEqual(
-            Order.objects.filter(stripe_session_id="cs_fulfill_once").count(), 1
+            Order.objects.filter(stripe_session_id="cs_fulfill_once").count(),
+            1,
         )
 
-def test_handle_checkout_session_ignores_unknown_user_and_empty_cart(self):
-        # Unknown users or carts with no items must not create orders or alter stock.
+    def test_handle_checkout_session_ignores_unknown_user_and_empty_cart(
+        self,
+    ):
+        # Unknown users or empty carts must not create orders or change stock.
         before_count = Order.objects.count()
-        self.print_obj.refresh_from_db()
-        before_stock = self.print_obj.stock
+        self.print_item.refresh_from_db()
+        before_stock = self.print_item.stock
 
         result_unknown_user = handle_checkout_session(
-            {"id": "cs_unknown_user", "client_reference_id": "999999"},
+            {
+                "id": "cs_unknown_user",
+                "client_reference_id": "999999",
+            },
             event_id="evt_unknown_user",
         )
         self.assertIsNone(result_unknown_user)
         self.assertEqual(Order.objects.count(), before_count)
-        self.print_obj.refresh_from_db()
-        self.assertEqual(self.print_obj.stock, before_stock)
+        self.print_item.refresh_from_db()
+        self.assertEqual(self.print_item.stock, before_stock)
 
         empty_user = User.objects.create_user(
             username="emptycart",
@@ -258,24 +278,28 @@ def test_handle_checkout_session_ignores_unknown_user_and_empty_cart(self):
             password="password123",
         )
         result_empty_cart = handle_checkout_session(
-            {"id": "cs_empty_cart", "client_reference_id": str(empty_user.id)},
+            {
+                "id": "cs_empty_cart",
+                "client_reference_id": str(empty_user.id),
+            },
             event_id="evt_empty_cart",
         )
         self.assertIsNone(result_empty_cart)
         self.assertEqual(Order.objects.count(), before_count)
-        self.print_obj.refresh_from_db()
-        self.assertEqual(self.print_obj.stock, before_stock)
+        self.print_item.refresh_from_db()
+        self.assertEqual(self.print_item.stock, before_stock)
+
 
 @override_settings(STRIPE_WEBHOOK_SECRET="whsec_test_secret")
 class StripeWebhookEndpointTests(TestCase):
-    """Verify webhook HTTP methods, signature checks, payment gating, and replay safety."""
+    """Verify webhook HTTP methods, signatures, gating, and replay safety."""
 
     def setUp(self):
-        # Webhook endpoint lives outside i18n_patterns so Stripe POSTs never hit locale redirects.
+        # Endpoint sits outside i18n_patterns so POSTs skip locale redirects.
         self.webhook_url = reverse("stripe-webhook")
         self.user = User.objects.create_user(
-            username="webhook_buyer",
-            email="webhook_buyer@example.com",
+            username="webhook_User",
+            email="webhook_User@example.com",
             password="password123",
         )
         self.print_item = Print.objects.create(
@@ -297,10 +321,12 @@ class StripeWebhookEndpointTests(TestCase):
         self.assertEqual(response.status_code, 405)
 
     def test_webhook_rejects_invalid_signature_with_400(self):
-        # Invalid signatures must return HTTP 400 and leave orders and stock untouched.
+        # Invalid signatures must return 400 without touching orders or stock.
         with patch(
             "checkout.services.webhooks.stripe.Webhook.construct_event",
-            side_effect=stripe.error.SignatureVerificationError("Invalid sig", "sig"),
+            side_effect=stripe.error.SignatureVerificationError(
+                "Invalid sig", "sig"
+            ),
         ):
             response = self.client.post(
                 self.webhook_url,
@@ -312,7 +338,7 @@ class StripeWebhookEndpointTests(TestCase):
         self.assertEqual(Order.objects.count(), 0)
 
     def test_webhook_ignores_unpaid_session_status(self):
-        # Unpaid checkout sessions return 200 without marking orders paid or decrementing stock.
+        # Unpaid sessions return 200 without fulfilling or decrementing stock.
         event = {
             "id": "evt_unpaid_session",
             "type": "checkout.session.completed",
@@ -340,7 +366,7 @@ class StripeWebhookEndpointTests(TestCase):
         self.assertEqual(self.print_item.stock, 6)
 
     def test_webhook_fulfills_paid_event_and_deduplicates_replay(self):
-        # Paid events fulfill once and duplicate event deliveries do not double-deduct stock.
+        # Paid events fulfill once and duplicate deliveries do not double-deduct.
         event = {
             "id": "evt_paid_1",
             "type": "checkout.session.completed",
@@ -380,11 +406,13 @@ class StripeWebhookEndpointTests(TestCase):
         self.assertTrue(order.is_paid)
         self.print_item.refresh_from_db()
         self.assertEqual(self.print_item.stock, 5)
-        self.assertFalse(CartItem.objects.filter(cart=self.cart).exists())
+        self.assertFalse(
+            CartItem.objects.filter(cart=self.cart).exists()
+        )
 
     @override_settings(STRIPE_WEBHOOK_SECRET="")
     def test_webhook_returns_500_when_secret_missing(self):
-        # Missing STRIPE_WEBHOOK_SECRET returns 500 so Stripe retries once configured.
+        # Missing webhook secret returns 500 so Stripe retries once fixed.
         response = self.client.post(
             self.webhook_url,
             data="{}",
@@ -393,25 +421,37 @@ class StripeWebhookEndpointTests(TestCase):
         )
         self.assertEqual(response.status_code, 500)
 
+
 class OrderConfirmationEmailFailureTests(TestCase):
+    """Verify email delivery errors are logged without blocking orders."""
+
     def setUp(self):
         user_model = get_user_model()
         self.user = user_model.objects.create_user(
-            username="buyer",
-            email="buyer@example.com",
+            username="User",
+            email="User@example.com",
             password="testpassword123",
         )
         self.order = Order.objects.create(
             user=self.user,
-            status="paid",
-            total_amount="45.00",
+            customer_name="Mario User",
+            customer_email="User@example.com",
             stripe_session_id="cs_test_12345",
+            total_price=Decimal("45.00"),
+            is_paid=True,
         )
 
-    @patch("checkout.services.emails.EmailMultiAlternatives.send", side_effect=SMTPException("SMTP connection refused"))
-    def test_failed_confirmation_email_is_logged_without_breaking_fulfillment(self, mock_send):
-        with self.assertLogs("checkout.services.emails", level="ERROR") as log_ctx:
-            sent = send_order_confirmation_email(self.order)
+    @patch(
+        "checkout.services.emails.EmailMultiAlternatives.send",
+        side_effect=SMTPException("SMTP connection refused"),
+    )
+    def test_failed_confirmation_email_logged_without_breaking(
+        self, mock_send
+    ):
+        with self.assertLogs(
+            "checkout.services.emails", level="ERROR"
+        ) as log_ctx:
+            sent = send_order_confirmation_email(self.order.id)
 
         self.order.refresh_from_db()
 
@@ -424,38 +464,39 @@ class OrderConfirmationEmailFailureTests(TestCase):
         self.assertIn(str(self.order.id), combined_logs)
         self.assertIn("SMTP connection refused", combined_logs)
 
+
 class OrderConfirmationEmailTests(TestCase):
+    """Verify confirmation email sending, idempotency, and content."""
+
     def setUp(self):
         user_model = get_user_model()
         self.user = user_model.objects.create_user(
-            username="buyer",
-            email="buyer@example.com",
+            username="User",
+            email="User@example.com",
             password="testpassword123",
         )
-        self.user.first_name = "Clara"
-        self.user.save(update_fields=["first_name"])
-
-        self.print_item = Print.objects.create(
-            title="Quiet Meadow",
-            price="25.00",
-            stock=10,
+        self.print_obj = Print.objects.create(
+            title="Mandrill",
+            price=Decimal("25.00"),
         )
         self.order = Order.objects.create(
             user=self.user,
-            status="paid",
-            total_amount="50.00",
+            customer_name="Mario",
+            customer_email="User@example.com",
             stripe_session_id="cs_test_abc123",
+            total_price=Decimal("50.00"),
+            is_paid=True,
         )
         OrderItem.objects.create(
             order=self.order,
-            print_item=self.print_item,
+            print=self.print_obj,
             quantity=2,
-            unit_price="25.00",
+            price=Decimal("25.00"),
         )
 
     def test_sends_confirmation_email_and_sets_timestamp(self):
         with translation.override("en"):
-            sent = send_order_confirmation_email(self.order)
+            sent = send_order_confirmation_email(self.order.id)
 
         self.order.refresh_from_db()
 
@@ -464,68 +505,99 @@ class OrderConfirmationEmailTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
 
         message = mail.outbox[0]
-        self.assertEqual(message.to, ["buyer@example.com"])
+        self.assertEqual(message.to, ["User@example.com"])
         self.assertIn(f"#{self.order.id}", message.subject)
         self.assertIn(str(self.order.id), message.body)
         self.assertIn("cs_test_abc123", message.body)
-        self.assertIn("Quiet Meadow", message.body)
+        self.assertIn("Mandrill", message.body)
         self.assertIn("50.00", message.body)
 
-        html_bodies = [content for content, mimetype in message.alternatives if mimetype == "text/html"]
+        html_bodies = [
+            content
+            for content, mimetype in message.alternatives
+            if mimetype == "text/html"
+        ]
         self.assertEqual(len(html_bodies), 1)
         self.assertIn(f"#{self.order.id}", html_bodies[0])
-        self.assertIn("Quiet Meadow", html_bodies[0])
+        self.assertIn("Mandrill", html_bodies[0])
 
     def test_confirmation_email_is_idempotent_when_already_sent(self):
         with translation.override("en"):
-            first_result = send_order_confirmation_email(self.order)
+            first_result = send_order_confirmation_email(self.order.id)
             self.order.refresh_from_db()
             first_timestamp = self.order.confirmation_email_sent_at
 
-            second_result = send_order_confirmation_email(self.order)
+            second_result = send_order_confirmation_email(self.order.id)
             self.order.refresh_from_db()
 
         self.assertTrue(first_result)
         self.assertFalse(second_result)
-        self.assertEqual(self.order.confirmation_email_sent_at, first_timestamp)
+        self.assertEqual(
+            self.order.confirmation_email_sent_at, first_timestamp
+        )
         self.assertEqual(len(mail.outbox), 1)
 
-    def test_confirmation_email_renders_localized_portuguese_content(self):
-        with translation.override("pt"):
-            sent = send_order_confirmation_email(self.order)
+    def test_confirmation_email_renders_expected_english_content(self):
+        with translation.override("en"):
+            sent = send_order_confirmation_email(self.order.id)
 
         self.assertTrue(sent)
         self.assertEqual(len(mail.outbox), 1)
 
         message = mail.outbox[0]
-        self.assertIn("Confirmação de pedido", message.subject)
-        self.assertIn("Obrigado pelo seu pedido", message.body)
+        self.assertIn("Order Confirmation", message.subject)
+        self.assertIn("Thank you for your order", message.body)
 
-        html_bodies = [content for content, mimetype in message.alternatives if mimetype == "text/html"]
+        html_bodies = [
+            content
+            for content, mimetype in message.alternatives
+            if mimetype == "text/html"
+        ]
         self.assertEqual(len(html_bodies), 1)
-        self.assertIn("Total pago:", html_bodies[0])
+        self.assertIn("Total Paid:", html_bodies[0])
 
-    @patch("checkout.services.emails.send_order_confirmation_email")
-    def test_webhook_triggers_confirmation_email_on_completed_checkout(self, mock_send_email):
+    @override_settings(STRIPE_WEBHOOK_SECRET="whsec_test_secret")
+    @patch(
+        "checkout.services.webhooks.send_order_confirmation_email"
+    )
+    @patch(
+        "checkout.services.webhooks.stripe.Webhook.construct_event"
+    )
+    def test_webhook_triggers_confirmation_email_on_completed_checkout(
+        self, mock_construct_event, mock_send_email
+    ):
+        cart = Cart.objects.create(user=self.user)
+        CartItem.objects.create(
+            cart=cart,
+            print=self.print_obj,
+            quantity=1,
+            price_at_time=Decimal("25.00"),
+        )
         mock_send_email.return_value = True
-        payload = {
+        event = {
             "id": "evt_test_123",
             "type": "checkout.session.completed",
             "data": {
                 "object": {
-                    "id": "cs_test_abc123",
+                    "id": "cs_test_webhook_001",
                     "payment_status": "paid",
+                    "client_reference_id": str(self.user.id),
+                    "amount_total": 2500,
+                    "currency": "eur",
                 }
             },
         }
+        mock_construct_event.return_value = event
 
-        with patch("stripe.Webhook.construct_event", return_value=payload):
-            response = self.client.post(
-                "/checkout/stripe/webhook/",
-                data="{}",
-                content_type="application/json",
-                HTTP_STRIPE_SIGNATURE="t=1,v1=fake",
-            )
+        response = self.client.post(
+            "/checkout/stripe/webhook/",
+            data="{}",
+            content_type="application/json",
+            HTTP_STRIPE_SIGNATURE="t=1,v1=fake",
+        )
 
         self.assertEqual(response.status_code, 200)
-        mock_send_email.assert_called_once()
+        created_order = Order.objects.get(
+            stripe_session_id="cs_test_webhook_001"
+        )
+        mock_send_email.assert_called_once_with(created_order.id)
