@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hearth_design\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 01:44+0100\n"
+"POT-Creation-Date: 2026-11-30 15:30+0100\n"
 "PO-Revision-Date: 2026-11-11 00:00+0000\n"
 "Last-Translator: Silvio Streddi <1.space.channel.1@gmail.com>\n"
 "Language-Team: English\n"
@@ -455,6 +455,7 @@ msgstr ""
 
 #: .\hearth_shop\templates\base.html:10 .\hearth_shop\templates\base.html:28
 #: .\shop\templates\registration\delete_account.html:9
+#: .\shop\templates\shop\404.html:4
 msgid "Hearth Shop"
 msgstr ""
 
@@ -543,8 +544,8 @@ msgstr ""
 msgid "Footer navigation"
 msgstr ""
 
-#: .\hearth_shop\templates\base.html:294 .\shop\templates\shop\contact.html:8
-#: .\shop\templates\shop\contact.html:12
+#: .\hearth_shop\templates\base.html:294 .\shop\templates\shop\404.html:27
+#: .\shop\templates\shop\contact.html:8 .\shop\templates\shop\contact.html:12
 msgid "Contact Us"
 msgstr ""
 
@@ -701,7 +702,7 @@ msgstr ""
 msgid "Themes"
 msgstr ""
 
-#: .\shop\models.py:105
+#: .\shop\models.py:105 .\shop\templates\shop\404.html:24
 msgid "Photography"
 msgstr ""
 
@@ -954,6 +955,32 @@ msgstr ""
 #: .\shop\templates\registration\signup.html:76
 #: .\shop\templates\registration\signup.html:77
 msgid "Create Account"
+msgstr ""
+
+#: .\shop\templates\shop\404.html:4 .\shop\templates\shop\404.html:11
+msgid "Page Not Found"
+msgstr ""
+
+#: .\shop\templates\shop\404.html:6
+msgid ""
+"The requested page could not be found on HEARTH Design Shop. Return to the "
+"homepage or browse illustrations and photography prints."
+msgstr ""
+
+#: .\shop\templates\shop\404.html:13
+msgid "The page you are looking for does not exist or may have moved."
+msgstr ""
+
+#: .\shop\templates\shop\404.html:16
+msgid "Recovery navigation"
+msgstr ""
+
+#: .\shop\templates\shop\404.html:18
+msgid "Back to Shop"
+msgstr ""
+
+#: .\shop\templates\shop\404.html:21
+msgid "Illustrations"
 msgstr ""
 
 #: .\shop\templates\shop\_pagination.html:7

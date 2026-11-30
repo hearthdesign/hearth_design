@@ -151,7 +151,14 @@ class HomepageTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
 
+# ======================================================
+# 404 Test
+# ======================================================
 
-
+class Custom404Tests(TestCase):
+    def test_nonexistent_url_returns_custom_404_template(self):
+        response = self.client.get("/en/this-page-does-not-exist/")
+        self.assertEqual(response.status_code, 404)
+        self.assertTemplateUsed(response, "404.html")
 
 

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Page Not Found" %} | {% trans "Hearth Shop" %}{% endblock %}
+
+{% block meta_description %}{% trans "The requested page could not be found on HEARTH Design Shop. Return to the homepage or browse illustrations and photography prints." %}{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-404-heading">
+    <p class="error-code" aria-hidden="true">404</p>
+    <h2 id="error-404-heading">{% trans "Page Not Found" %}</h2>
+    <p class="error-message">
+        {% trans "The page you are looking for does not exist or may have moved." %}
+    </p>
+
+    <div class="error-actions" role="group" aria-label="{% trans 'Recovery navigation' %}">
+        <a href="{% url 'homepage' %}" class="btn-primary">
+            {% trans "Back to Shop" %}
+        </a>
+        <a href="{% url 'illustration_gallery' %}" class="btn-secondary">
+            {% trans "Illustrations" %}
+        </a>
+        <a href="{% url 'photography_gallery' %}" class="btn-secondary">
+            {% trans "Photography" %}
+        </a>
+        <a href="{% url 'contact' %}" class="btn-secondary">
+            {% trans "Contact Us" %}
+        </a>
+    </div>
+</section>
+{% endblock %}
