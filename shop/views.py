@@ -2,44 +2,43 @@
 
 import hashlib
 import logging
+from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
-from django.core.exceptions import ImproperlyConfigured
-from django.core.mail import send_mail
+from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
+from django.core.mail import send_mail
 from django.core.paginator import Paginator  # For pagination
 from django.db import transaction
-from django.http import HttpResponse, HttpResponseRedirect
+from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, translate_url
 from django.utils import timezone, translation
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
-from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from django.views.generic import TemplateView
 
-from urllib.parse import urlsplit
-
+from checkout.models import Cart
 
 from .forms import (
+    AccountDeleteForm,
     ContactForm,
     CustomSignupForm,
     PrintForm,
     ReviewForm,
-    AccountDeleteForm)
+)
 
 # Import all models
 from .models import ContactSubmission, Print, Theme
-from checkout.models import Cart
 
 logger = logging.getLogger(__name__)
 
 DELETE_ATTEMPT_LIMIT = 5
 DELETE_ATTEMPT_WINDOW_SECONDS = 900  # 15 minutes
+
 
 def _get_client_ip(request):
     forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
@@ -229,6 +228,7 @@ def theme_filter(request):
         },
     )
 
+
 @login_required  # Ensures only logged-in users can leave reviews
 def add_review(request, print_id):
     print_item = get_object_or_404(Print, id=print_id)
@@ -254,7 +254,9 @@ def add_review(request, print_id):
         form = ReviewForm()
 
     return render(
-        request, "shop/add_review.html", {"form": form, "print_item": print_item}
+        request,
+        "shop/add_review.html",
+        {"form": form, "print_item": print_item},
     )
 
 
@@ -284,18 +286,21 @@ def custom_set_language(request):
     valid_langs = [lang[0] for lang in settings.LANGUAGES]
 
     if lang_code in valid_langs:
-        # Activate the requested language for the current request/response cycle
+        # Activate the requested language for the current request/response
+        # cycle
         translation.activate(lang_code)
 
-        # Split path and query string so prefix stripping only inspects the path
+        # Split path and query string so prefix stripping only inspects the
+        # path
         split_url = urlsplit(raw_next)
         path_only = split_url.path or "/"
 
-        # Strip any existing language prefix case-insensitively (e.g., '/ja/', '/zh-hans/')
+        # Strip any existing language prefix case-insensitively (e.g., '/ja/',
+        # '/zh-hans/')
         for lang in valid_langs:
             prefix = f"/{lang.lower()}/"
             if path_only.lower().startswith(prefix):
-                path_only = "/" + path_only[len(prefix):]
+                path_only = "/" + path_only[len(prefix) :]
                 break
             if path_only.lower() == f"/{lang.lower()}":
                 path_only = "/"
@@ -308,7 +313,11 @@ def custom_set_language(request):
 
         if not translated_path:
             # Avoid guessing an unverified prefixed sub-path like /en/shop/
-            translated_path = f"/{url_lang_prefix}/" if lang_code != settings.LANGUAGE_CODE else "/"
+            translated_path = (
+                f"/{url_lang_prefix}/"
+                if lang_code != settings.LANGUAGE_CODE
+                else "/"
+            )
         elif translated_path == "/" and lang_code != settings.LANGUAGE_CODE:
             translated_path = f"/{url_lang_prefix}{clean_tail}"
 
@@ -319,7 +328,8 @@ def custom_set_language(request):
             else translated_path
         )
 
-        # Persist language in the official Django cookie using project cookie settings
+        # Persist language in the official Django cookie using project cookie
+        # settings
         response = HttpResponseRedirect(redirect_to)
         response.set_cookie(
             settings.LANGUAGE_COOKIE_NAME,
@@ -367,7 +377,9 @@ def contact_view(request):
                     ip_hash=ip_hash,
                     user_agent=user_agent,
                     submitted_at=timezone.now(),
-                    marketing_consent=form.cleaned_data.get("marketing_consent", False),
+                    marketing_consent=form.cleaned_data.get(
+                        "marketing_consent", False
+                    ),
                 )
 
                 # Send email to admin
@@ -384,7 +396,8 @@ def contact_view(request):
                 message = _(
                     "Hi %(name)s,\n\n"
                     "Thank you for reaching out to us. "
-                    "We've received your message and will get back to you shortly.\n\n"
+                    "We've received your message and will get back to you"
+                    "shortly.\n\n"
                     "Best regards,\n"
                     "Hearth Design Team"
                 ) % {"name": form.cleaned_data["name"]}
@@ -432,7 +445,8 @@ def delete_account(request):
         messages.error(
             request,
             _(
-                "Staff and administrator accounts cannot be deleted through this self-service form."
+                "Staff and administrator accounts cannot be deleted through "
+                "this self-service form."
             ),
         )
         return redirect("homepage")
@@ -445,7 +459,8 @@ def delete_account(request):
             messages.error(
                 request,
                 _(
-                    "Too many account deletion attempts. Please wait a few minutes and try again."
+                    "Too many account deletion attempts. Please wait a few "
+                    "minutes and try again."
                 ),
             )
             return render(
@@ -477,7 +492,9 @@ def delete_account(request):
             )
             return redirect("homepage")
 
-        cache.set(cache_key, attempts + 1, timeout=DELETE_ATTEMPT_WINDOW_SECONDS)
+        cache.set(
+            cache_key, attempts + 1, timeout=DELETE_ATTEMPT_WINDOW_SECONDS
+        )
     else:
         form = AccountDeleteForm(user=request.user)
 

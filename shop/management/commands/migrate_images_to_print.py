@@ -26,9 +26,13 @@ class Command(BaseCommand):
         year = today.strftime("%Y")
         month_day = today.strftime("%m%d")
         date_path = f"{year}/{month_day}"
-        media_dir = os.path.join(settings.MEDIA_ROOT, "prints", year, month_day)
+        media_dir = os.path.join(
+            settings.MEDIA_ROOT, "prints", year, month_day
+        )
         if not os.path.exists(media_dir):
-            self.stdout.write(self.style.WARNING(f"No folder found: {media_dir}"))
+            self.stdout.write(
+                self.style.WARNING(f"No folder found: {media_dir}")
+            )
             return
 
         imported = 0

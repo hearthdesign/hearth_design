@@ -1,6 +1,6 @@
 from django.conf import settings
 
-from .models import  Theme
+from .models import Theme
 
 
 def themes(request):

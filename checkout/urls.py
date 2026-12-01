@@ -5,11 +5,10 @@ from django.urls import path
 
 from . import views
 
-
-    # Note: The Stripe webhook endpoint is registered at the project level in
-    # hearth_shop/urls.py outside i18n_patterns
-    # This prevents language-prefix redirects from interfering
-    # with Stripe webhook deliveries.
+# Note: The Stripe webhook endpoint is registered at the project level in
+# hearth_shop/urls.py outside i18n_patterns
+# This prevents language-prefix redirects from interfering
+# with Stripe webhook deliveries.
 urlpatterns = [
     # Cart actions
     path("cart/", views.cart_view, name="cart_view"),

@@ -31,8 +31,10 @@ The platform includes artwork browsing, theme-based filtering, shopping cart fun
 - [Automated Testing](#automated-testing)
 - [Validation Testing](#validation-testing)
 - [Lighthouse Performance](#lighthouse-performance)
-- [PEP8 tested with Ruff (`charliermarsh.ruff`) extension](#pep8-tested-with-ruff-charliermarshruff-extension)
-- [Additional Project Documentation](#project-documentation)
+- [HTTPS Testing](#https-testing)
+- [PEP8 Code Quality with Ruff](#pep8-code-quality-with-ruff)
+- [Additional Project Documentation](#additional-project-documentation)
+- [Credits & External Resources](#credits--external-resources)
 - [License](#license)
 
 ---
@@ -398,6 +400,34 @@ hearth_design/
 ├── shop/
 └── hvenv/
 ```
+
+```text
+Category (1) ──< (N) Print (N) >──< (N) Theme
+                       │
+                       ├──< (N) Review >── (1) User
+                       │
+                       ├──< (N) CartItem >── (1) Cart ── (1) User
+                       │
+                       └──< (N) OrderItem >── (1) Order ── (0..1) User
+
+```
+
+#### Entity Breakdown
+**Category** (shop): Organizes site content sections (Print, Blog, Info).
+**Theme** (shop): Classifies artwork subjects (Nature, Animals, Architecture, Family, Abstract).
+**Print** (shop): Stores core artwork metadata (title, slug, type (photo | illustration), image, description, price, stock, is_active).
+**Review** (shop): Stores customer ratings and feedback for purchased prints.
+**Cart & CartItem** (checkout): Persists an authenticated user's active shopping cart and selected print quantities (price_at_time).
+**Order & OrderItem** (checkout): Records completed/pending Stripe checkout sessions (stripe_session_id, total_price, is_paid) and immutable line-item price snapshots.
+
+#### Database Relationships
+**Category** → Print (One-to-Many): Each Print belongs to a Category via a ForeignKey; a single Category can contain many prints.
+**Print** ↔ Theme (Many-to-Many): A Print can be tagged with multiple Theme subjects, and each Theme groups multiple prints (ManyToManyField).
+**User** → Cart (One-to-One): Each authenticated User has one persistent Cart (OneToOneField).
+**Cart** → CartItem ← Print (One-to-Many / Junction): A Cart holds multiple CartItem rows (ForeignKey), each referencing one Print (ForeignKey) with its selected quantity.
+**User** → Order (One-to-Many, Nullable on Account Deletion): An Order links to the purchasing User (ForeignKey, on_delete=models.SET_NULL), preserving order records for accounting if an account is deleted.
+**Order** → OrderItem ← Print (One-to-Many / Junction): An Order contains one or more OrderItem rows (ForeignKey), each referencing the purchased Print (ForeignKey) and locking in the unit price at checkout.
+**User & Print** → Review (One-to-Many): Authenticated buyers leave Review entries (ForeignKey to Print and nullable ForeignKey to User so reviews anonymize cleanly on account deletion).
 
 <details>
 <summary><strong>📁 docs</strong></summary>
@@ -947,10 +977,14 @@ normalizing language codes with |lower so switching between /en/ and /zh-hans/ k
 ```python
 USE_I18N = True
 LANGUAGES = [
-    ('en', 'English'),
-    ('de', 'Deutsch'),
-    ('fr', 'Français'),
-    ...
+    ("en", "English"),
+    ("de", "Deutsch"),
+    ("es", "Español"),
+    ("fr", "Français"),
+    ("it", "Italiano"),
+    ("ja", "日本語"),
+    ("pt", "Português"),
+    ("zh-hans", "简体中文"),
 ]
 ```
 
@@ -1021,11 +1055,64 @@ Specialized templates (homepage.html, illustration_gallery.html, photography_gal
 
 ## Django Tests
 
-Run:
-python manage.py test
+Run the full suite (or use --keepdb -v 2 to reuse the test database and inspect individual test names):
 
-Result:
-All tests passed successfully.
+Run:
+´´´
+python manage.py test
+python manage.py test --keepdb -v 2
+´´´
+
+### Coverage by Test Suite
+
+#### Cart, Stock & Checkout (checkout.tests — CartAndStockTests, OrderAndCheckoutTests):
+
+- Cart creation/string representation, login requirement, and logged-in cart access.
+
+- Adding to cart clamps quantity to available stock, and users cannot modify another user's cart items.
+
+- Checkout session creation leaves orders unpaid initially and calculates totals accurately.
+
+- handle_checkout_session links orders to the authenticated buyer from client_reference_id, fulfills once, clears the cart, guards against duplicate stripe_session_id values (IntegrityError), clamps concurrent oversold stock cleanly to 0, and ignores unknown users or empty carts.
+
+- payment_success remains read-only and does not expose or attach another user's order.
+
+#### Order History (checkout.tests — OrderHistoryTests):
+
+- Unauthenticated requests redirect (302) to the login URL rather than exposing order data.
+
+Strict user ownership (user=request.user): users only see their own orders, while other users' orders and unlinked user=None orders are excluded.
+
+- Renders order ID, created date, total price, line items, and Paid vs. Pending status; shows review links on Paid orders and hides them on Pending orders.
+
+- Handles empty order history cleanly without errors.
+
+#### Order Confirmation Emails (checkout.tests — OrderConfirmationEmailTests, OrderConfirmationEmailFailureTests):
+
+- Triggers confirmation emails on completed checkout webhooks, renders expected localized English copy, sets confirmation_email_sent_at for idempotency, and logs email delivery failures without breaking fulfillment.
+
+#### Stripe Webhook Endpoint (checkout.tests — StripeWebhookEndpointTests):
+
+- Rejects non-POST requests (405), invalid signatures/payloads (400), and missing STRIPE_WEBHOOK_SECRET configuration (500).
+
+- Ignores unpaid session statuses and fulfills paid events idempotently on replay.
+
+#### Shop, Pages, SEO & Error Handling (shop.tests, pages.tests):
+
+- Homepage loading, print and theme model creation, theme filtering, and authenticated vs. anonymous print upload permissions.
+
+- Cart, order history, and payment result route resolution.
+
+Custom 404 template rendering across default and language-prefixed URLs (/en/..., /de/...), plus robots.txt and sitemap.xml availability and validity.
+
+Localization Catalogs (.po / .mo)
+Translation catalogs (en, de, es, fr, it, ja, pt, zh_Hans) are compiled and verified to preserve python-format placeholders (%(name)s) and escaped newlines/multiline strings.
+
+### Result:
+
+Ran 41 tests in 61.287s
+
+**All automated tests pass (OK).**
 
 ---
 
@@ -1053,8 +1140,6 @@ https://jigsaw.w3.org/css-validator/
 ---
 
 ## JSHint results
-
-Result
 
 Metrics
 
@@ -1106,7 +1191,7 @@ The most complex function has a cyclomatic complexity value of 6 while the media
 
 ![alt text](docs\readme\image-9.png)
 
-Passed audits (21)
+### Passed audits (21)
 
 - [aria-*] attributes match their roles
 - [aria-hidden="true"] is not present on the document <body>
@@ -1132,7 +1217,7 @@ Passed audits (21)
 
 ![alt text](docs\readme\image-10.png)
 
-Passed audits (13)
+### Passed audits (13)
 
 - Uses HTTPS
 - Avoids deprecated APIs
@@ -1151,7 +1236,7 @@ Passed audits (13)
 
 ![alt text](docs\readme\image-22.png)
 
-Passed audits (8)
+### Passed audits (8)
 
 - Page isn’t blocked from indexing
 - Document has a <title> element
@@ -1165,19 +1250,16 @@ Passed audits (8)
 Latest production Lighthouse audit on 
 [https://hearth-design-044ecd91e469.herokuapp.com/en/](https://hearth-design-044ecd91e469.herokuapp.com/en/) (emulated mobile Slow 4G):
 
-Performance: 98
+**Performance: 98**
+**Accessibility: 100**
+**Best Practices: 100**
+**SEO: 100**
 
-Accessibility: 100
-
-Best Practices: 100
-
-SEO: 100
-
-Core Metrics: FCP 1.2 s, LCP 2.2 s, TBT 0 ms, CLS 0, Speed Index 1.4 s, TTFB ~120 ms
+**Core Metrics**: FCP 1.2 s, LCP 2.2 s, TBT 0 ms, CLS 0, Speed Index 1.4 s, TTFB ~120 ms
 
 Remaining optimization targets:
 
-Resize logo.avif to match its displayed size (~412x180, or up to 824x360 for retina) and re-compress the_world.avif to capture the ~49 KiB image savings, then run collectstatic and redeploy.
+Resize logo.avif to match its displayed size (~412x180, or up to 824x360 for retina) and re-compress the_world.avif to capture the ~49 KiB image savings, then run collectstatic and redeploy. (done✅)
 
 Lazy-load mc-validate.js on newsletter form interaction/submit so the ~140 KiB script does not load during initial page render.
 
@@ -1196,7 +1278,8 @@ Testing confirmed that HTTP requests are automatically redirected to HTTPS.
 
 ---
 
-## PEP8 tested with **Ruff** (`charliermarsh.ruff`) extension 
+## PEP8 Code Quality with **Ruff** 
+(`charliermarsh.ruff`)
 
 ```python
 ruff check .
@@ -1206,39 +1289,28 @@ ruff check .
 
 ### 1. Unused variable created:
 ```python
-cart, created = Cart.objects.get_or_create(
-user=request.user
-)
+cart, created = Cart.objects.get_or_create(user=request.user)
 ```
 
 Has been changed to:
 ```python
-cart, _ = Cart.objects.get_or_create(
-user=request.user
-)
+cart, _ = Cart.objects.get_or_create(user=request.user)
 ```
 
 ### 2. Unused variable event:
 ```python
-event, status_code = handle_stripe_webhook(
-payload,
-sig_header
-)
+event, status_code = handle_stripe_webhook(payload, sig_header)
 ```
 
 Has been changed to:
 ```python
-_event, status_code = handle_stripe_webhook(
-payload,
-sig_header
-)
+_event, status_code = handle_stripe_webhook(payload, sig_header)
 ```
 
 ### 3. Translation warning (INT001):
 ```Python
 message = _(
-f"Hi {form.cleaned_data['name']},\n\n"
-"Thank you for reaching out..."
+    f"Hi {form.cleaned_data['name']},\n\nThank you for reaching out..."
 )
 ```
 Wrong for Django i18n.
@@ -1247,14 +1319,12 @@ Has been replaced with:
 
 ```python
 message = _(
-"Hi %(name)s,\n\n"
-"Thank you for reaching out to us. "
-"We've received your message and will get back to you shortly.\n\n"
-"Best regards,\n"
-"Hearth Design Team"
-) % {
-"name": form.cleaned_data["name"]
-}
+    "Hi %(name)s,\n\n"
+    "Thank you for reaching out to us. "
+    "We've received your message and will get back to you shortly.\n\n"
+    "Best regards,\n"
+    "Hearth Design Team"
+) % {"name": form.cleaned_data["name"]}
 ```
 
 ### 4, Variable name change:
@@ -1264,7 +1334,7 @@ The variable "created" has been replaced with "_created"
 ### After executing the test (ruff check .)
 
 Result:
-All checks passed!
+**All checks passed!**
 
 ---
 
@@ -1277,6 +1347,40 @@ docs/
 ├── project_workflow.md
 ├── automated_testing.md
 └── manual_testing.md
+
+---
+
+## Credits & External Resources
+
+### Educational & Reference Sources
+- **[Code Institute](https://codeinstitute.net/):** Full-Stack Software Development curriculum, project structure guidance, and e-commerce concepts (including cart, checkout, and Stripe integration patterns).
+- ***Django 5 By Example*** by Antonio Melé (Packt Publishing): Architectural guidance for building an online store, order/payment workflows, and Django internationalization (`i18n`).
+- **[Django Documentation](https://docs.djangoproject.com/):** Core web framework, ORM expressions (`F()`, `Greatest()`, `select_for_update()`), authentication, localization (`makemessages` / `compilemessages`), and the `TestCase` framework.
+- **[MDN Web Docs](https://developer.mozilla.org/):** Reference for semantic HTML5, ARIA accessibility attributes, fluid CSS `clamp()`, and `prefers-reduced-motion` rules.
+
+### Frameworks, Cloud Services & Integration Documentation
+- **[Stripe](https://stripe.com/) & [Stripe Docs](https://docs.stripe.com/):** Hosted Checkout Sessions, `stripe` Python SDK, webhook signature verification (`stripe.Webhook.construct_event`), and idempotent payment fulfillment.
+- **[Cloudinary](https://cloudinary.com/) & [Cloudinary Docs](https://cloudinary.com/documentation):** Cloud image hosting, delivery, and media storage via `django-cloudinary-storage`.
+- **[Neon](https://neon.tech/) & [Neon Docs](https://neon.tech/docs):** Serverless PostgreSQL database hosting (`psycopg`, `dj-database-url`, `sslmode=require`).
+- **[Mailchimp](https://mailchimp.com/) & [Mailchimp Developer Docs](https://mailchimp.com/developer/):** Embedded newsletter subscription form and honeypot anti-spam field in the site footer.
+- **[Heroku](https://www.heroku.com/) & [Heroku Dev Center](https://devcenter.heroku.com/):** Cloud application hosting, Gunicorn process setup (`Procfile`), and environment config vars.
+- **[WhiteNoise](https://whitenoise.readthedocs.io/):** Compressed, cache-busted static file serving in production.
+
+### Community Q&A (Stack Overflow)
+- **[Django `i18n_patterns` and URL Language Prefixes](https://stackoverflow.com/questions/27475439/unable-to-set-language-after-using-i18n-pattern-to-show):** Reference for how language-prefixed URLs (`i18n_patterns`) interact with language switching and route resolution.
+- **[Django `i18n_patterns` Default Language Prefix Behavior](https://stackoverflow.com/questions/13636604/django-i18n-default-language-without-path-prefixes):** Reference for how Django prefixes URLs across active locales (`prefix_default_language`).
+- **[Django Translations & `compilemessages` Behavior](https://stackoverflow.com/questions/29687861/django-translations-does-not-work):** Reference for troubleshooting `.po` to `.mo` translation compilation and catalog updates.
+- **[Stripe Webhook Security & Signature Verification](https://stackoverflow.com/questions/28295996/how-to-ensure-security-in-stripe-webhooks) & [Stripe-Signature Mismatch Troubleshooting](https://stackoverflow.com/questions/72115626/why-does-the-stripe-signature-header-never-match-the-signature-of-request-body):** Reference for validating incoming Stripe webhook events and avoiding signing-secret mismatches.
+
+### Testing, Linting & Validation Tools
+- **[Ruff](https://docs.astral.sh/ruff/):** Python linting and PEP 8 compliance checks (`charliermarsh.ruff`).
+- **[W3C Markup Validation Service](https://validator.w3.org/) & [W3C CSS Validation Service](https://jigsaw.w3.org/css-validator/):** HTML5 and CSS3 standards validation.
+- **[JSHint](https://jshint.com/):** JavaScript static code analysis.
+- **[Google Lighthouse](https://developer.chrome.com/docs/lighthouse):** Performance, accessibility, best practices, and SEO auditing.
+
+### Original Artwork & Media
+- **Photography, Illustrations & Branding:** All print photography, digital illustrations, and brand logos featured in HEARTH Shop are original works created for the project.
+- **Wireframes & Device Mockups:** Created specifically for HEARTH Shop and stored under `docs/readme/`.
 
 ---
 

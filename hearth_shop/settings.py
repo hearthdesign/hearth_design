@@ -112,7 +112,7 @@ TEMPLATES = [
         "DIRS": [
             BASE_DIR / "hearth_shop" / "templates",
             BASE_DIR / "shop" / "templates",
-            BASE_DIR / "checkout" / "templates"
+            BASE_DIR / "checkout" / "templates",
         ],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -171,7 +171,9 @@ if DEBUG:
     }
 else:
     # Production on Heroku — Heroku injects DATABASE_URL automatically
-    DATABASES = {"default": dj_database_url.config(conn_max_age=600, ssl_require=True)}
+    DATABASES = {
+        "default": dj_database_url.config(conn_max_age=600, ssl_require=True)
+    }
 
 # -----------------------------
 # MEDIA STORAGE CONFIGURATION
@@ -291,5 +293,7 @@ EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "True").lower() == "true"
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "noreply@hearthdesign.example")
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "noreply@hearthdesign.example"
+)
 EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "10"))

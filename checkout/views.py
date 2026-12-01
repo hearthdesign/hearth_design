@@ -8,7 +8,6 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ImproperlyConfigured
-from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -30,6 +29,7 @@ logger = logging.getLogger(__name__)
 # ==========================================
 #               CART MANAGEMENT
 # ==========================================
+
 
 # ==========================================
 #               ADD TO CART
@@ -56,7 +56,8 @@ def add_to_cart(request):
     except (TypeError, ValueError):
         # Invalid quantity entered, set to 1 and show a warning message
         messages.warning(
-            request, _("Invalid quantity entered. Quantity has been reset to 1.")
+            request,
+            _("Invalid quantity entered. Quantity has been reset to 1."),
         )
         quantity = 1
 
@@ -65,7 +66,9 @@ def add_to_cart(request):
     if quantity < 1:
         messages.warning(
             request,
-            _("Quantity must be greater than zero. Quantity has been reset to 1."),
+            _(
+                "Quantity must be greater than zero. Quantity has been reset to 1."
+            ),
         )
         quantity = 1
 
@@ -100,7 +103,9 @@ def add_to_cart(request):
         requested_total = cart_item.quantity + quantity
 
         if requested_total > print_obj.stock:
-            messages.error(request, _("Requested quantity exceeds available stock."))
+            messages.error(
+                request, _("Requested quantity exceeds available stock.")
+            )
 
         # Clamp to current stock so cart quantity never exceeds available inventory
         cart_item.quantity = min(
@@ -110,7 +115,8 @@ def add_to_cart(request):
     cart_item.save()
 
     messages.success(
-        request, _('"%(title)s" added to your cart.') % {"title": print_obj.title}
+        request,
+        _('"%(title)s" added to your cart.') % {"title": print_obj.title},
     )
     return redirect("cart_view")
 
@@ -136,7 +142,9 @@ def cart_view(request):
 
     total = sum(item["total"] for item in items)
     return render(
-        request, "checkout/cart.html", {"cart_items": items, "cart_total": total}
+        request,
+        "checkout/cart.html",
+        {"cart_items": items, "cart_total": total},
     )
 
 
@@ -166,7 +174,9 @@ def increase_cart_quantity(request, item_id):
             },
         )
     else:
-        messages.warning(request, _("No additional stock is available for this item."))
+        messages.warning(
+            request, _("No additional stock is available for this item.")
+        )
 
     return redirect("cart_view")
 
@@ -174,7 +184,9 @@ def increase_cart_quantity(request, item_id):
 # Require user to be logged-in to remove items from cart
 @login_required
 def decrease_cart_quantity(request, item_id):
-    cart_item = get_object_or_404(CartItem, id=item_id, cart__user=request.user)
+    cart_item = get_object_or_404(
+        CartItem, id=item_id, cart__user=request.user
+    )
 
     if cart_item.quantity > 1:
         cart_item.quantity -= 1
@@ -193,7 +205,8 @@ def decrease_cart_quantity(request, item_id):
         cart_item.delete()
         messages.info(
             request,
-            _("'%(title)s' has been removed from your cart.") % {"title": item_title},
+            _("'%(title)s' has been removed from your cart.")
+            % {"title": item_title},
         )
 
     return redirect("cart_view")
@@ -202,7 +215,9 @@ def decrease_cart_quantity(request, item_id):
 @login_required
 def remove_from_cart(request, item_id):
 
-    cart_item = get_object_or_404(CartItem, id=item_id, cart__user=request.user)
+    cart_item = get_object_or_404(
+        CartItem, id=item_id, cart__user=request.user
+    )
 
     item_title = cart_item.print.title
     cart_item.delete()
@@ -212,7 +227,8 @@ def remove_from_cart(request, item_id):
     if remaining_items:
         messages.warning(
             request,
-            _("'%(title)s' has been removed from your cart.") % {"title": item_title},
+            _("'%(title)s' has been removed from your cart.")
+            % {"title": item_title},
         )
 
     # Notify the user when the last cart item is removed
@@ -327,7 +343,9 @@ def payment_success(request):
 
     if session_id:
         order = (
-            Order.objects.filter(stripe_session_id=session_id, user=request.user)
+            Order.objects.filter(
+                stripe_session_id=session_id, user=request.user
+            )
             .prefetch_related("items__print")
             .first()
         )

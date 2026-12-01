@@ -251,8 +251,8 @@ System check identified no issues (0 silenced).
 from django.test import TestCase
 from django.urls import reverse
 
+
 class SEOFilesTestCase(TestCase):
-    
     def test_robots_txt_returns_200(self):
         """Test that robots.txt is accessible and returns HTTP 200"""
         response = self.client.get("/robots.txt")

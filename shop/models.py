@@ -35,7 +35,9 @@ class Category(models.Model):
     description = models.TextField(blank=True)
 
     # Define the context in which the category is used
-    type = models.CharField(max_length=20, choices=TYPE_CHOICES, default="general")
+    type = models.CharField(
+        max_length=20, choices=TYPE_CHOICES, default="general"
+    )
     # Allows hierarchical nesting of categories
     parent = models.ForeignKey(
         "self",
@@ -113,7 +115,9 @@ class Print(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True, blank=True, max_length=200)
     type = models.CharField(max_length=20, choices=TYPE_CHOICES)
-    format = models.CharField(max_length=50, choices=FORMAT_CHOICES, blank=True)
+    format = models.CharField(
+        max_length=50, choices=FORMAT_CHOICES, blank=True
+    )
     size = models.CharField(max_length=50, blank=True)
     date = models.DateField(default=timezone.now)
     description = models.TextField(blank=True)
@@ -166,7 +170,9 @@ class Print(models.Model):
     @property
     def modal_url(self):
         if self.image:
-            return self.image.url.replace("/upload/", "/upload/f_auto,q_auto,w_1200/")
+            return self.image.url.replace(
+                "/upload/", "/upload/f_auto,q_auto,w_1200/"
+            )
         return ""
 
     def save(self, *args, **kwargs):
@@ -177,12 +183,15 @@ class Print(models.Model):
     def __str__(self):
         return self.title
 
+
 # Contact submission model
 class ContactSubmission(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField()
     message = models.TextField()
-    ip_hash = models.CharField(max_length=64, default="unknown")  # SHA-256 hash of IP
+    ip_hash = models.CharField(
+        max_length=64, default="unknown"
+    )  # SHA-256 hash of IP
     user_agent = models.TextField(default="unknown")
     submitted_at = models.DateTimeField(default=timezone.now)
     marketing_consent = models.BooleanField(default=False)
@@ -200,7 +209,10 @@ class Review(models.Model):
         Print, on_delete=models.CASCADE, related_name="reviews"
     )
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
     )
     rating = models.IntegerField(
         choices=[(i, str(i)) for i in range(1, 6)]

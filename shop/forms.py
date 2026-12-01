@@ -39,10 +39,16 @@ class ContactForm(forms.Form):
     message = forms.CharField(
         label=_("Message"),
         widget=forms.Textarea(
-            attrs={"class": "form-control", "placeholder": _("Your message"), "rows": 5}
+            attrs={
+                "class": "form-control",
+                "placeholder": _("Your message"),
+                "rows": 5,
+            }
         ),
     )
-    website = forms.CharField(required=False, widget=forms.HiddenInput)  # Honeypot
+    website = forms.CharField(
+        required=False, widget=forms.HiddenInput
+    )  # Honeypot
     privacy_agree = forms.BooleanField(
         label=_("I have read and agree to the Privacy Notice"), required=True
     )
@@ -58,7 +64,9 @@ class ReviewForm(forms.ModelForm):
     # Honeypot field: real users won't see or fill this out
     website = forms.CharField(
         required=False,
-        widget=forms.TextInput(attrs={"autocomplete": "off", "tabindex": "-1"}),
+        widget=forms.TextInput(
+            attrs={"autocomplete": "off", "tabindex": "-1"}
+        ),
     )
 
     class Meta:
@@ -67,7 +75,10 @@ class ReviewForm(forms.ModelForm):
         widgets = {
             "rating": forms.Select(attrs={"class": "form-control"}),
             "comment": forms.Textarea(
-                attrs={"rows": 4, "placeholder": "Write your thoughts on this print..."}
+                attrs={
+                    "rows": 4,
+                    "placeholder": "Write your thoughts on this print...",
+                }
             ),
         }
 

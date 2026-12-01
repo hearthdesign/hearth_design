@@ -28,11 +28,7 @@ def send_order_confirmation_email(order_id: int) -> bool:
     Returns True if sent, False otherwise.
     """
     with transaction.atomic():
-        order = (
-            Order.objects.select_for_update()
-            .filter(pk=order_id)
-            .first()
-        )
+        order = Order.objects.select_for_update().filter(pk=order_id).first()
         if not order or not order.is_paid:
             return False
         if order.confirmation_email_sent_at is not None:
@@ -52,7 +48,9 @@ def send_order_confirmation_email(order_id: int) -> bool:
         language_code = _resolve_language_code(order)
 
         with translation.override(language_code):
-            subject = _("Order Confirmation — Order #%(id)s") % {"id": order.id}
+            subject = _("Order Confirmation — Order #%(id)s") % {
+                "id": order.id
+            }
             text_body = render_to_string(
                 "checkout/emails/order_confirmation.txt", context
             )

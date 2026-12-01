@@ -13,7 +13,9 @@ from django.utils.translation import gettext_lazy as _
 # ==========================================
 class Cart(models.Model):
     # Each user has a single active shopping cart
-    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE
+    )
     # String reference avoids top-level circular imports with shop.models
     prints = models.ManyToManyField("shop.Print", through="CartItem")
 
@@ -45,16 +47,23 @@ class CartItem(models.Model):
         verbose_name = _("Cart Item")
         verbose_name_plural = _("Cart Items")
         constraints = [
-            models.UniqueConstraint(fields=["cart", "print"], name="unique_cart_print"),
+            models.UniqueConstraint(
+                fields=["cart", "print"], name="unique_cart_print"
+            ),
             models.CheckConstraint(
-                condition=models.Q(quantity__gt=0), name="cartitem_quantity_gt_0"
+                condition=models.Q(quantity__gt=0),
+                name="cartitem_quantity_gt_0",
             ),
         ]
 
     def __str__(self):
+        cart = getattr(self, "cart", None)
+        user = getattr(cart, "user", None)
+        username = getattr(user, "username", "Unknown User")
         if self.print:
-            return f"{self.quantity} x {self.print.title} in {self.cart.user.username}'s cart"
-        return f"{self.quantity} item(s) in {self.cart.user.username}'s cart"
+            title = getattr(self.print, "title", "Unknown Print")
+            return f"{self.quantity} x {title} in {username}'s cart"
+        return f"{self.quantity} item(s) in {username}'s cart"
 
 
 # ==========================================
@@ -78,7 +87,9 @@ class Order(models.Model):
         unique=True,
     )
     prints = models.ManyToManyField("shop.Print", through="OrderItem")
-    total_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    total_price = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     is_paid = models.BooleanField(default=False)
     confirmation_email_sent_at = models.DateTimeField(null=True, blank=True)
@@ -103,7 +114,9 @@ class Order(models.Model):
 #              ORDER ITEM MODEL
 # ==========================================
 class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
+    order = models.ForeignKey(
+        Order, on_delete=models.CASCADE, related_name="items"
+    )
     print = models.ForeignKey("shop.Print", on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
     price = models.DecimalField(max_digits=10, decimal_places=2)
@@ -114,4 +127,6 @@ class OrderItem(models.Model):
         verbose_name_plural = _("Order Items")
 
     def __str__(self):
-        return f"{self.quantity} x {self.print.title} in Order #{self.order.id}"
+        return (
+            f"{self.quantity} x {self.print.title} in Order #{self.order.id}"
+        )

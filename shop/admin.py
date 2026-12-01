@@ -32,12 +32,28 @@ class ThemeAdmin(admin.ModelAdmin):
 # Register the Print Model with the Admin site
 @admin.register(Print)
 class PrintAdmin(admin.ModelAdmin):
-    list_display = ("title", "type", "format", "size", "price", "stock", "is_active")
-    list_filter = ("type", "format", "is_active", "stock", "themes", "category")
+    list_display = (
+        "title",
+        "type",
+        "format",
+        "size",
+        "price",
+        "stock",
+        "is_active",
+    )
+    list_filter = (
+        "type",
+        "format",
+        "is_active",
+        "stock",
+        "themes",
+        "category",
+    )
     search_fields = ("title", "slug", "description")
     prepopulated_fields = {"slug": ("title",)}
     ordering = ("title",)
     filter_horizontal = ("themes",)
+
 
 # Register the ContactSubmission Model with the Admin site
 @admin.register(ContactSubmission)

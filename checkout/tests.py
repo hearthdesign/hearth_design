@@ -103,9 +103,7 @@ class CartAndStockTests(TestCase):
             reverse("remove_from_cart", args=[other_item.id])
         )
         self.assertEqual(response.status_code, 404)
-        self.assertTrue(
-            CartItem.objects.filter(id=other_item.id).exists()
-        )
+        self.assertTrue(CartItem.objects.filter(id=other_item.id).exists())
 
 
 class OrderAndCheckoutTests(TestCase):
@@ -190,9 +188,7 @@ class OrderAndCheckoutTests(TestCase):
         self.assertEqual(response["Location"], DummySession.url)
         mock_create.assert_called_once()
         self.assertEqual(Order.objects.count(), 0)
-        self.assertEqual(
-            CartItem.objects.filter(cart=self.cart).count(), 1
-        )
+        self.assertEqual(CartItem.objects.filter(cart=self.cart).count(), 1)
 
     def test_payment_success_view_read_only_and_hides_foreign_order(self):
         # Success view never marks orders paid and blocks other users.
@@ -240,9 +236,7 @@ class OrderAndCheckoutTests(TestCase):
 
         self.print_item.refresh_from_db()
         self.assertEqual(self.print_item.stock, 3)
-        self.assertFalse(
-            CartItem.objects.filter(cart=self.cart).exists()
-        )
+        self.assertFalse(CartItem.objects.filter(cart=self.cart).exists())
 
         handle_checkout_session(session_payload, event_id="evt_1_dup")
         self.print_item.refresh_from_db()
@@ -406,9 +400,7 @@ class StripeWebhookEndpointTests(TestCase):
         self.assertTrue(order.is_paid)
         self.print_item.refresh_from_db()
         self.assertEqual(self.print_item.stock, 5)
-        self.assertFalse(
-            CartItem.objects.filter(cart=self.cart).exists()
-        )
+        self.assertFalse(CartItem.objects.filter(cart=self.cart).exists())
 
     @override_settings(STRIPE_WEBHOOK_SECRET="")
     def test_webhook_returns_500_when_secret_missing(self):
@@ -557,12 +549,8 @@ class OrderConfirmationEmailTests(TestCase):
         self.assertIn("Total Paid:", html_bodies[0])
 
     @override_settings(STRIPE_WEBHOOK_SECRET="whsec_test_secret")
-    @patch(
-        "checkout.services.webhooks.send_order_confirmation_email"
-    )
-    @patch(
-        "checkout.services.webhooks.stripe.Webhook.construct_event"
-    )
+    @patch("checkout.services.webhooks.send_order_confirmation_email")
+    @patch("checkout.services.webhooks.stripe.Webhook.construct_event")
     def test_webhook_triggers_confirmation_email_on_completed_checkout(
         self, mock_construct_event, mock_send_email
     ):
@@ -601,3 +589,101 @@ class OrderConfirmationEmailTests(TestCase):
             stripe_session_id="cs_test_webhook_001"
         )
         mock_send_email.assert_called_once_with(created_order.id)
+
+
+class OrderHistoryTests(TestCase):
+    def setUp(self):
+        self.user_a = User.objects.create_user(
+            username="alice",
+            email="alice@example.com",
+            password="Password123!",
+        )
+        self.user_b = User.objects.create_user(
+            username="bob", email="bob@example.com", password="Password123!"
+        )
+        self.print_item = Print.objects.create(
+            title="Forest Hearth",
+            price=Decimal("25.00"),
+            stock=5,
+        )
+        self.url = reverse("order_history")
+
+    def test_unauthenticated_user_redirected_to_login(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response["Location"])
+
+    def test_user_sees_only_own_orders_and_fields_rendered(self):
+        paid_order = Order.objects.create(
+            user=self.user_a,
+            customer_name="Alice",
+            customer_email=self.user_a.email,
+            total_price=Decimal("50.00"),
+            is_paid=True,
+            stripe_session_id="cs_test_alice_paid",
+        )
+        OrderItem.objects.create(
+            order=paid_order,
+            print=self.print_item,
+            quantity=2,
+            price=Decimal("25.00"),
+        )
+
+        other_order = Order.objects.create(
+            user=self.user_b,
+            customer_name="Bob",
+            customer_email=self.user_b.email,
+            total_price=Decimal("99.00"),
+            is_paid=True,
+            stripe_session_id="cs_test_bob_123",
+        )
+
+        unlinked_order = Order.objects.create(
+            user=None,
+            customer_name="Legacy Alice",
+            customer_email=self.user_a.email,
+            total_price=Decimal("75.00"),
+            is_paid=True,
+            stripe_session_id="cs_test_unlinked_alice",
+        )
+
+        self.client.force_login(self.user_a)
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, f"Order #{paid_order.id}")
+        self.assertContains(response, "50.00")
+        self.assertContains(response, "Paid")
+        self.assertContains(response, "Forest Hearth")
+        self.assertContains(
+            response,
+            timezone.localtime(paid_order.created_at).strftime("%Y-%m-%d"),
+        )
+
+        self.assertNotContains(response, f"Order #{other_order.id}")
+        self.assertNotContains(response, "99.00")
+        self.assertNotContains(response, f"Order #{unlinked_order.id}")
+        self.assertNotContains(response, "75.00")
+
+    def test_pending_order_hides_review_link_and_shows_pending_status(self):
+        pending_order = Order.objects.create(
+            user=self.user_a,
+            customer_name="Alice",
+            customer_email=self.user_a.email,
+            total_price=Decimal("25.00"),
+            is_paid=False,
+        )
+        OrderItem.objects.create(
+            order=pending_order,
+            print=self.print_item,
+            quantity=1,
+            price=Decimal("25.00"),
+        )
+
+        self.client.force_login(self.user_a)
+        response = self.client.get(self.url)
+
+        self.assertContains(response, "Pending")
+        self.assertNotContains(
+            response, reverse("add_review", args=[self.print_item.id])
+        )

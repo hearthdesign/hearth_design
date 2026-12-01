@@ -3,13 +3,13 @@
 # ==========================================
 from django.contrib import admin
 
-
 from .models import (
     Cart,
     CartItem,
     Order,
     OrderItem,
 )
+
 
 # Register the Cart Model with the Admin site
 @admin.register(Cart)
@@ -40,6 +40,7 @@ class OrderAdmin(admin.ModelAdmin):
     list_filter = ("is_paid", "created_at")
     search_fields = ("customer_name", "customer_email")
     date_hierarchy = "created_at"
+
 
 # Register the OrderItem Model with the Admin site
 @admin.register(OrderItem)

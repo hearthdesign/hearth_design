@@ -2,6 +2,7 @@
 #             SHOP APP URL ROUTES
 # ==========================================
 from django.urls import path
+
 from . import views
 
 # ==========================================
@@ -39,6 +40,8 @@ urlpatterns = [
     # ==========================================
     #         LANGUAGE SWITCHER & ROBOTS
     # ==========================================
-    path("set-language/", views.custom_set_language, name="custom_set_language"),
+    path(
+        "set-language/", views.custom_set_language, name="custom_set_language"
+    ),
     path("robots.txt", views.RobotsTxtView.as_view(), name="robots_txt"),
 ]

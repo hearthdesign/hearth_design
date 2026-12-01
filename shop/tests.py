@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
-from django.urls import NoReverseMatch, reverse
+from django.urls import reverse
 from django.utils import translation
 
 from .models import Print, Theme
@@ -42,9 +42,11 @@ class PrintModelTest(TestCase):
 
         self.assertTrue(print_obj.in_stock)
 
+
 # ======================================================
 # Print Create Test
 # ======================================================
+
 
 class PrintCrudTests(TestCase):
     def setUp(self):
@@ -99,6 +101,7 @@ class PrintCrudTests(TestCase):
         self.assertEqual(created.type, "photo")
         self.assertTrue(created.image)
 
+
 # ======================================================
 # Theme Filter Tests
 # ======================================================
@@ -152,9 +155,11 @@ class HomepageTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
 
+
 # ======================================================
 # 404 Test
 # ======================================================
+
 
 class Custom404Tests(TestCase):
     def test_nonexistent_url_returns_custom_404_template(self):
@@ -162,11 +167,11 @@ class Custom404Tests(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertTemplateUsed(response, "404.html")
 
+
 # ==========================================================
 # Verify robots.txt, sitemap.xml, and custom 404 responses.
 # ==========================================================
 class SeoAndErrorHandlingTests(TestCase):
-
     def test_robots_txt_accessible_and_valid(self):
         response = self.client.get("/robots.txt")
         self.assertEqual(response.status_code, 200)
@@ -234,4 +239,6 @@ class CheckoutAndOrderRouteTests(TestCase):
             for route_name in ("payment_success", "payment_cancel"):
                 url = reverse(route_name)
                 response = self.client.get(url)
-                self.assertNotEqual(response.status_code, 404, f"{url} returned 404.")
+                self.assertNotEqual(
+                    response.status_code, 404, f"{url} returned 404."
+                )

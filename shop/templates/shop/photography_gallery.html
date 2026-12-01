@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n rating_tags cloudinary %}
 <!-- Photography gallery -->
-{% block title %}{% trans "Photography — HEARTH Shop" %}{% endblock %}
+{% block title %}{% trans "Photography" %} — {% trans "HEARTH Shop" %}{% endblock %}
 
 {% block meta_description %}
 <meta name="description" content="{% trans 'Browse A4 metal photography prints at HEARTH Shop. Contact us for custom sizes or formats.' %}">
@@ -16,104 +16,102 @@
 
 {% block content %}
 <section class="gallery-page-container" aria-labelledby="photography-heading">
-  <h1 id="photography-heading">{% trans "PHOTOGRAPHY" %}</h1>
-<div class="gallery-info-wrap">
-  <button
-    type="button"
-    class="gallery-info-trigger"
-    aria-expanded="false"
-    aria-controls="photography-format-info"
-  >
-    {% trans "Print & Format Info" %}
-    <span class="discover-cue" aria-hidden="true">▾</span>
-  </button>
+  <h1 id="photography-heading">{% trans "Photography" %}</h1>
+  <div class="gallery-info-wrap">
+    <button
+      type="button"
+      class="gallery-info-trigger"
+      aria-expanded="false"
+      aria-controls="photography-format-info"
+    >
+      {% trans "Print & Format Info" %}
+      <span class="discover-cue" aria-hidden="true">▾</span>
+    </button>
 
-  <div id="photography-format-info" class="gallery-subtitle" hidden>
-    <p>
-      {% blocktranslate trimmed %}
-      Printed on metal in A4 format. If you would like other sizes or formats, please
-      reach out through the contact form in the navigation bar.
-      {% endblocktranslate %}
-    </p>
+    <div id="photography-format-info" class="gallery-subtitle" hidden>
+      <p>
+        {% blocktranslate trimmed %}
+        Printed on metal in A4 format. If you would like other sizes or formats, please
+        reach out through the contact form in the navigation bar.
+        {% endblocktranslate %}
+      </p>
+    </div>
   </div>
-</div>
 
   <!-- ===========================
           GALLERY GRID
   ============================ -->
   <div class="gallery-grid"
-      role="list"
-      aria-label="{% trans 'Photography gallery' %}">
-      {% for print in page_obj %}
-      <!-- Parent wrapper to stack image and text vertically -->
-      <div class="gallery-card" role="listitem">
-        
-        <!-- ===========================
-                 THUMBNAIL
-        ============================ -->
-        <div class="thumbnail">
-          {% if print.image %}
-            <a href="#" 
-               data-image="{{ print.modal_url }}"
-               data-id="{{ print.id }}" 
-               data-title="{{ print.title }}"
-               data-price="{{ print.price }}">
-            <img
-                 src="{{ print.thumbnail_url }}"
-                 alt="{{ print.title }}"
-                 loading="lazy"
-                 decoding="async"
-                 width="150"
-                 height="150">       
-            </a>
+       role="list"
+       aria-label="{% trans 'Photography gallery' %}">
+    {% for print in page_obj %}
+    <div class="gallery-card" role="listitem">
 
-          {% else %}
-            <a href="#">
-              <img src="{% static 'images/placeholder.svg' %}"    
-                   alt="{% trans 'No image available' %}"
-                   width="150"
-                   height="150">
-            </a>
-          {% endif %}
-        </div>
+      <!-- ===========================
+               THUMBNAIL
+      ============================ -->
+      <div class="thumbnail">
+        {% if print.image %}
+          <a href="{{ print.modal_url }}"
+             role="button"
+             data-image="{{ print.modal_url }}"
+             data-id="{{ print.id }}"
+             data-title="{{ print.title }}"
+             data-price="{{ print.price }}">
+            <img
+              src="{{ print.thumbnail_url }}"
+              alt="{{ print.title }}"
+              loading="lazy"
+              decoding="async"
+              width="150"
+              height="150">
+          </a>
+        {% else %}
+          <img src="{% static 'images/placeholder.svg' %}"
+               alt="{% trans 'No image available' %}"
+               loading="lazy"
+               decoding="async"
+               width="150"
+               height="150">
+        {% endif %}
+      </div>
+
       <!-- ===========================
             CARD INFORMATION
       ============================ -->
-            <div class="card-info">
-                <h2 class="print-title">
-                    {{ print.title }}
-                </h2>
-                <p class="print-price">
-                    €{{ print.price }}
-                </p>
-          <!-- ===========================
-                  RATING
-          ============================ -->
-          <!-- SVG Stars and Review Count -->
-          <!-- SVG Stars and Review Count -->
-          <div
-            class="rating-badge"
-            role="img"
-            {% if print.num_reviews %}
-              {% translate "Average rating" as avg_label %}
-              {% translate "out of 5 from" as out_of_label %}
-              {% translate "reviews" as reviews_label %}
-              aria-label="{{ avg_label }} {{ print.avg_rating }} {{ out_of_label }} {{ print.num_reviews }} {{ reviews_label }}"
-            {% else %}
-              aria-label="{% translate 'No reviews yet' %}"
-            {% endif %}>
-            {{ print.avg_rating|render_stars }}
-            {% if print.num_reviews %}
-              <span class="review-count" aria-hidden="true">
-                ({{ print.num_reviews }})
-              </span>
-            {% else %}
-              <span class="no-reviews" aria-hidden="true">
-                {% translate "No reviews" %}
-              </span>
-            {% endif %}
-          </div>
-          
+      <div class="card-info">
+        <h2 class="print-title">
+          {{ print.title }}
+        </h2>
+        <p class="print-price">
+          €{{ print.price }}
+        </p>
+
+        <!-- ===========================
+                RATING
+        ============================ -->
+        <div
+          class="rating-badge"
+          role="img"
+          {% if print.num_reviews %}
+            {% translate "Average rating" as avg_label %}
+            {% translate "out of 5 from" as out_of_label %}
+            {% translate "reviews" as reviews_label %}
+            aria-label="{{ avg_label }} {{ print.avg_rating }} {{ out_of_label }} {{ print.num_reviews }} {{ reviews_label }}"
+          {% else %}
+            aria-label="{% translate 'No reviews yet' %}"
+          {% endif %}>
+          {{ print.avg_rating|render_stars }}
+          {% if print.num_reviews %}
+            <span class="review-count" aria-hidden="true">
+              ({{ print.num_reviews }})
+            </span>
+          {% else %}
+            <span class="no-reviews" aria-hidden="true">
+              {% translate "No reviews" %}
+            </span>
+          {% endif %}
+        </div>
       </div>
 
     </div>
@@ -124,10 +122,8 @@
 
   {% block pagination %}
     <div class="pagination-wrapper">
-        {% include "shop/_pagination.html" %}
+      {% include "shop/_pagination.html" %}
     </div>
   {% endblock %}
-  </section>
+</section>
 {% endblock %}
-
-
