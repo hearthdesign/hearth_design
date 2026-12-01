@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import NoReverseMatch, reverse
+from django.utils import translation
 
 from .models import Print, Theme
 
@@ -190,7 +191,7 @@ class SeoAndErrorHandlingTests(TestCase):
     def test_custom_404_template_on_missing_url(self):
         response = self.client.get("/this-page-does-not-exist-404/")
         self.assertEqual(response.status_code, 404)
-        self.assertTemplateUsed(response, "shop/404.html")
+        self.assertTemplateUsed(response, "404.html")
         self.assertContains(response, "Page Not Found", status_code=404)
 
     @override_settings(DEBUG=False)
@@ -198,11 +199,11 @@ class SeoAndErrorHandlingTests(TestCase):
         response = self.client.get("/de/this-page-does-not-exist-404/")
         self.assertIn(response.status_code, (404, 301, 302))
         if response.status_code == 404:
-            self.assertTemplateUsed(response, "shop/404.html")
+            self.assertTemplateUsed(response, "404.html")
 
 
 class CheckoutAndOrderRouteTests(TestCase):
-    """Verify checkout and order routes resolve and behave as expected."""
+    """Verify checkout and order routes resolve under i18n_patterns."""
 
     def setUp(self):
         user_model = get_user_model()
@@ -212,55 +213,25 @@ class CheckoutAndOrderRouteTests(TestCase):
             password="StrongTestPassword123!",
         )
 
-    def _assert_route_resolves(self, path_or_name, kwargs=None):
-        try:
-            url = reverse(path_or_name, kwargs=kwargs or {})
-        except NoReverseMatch:
-            url = path_or_name
-        response = self.client.get(url, follow=False)
-        self.assertNotEqual(
-            response.status_code,
-            404,
-            f"Route '{url}' returned 404.",
-        )
-        return response
-
     def test_cart_route_resolves_for_anonymous_user(self):
-        # Update '/checkout/cart/' or reverse name if your URL differs.
-        try:
-            url = reverse("checkout:cart")
-        except NoReverseMatch:
-            url = "/checkout/cart/"
-        response = self.client.get(url)
-        self.assertIn(response.status_code, (200, 302))
-        self.assertNotEqual(response.status_code, 404)
+        with translation.override("en"):
+            url = reverse("cart_view")
+            response = self.client.get(url)
+            self.assertIn(response.status_code, (200, 302))
 
     def test_order_history_requires_login_or_resolves_when_authenticated(self):
-        try:
-            url = reverse("checkout:order_history")
-        except NoReverseMatch:
-            url = "/checkout/orders/"
+        with translation.override("en"):
+            url = reverse("order_history")
+            anon_response = self.client.get(url)
+            self.assertIn(anon_response.status_code, (200, 302))
 
-        anon_response = self.client.get(url)
-        self.assertIn(anon_response.status_code, (200, 302))
-        self.assertNotEqual(anon_response.status_code, 404)
-
-        self.client.force_login(self.user)
-        auth_response = self.client.get(url)
-        self.assertEqual(auth_response.status_code, 200)
+            self.client.force_login(self.user)
+            auth_response = self.client.get(url)
+            self.assertEqual(auth_response.status_code, 200)
 
     def test_payment_result_routes_do_not_404(self):
-        for fallback_path, names in [
-            ("/checkout/success/", ["checkout:payment_success", "checkout:success"]),
-            ("/checkout/cancel/", ["checkout:payment_cancel", "checkout:cancel"]),
-        ]:
-            url = None
-            for name in names:
-                try:
-                    url = reverse(name)
-                    break
-                except NoReverseMatch:
-                    continue
-            target = url or fallback_path
-            response = self.client.get(target)
-            self.assertNotEqual(response.status_code, 404, f"{target} returned 404.")
+        with translation.override("en"):
+            for route_name in ("payment_success", "payment_cancel"):
+                url = reverse(route_name)
+                response = self.client.get(url)
+                self.assertNotEqual(response.status_code, 404, f"{url} returned 404.")
