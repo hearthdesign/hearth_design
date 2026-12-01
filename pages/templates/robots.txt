@@ -1,24 +1,24 @@
 User-agent: *
 
 # Authentication
-Disallow: /admin/
-Disallow: /login/
-Disallow: /logout/
-Disallow: /signup/
-Disallow: /accounts/
+Disallow: /*/admin/
+Disallow: /*/login/
+Disallow: /*/logout/
+Disallow: /*/signup/
+Disallow: /*/accounts/
 
 # User-specific content
-Disallow: /cart/
-Disallow: /orders/
-Disallow: /checkout/
+Disallow: /*/cart/
+Disallow: /*/orders/
+Disallow: /*/checkout/
 
 # Upload functionality
-Disallow: /upload/
+Disallow: /*/upload/
 
 # Payment pages
-Disallow: /shop/stripe/webhook/
-Disallow: /payment-success/
-Disallow: /payment-cancel/
+Disallow: /checkout/stripe/webhook/
+Disallow: /*/payment-success/
+Disallow: /*/payment-cancel/
 
 # Internal Django endpoints
 Disallow: /i18n/
