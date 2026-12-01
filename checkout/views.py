@@ -285,16 +285,11 @@ def create_checkout_session(request):
 # ==========================================
 @login_required
 def order_history(request):
-    # Match orders linked to the current user, plus legacy/unlinked orders matching
-    # their email only when user is null so foreign user accounts are never exposed.
-    user_filter = Q(user=request.user)
-    if request.user.email:
-        user_filter |= Q(user__isnull=True, customer_email__iexact=request.user.email)
 
     orders = (
-        Order.objects.filter(user_filter)
+        Order.objects.filter(user=request.user)
         .prefetch_related("items__print")
-        .distinct()
+        .order_by("-created_at", "-id")
     )
     return render(request, "checkout/order_history.html", {"orders": orders})
 

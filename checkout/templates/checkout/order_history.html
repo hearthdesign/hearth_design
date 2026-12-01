@@ -2,9 +2,9 @@
 {% load i18n %}
 
 {% comment %}
-  Order history page: displays orders belonging to the authenticated user (and
-  legacy unlinked orders matching their email), with paid vs. pending status
-  determined strictly by database state from webhook fulfillment.
+  Order history page: displays orders belonging to the authenticated user,
+  with paid vs. pending status determined strictly by database state from
+  webhook fulfillment.
 {% endcomment %}
 {% block title %}{% trans "My Orders" %}{% endblock %}
 

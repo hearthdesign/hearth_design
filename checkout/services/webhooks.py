@@ -5,7 +5,8 @@ import stripe
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
-from django.db.models import F
+from django.db.models import F, Value
+from django.db.models.functions import Greatest
 
 from checkout.models import Cart, Order, OrderItem
 from checkout.services.emails import send_order_confirmation_email
@@ -183,13 +184,12 @@ def handle_checkout_session(session, event_id=None):
                     expected_cents,
                 )
 
-        # Atomically decrement Print stock using F() expressions and clamp any
-        # raced/oversold stock cleanly to 0 so inventory never goes negative.
+        # Atomically decrement Print stock using F() and clamp to 0 with Greatest()
+        # so concurrent oversells never leave negative inventory.
         for order_item in order.items.select_related("print"):
-            Print.objects.filter(
-                pk=order_item.print_id, stock__gte=order_item.quantity
-            ).update(stock=F("stock") - order_item.quantity)
-            Print.objects.filter(pk=order_item.print_id, stock__lt=0).update(stock=0)
+            Print.objects.filter(pk=order_item.print_id).update(
+                stock=Greatest(F("stock") - order_item.quantity, Value(0))
+            )
 
         order.is_paid = True
         order.save(update_fields=["total_price", "is_paid"])
@@ -204,7 +204,5 @@ def handle_checkout_session(session, event_id=None):
     # duplicate sends via confirmation_email_sent_at and logs any email errors.
     if order and order.is_paid:
         send_order_confirmation_email(order.id)
-
-    return order
 
     return order
