@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hearth_design\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 15:30+0100\n"
+"POT-Creation-Date: 2026-12-01 14:29+0100\n"
 "PO-Revision-Date: 2026-11-11 00:00+0000\n"
 "Last-Translator: Silvio Streddi <1.space.channel.1@gmail.com>\n"
 "Language-Team: English\n"
@@ -81,8 +81,8 @@ msgid "Shopping cart items"
 msgstr ""
 
 #: .\checkout\templates\checkout\cart.html:27
-#: .\shop\templates\shop\illustration_gallery.html:62
-#: .\shop\templates\shop\photography_gallery.html:62
+#: .\shop\templates\shop\illustration_gallery.html:73
+#: .\shop\templates\shop\photography_gallery.html:73
 #: .\shop\templates\shop\themed_gallery.html:68
 msgid "No image available"
 msgstr ""
@@ -423,40 +423,75 @@ msgstr ""
 
 #: .\hearth_shop\settings.py:224
 msgid "English"
-msgstr ""
+msgstr "English"
 
 #: .\hearth_shop\settings.py:225
 msgid "Deutsch"
-msgstr ""
+msgstr "Deutsch"
 
 #: .\hearth_shop\settings.py:226
 msgid "Français"
-msgstr ""
+msgstr "Français"
 
 #: .\hearth_shop\settings.py:227
 msgid "Español"
-msgstr ""
+msgstr "Español"
 
 #: .\hearth_shop\settings.py:228
 msgid "Italiano"
-msgstr ""
+msgstr "Italiano"
 
 #: .\hearth_shop\settings.py:229
 msgid "Português"
-msgstr ""
+msgstr "Português"
 
 #: .\hearth_shop\settings.py:230
 msgid "中文"
-msgstr ""
+msgstr "中文"
 
 #: .\hearth_shop\settings.py:231
 msgid "日本語"
+msgstr "日本語"
+
+#: .\hearth_shop\templates\404.html:4 .\hearth_shop\templates\404.html:11
+msgid "Page Not Found"
 msgstr ""
 
-#: .\hearth_shop\templates\base.html:10 .\hearth_shop\templates\base.html:28
+#: .\hearth_shop\templates\404.html:4 .\hearth_shop\templates\base.html:10
+#: .\hearth_shop\templates\base.html:28
 #: .\shop\templates\registration\delete_account.html:9
-#: .\shop\templates\shop\404.html:4
 msgid "Hearth Shop"
+msgstr ""
+
+#: .\hearth_shop\templates\404.html:6
+msgid ""
+"The requested page could not be found on HEARTH Design Shop. Return to the "
+"homepage or browse illustrations and photography prints."
+msgstr ""
+
+#: .\hearth_shop\templates\404.html:13
+msgid "The page you are looking for does not exist or may have moved."
+msgstr ""
+
+#: .\hearth_shop\templates\404.html:16
+msgid "Recovery navigation"
+msgstr ""
+
+#: .\hearth_shop\templates\404.html:18
+msgid "Back to Shop"
+msgstr ""
+
+#: .\hearth_shop\templates\404.html:21
+msgid "Illustrations"
+msgstr ""
+
+#: .\hearth_shop\templates\404.html:24 .\shop\models.py:105
+msgid "Photography"
+msgstr ""
+
+#: .\hearth_shop\templates\404.html:27 .\hearth_shop\templates\base.html:294
+#: .\shop\templates\shop\contact.html:8 .\shop\templates\shop\contact.html:23
+msgid "Contact Us"
 msgstr ""
 
 #: .\hearth_shop\templates\base.html:13
@@ -544,19 +579,14 @@ msgstr ""
 msgid "Footer navigation"
 msgstr ""
 
-#: .\hearth_shop\templates\base.html:294 .\shop\templates\shop\404.html:27
-#: .\shop\templates\shop\contact.html:8 .\shop\templates\shop\contact.html:12
-msgid "Contact Us"
-msgstr ""
-
 #: .\hearth_shop\templates\base.html:295
 #: .\shop\templates\shop\privacy_policy.html:6
-#: .\shop\templates\shop\privacy_policy.html:10
+#: .\shop\templates\shop\privacy_policy.html:21
 msgid "Privacy Policy"
 msgstr ""
 
 #: .\hearth_shop\templates\base.html:296 .\shop\templates\shop\terms.html:8
-#: .\shop\templates\shop\terms.html:12
+#: .\shop\templates\shop\terms.html:23
 msgid "Terms of Service"
 msgstr ""
 
@@ -577,7 +607,7 @@ msgid "ILLUSTRATION"
 msgstr ""
 
 #: .\hearth_shop\templates\includes\navbar.html:16
-#: .\shop\templates\shop\photography_gallery.html:8
+#: .\shop\templates\shop\photography_gallery.html:19
 msgid "PHOTOGRAPHY"
 msgstr ""
 
@@ -649,11 +679,11 @@ msgstr ""
 msgid "Your message"
 msgstr ""
 
-#: .\shop\forms.py:47 .\shop\templates\shop\contact.html:87
+#: .\shop\forms.py:47 .\shop\templates\shop\contact.html:98
 msgid "I have read and agree to the Privacy Notice"
 msgstr ""
 
-#: .\shop\forms.py:51 .\shop\templates\shop\contact.html:93
+#: .\shop\forms.py:51 .\shop\templates\shop\contact.html:104
 msgid "I would like to receive updates about new art, offers, and newsletters"
 msgstr ""
 
@@ -702,11 +732,7 @@ msgstr ""
 msgid "Themes"
 msgstr ""
 
-#: .\shop\models.py:105 .\shop\templates\shop\404.html:24
-msgid "Photography"
-msgstr ""
-
-#: .\shop\models.py:106 .\shop\templates\shop\illustration_gallery.html:8
+#: .\shop\models.py:106 .\shop\templates\shop\illustration_gallery.html:19
 msgid "Illustration"
 msgstr ""
 
@@ -940,7 +966,7 @@ msgid "Username:"
 msgstr ""
 
 #: .\shop\templates\registration\signup.html:35
-#: .\shop\templates\shop\contact.html:41
+#: .\shop\templates\shop\contact.html:52
 msgid "Email:"
 msgstr ""
 
@@ -957,32 +983,6 @@ msgstr ""
 msgid "Create Account"
 msgstr ""
 
-#: .\shop\templates\shop\404.html:4 .\shop\templates\shop\404.html:11
-msgid "Page Not Found"
-msgstr ""
-
-#: .\shop\templates\shop\404.html:6
-msgid ""
-"The requested page could not be found on HEARTH Design Shop. Return to the "
-"homepage or browse illustrations and photography prints."
-msgstr ""
-
-#: .\shop\templates\shop\404.html:13
-msgid "The page you are looking for does not exist or may have moved."
-msgstr ""
-
-#: .\shop\templates\shop\404.html:16
-msgid "Recovery navigation"
-msgstr ""
-
-#: .\shop\templates\shop\404.html:18
-msgid "Back to Shop"
-msgstr ""
-
-#: .\shop\templates\shop\404.html:21
-msgid "Illustrations"
-msgstr ""
-
 #: .\shop\templates\shop\_pagination.html:7
 #: .\shop\templates\shop\_pagination.html:11
 msgid "Previous"
@@ -997,23 +997,29 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: .\shop\templates\shop\contact.html:18
+#: .\shop\templates\shop\contact.html:11
+msgid ""
+"Get in touch with HEARTH Shop for custom print sizes, order inquiries, or "
+"general questions."
+msgstr ""
+
+#: .\shop\templates\shop\contact.html:29
 msgid "Contact us form"
 msgstr ""
 
-#: .\shop\templates\shop\contact.html:30
+#: .\shop\templates\shop\contact.html:41
 msgid "Name:"
 msgstr ""
 
-#: .\shop\templates\shop\contact.html:52
+#: .\shop\templates\shop\contact.html:63
 msgid "Message:"
 msgstr ""
 
-#: .\shop\templates\shop\contact.html:68
+#: .\shop\templates\shop\contact.html:79
 msgid "Privacy Notice"
 msgstr ""
 
-#: .\shop\templates\shop\contact.html:71
+#: .\shop\templates\shop\contact.html:82
 msgid ""
 "When you submit this form, we collect your name, email address, and message "
 "for the sole purpose of responding to your inquiry. Technical metadata (such "
@@ -1024,99 +1030,112 @@ msgid ""
 "access, correction, or deletion of your data at any time."
 msgstr ""
 
-#: .\shop\templates\shop\contact.html:99 .\shop\templates\shop\contact.html:100
+#: .\shop\templates\shop\contact.html:110
+#: .\shop\templates\shop\contact.html:111
 msgid "Send Message"
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:4 .\shop\templates\shop\homepage.html:8
+#: .\shop\templates\shop\homepage.html:4 .\shop\templates\shop\homepage.html:19
 #: .\shop\templates\shop\illustration_gallery.html:4
 msgid "Welcome to HEARTH Shop"
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:10
+#: .\shop\templates\shop\homepage.html:7
+msgid ""
+"Explore nature, family, and kid-friendly illustrations and photographs at "
+"HEARTH Shop—art made to bring calm and warmth into everyday spaces."
+msgstr ""
+
+#: .\shop\templates\shop\homepage.html:21
 msgid ""
 "A nature, family, and kid-friendly selection of illustrations and "
 "photographs made to bring calm and warmth into everyday spaces. Feel free to "
 "browse through the collections at your own pace."
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:20
+#: .\shop\templates\shop\homepage.html:31
 msgid "Discover Our Art — read the story behind HEARTH"
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:21
+#: .\shop\templates\shop\homepage.html:32
 msgid "Discover Our Art"
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:32
+#: .\shop\templates\shop\homepage.html:43
 msgid "A place for art between the earth and the heart."
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:35
+#: .\shop\templates\shop\homepage.html:46
 msgid ""
 "While a hearth already carries its own quiet meaning, HEARTH is also a "
 "gentle wordplay on two values behind our work: heart and earth."
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:39
+#: .\shop\templates\shop\homepage.html:50
 msgid ""
 "“Whoever wants to know something about me—as an artist, which alone is "
 "significant—should look attentively at my pictures and there seek to "
 "recognize what I am and what I want.”"
 msgstr ""
 
-#: .\shop\templates\shop\homepage.html:41
+#: .\shop\templates\shop\homepage.html:52
 msgid "Gustav Klimt"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:16
-#: .\shop\templates\shop\photography_gallery.html:16
+#: .\shop\templates\shop\illustration_gallery.html:7
+msgid ""
+"Browse A4 laser-engraved original illustrations hand-coloured with acrylics "
+"at HEARTH Shop."
+msgstr ""
+
+#: .\shop\templates\shop\illustration_gallery.html:27
+#: .\shop\templates\shop\photography_gallery.html:27
 msgid "Print & Format Info"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:22
+#: .\shop\templates\shop\illustration_gallery.html:33
 msgid ""
 "Laser-engraved original graphics hand-coloured with acrylic colours in A4 "
 "format. If you would like other sizes or formats, please reach out through "
 "the contact form in the navigation bar."
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:35
+#: .\shop\templates\shop\illustration_gallery.html:46
 msgid "Illustration gallery"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:86
-#: .\shop\templates\shop\photography_gallery.html:87
+#: .\shop\templates\shop\illustration_gallery.html:97
+#: .\shop\templates\shop\photography_gallery.html:98
 #: .\shop\templates\shop\themed_gallery.html:95
 msgid "Average rating"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:87
-#: .\shop\templates\shop\photography_gallery.html:88
+#: .\shop\templates\shop\illustration_gallery.html:98
+#: .\shop\templates\shop\photography_gallery.html:99
 #: .\shop\templates\shop\themed_gallery.html:96
 msgid "out of 5 from"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:88
-#: .\shop\templates\shop\photography_gallery.html:89
+#: .\shop\templates\shop\illustration_gallery.html:99
+#: .\shop\templates\shop\photography_gallery.html:100
 #: .\shop\templates\shop\themed_gallery.html:97
 msgid "reviews"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:91
-#: .\shop\templates\shop\photography_gallery.html:92
+#: .\shop\templates\shop\illustration_gallery.html:102
+#: .\shop\templates\shop\photography_gallery.html:103
 #: .\shop\templates\shop\themed_gallery.html:100
 msgid "No reviews yet"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:100
-#: .\shop\templates\shop\photography_gallery.html:101
+#: .\shop\templates\shop\illustration_gallery.html:111
+#: .\shop\templates\shop\photography_gallery.html:112
 #: .\shop\templates\shop\themed_gallery.html:109
 msgid "No reviews"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:109
-#: .\shop\templates\shop\photography_gallery.html:110
+#: .\shop\templates\shop\illustration_gallery.html:120
+#: .\shop\templates\shop\photography_gallery.html:121
 msgid "No prints found."
 msgstr ""
 
@@ -1124,17 +1143,29 @@ msgstr ""
 msgid "Photography — HEARTH Shop"
 msgstr ""
 
-#: .\shop\templates\shop\photography_gallery.html:22
+#: .\shop\templates\shop\photography_gallery.html:7
+msgid ""
+"Browse A4 metal photography prints at HEARTH Shop. Contact us for custom "
+"sizes or formats."
+msgstr ""
+
+#: .\shop\templates\shop\photography_gallery.html:33
 msgid ""
 "Printed on metal in A4 format. If you would like other sizes or formats, "
 "please reach out through the contact form in the navigation bar."
 msgstr ""
 
-#: .\shop\templates\shop\photography_gallery.html:35
+#: .\shop\templates\shop\photography_gallery.html:46
 msgid "Photography gallery"
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:13
+#: .\shop\templates\shop\privacy_policy.html:9
+msgid ""
+"Read the HEARTH Shop Privacy Policy on personal data collection, payment "
+"processing, storage, and your GDPR rights."
+msgstr ""
+
+#: .\shop\templates\shop\privacy_policy.html:24
 msgid ""
 "We take the protection of your personal data seriously. This website "
 "processes personal information in accordance with the General Data "
@@ -1142,70 +1173,70 @@ msgid ""
 "protection laws."
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:17
+#: .\shop\templates\shop\privacy_policy.html:28
 msgid "Data We Collect"
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:19
+#: .\shop\templates\shop\privacy_policy.html:30
 msgid ""
 "When you place an order, contact us through a form, or create an account, we "
 "may collect your name, email address, billing and shipping information, and "
 "details necessary to process your request."
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:24
+#: .\shop\templates\shop\privacy_policy.html:35
 msgid "Purpose of Processing"
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:26
+#: .\shop\templates\shop\privacy_policy.html:37
 msgid ""
 "Personal data is processed solely for the purpose of providing our services, "
 "fulfilling orders, responding to inquiries, maintaining security, and "
 "complying with legal obligations."
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:31
+#: .\shop\templates\shop\privacy_policy.html:42
 msgid "Payments"
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:33
+#: .\shop\templates\shop\privacy_policy.html:44
 msgid ""
 "Payments are processed through trusted third-party payment providers. We do "
 "not store complete payment card information on our servers."
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:38
+#: .\shop\templates\shop\privacy_policy.html:49
 msgid "Data Storage"
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:40
+#: .\shop\templates\shop\privacy_policy.html:51
 msgid ""
 "Personal data is stored only for as long as necessary to fulfil contractual, "
 "legal, or operational requirements and is deleted when no longer needed."
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:45
+#: .\shop\templates\shop\privacy_policy.html:56
 msgid "Your Rights"
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:47
+#: .\shop\templates\shop\privacy_policy.html:58
 msgid ""
 "Under the GDPR, you have the right to access, correct, restrict, delete, or "
 "transfer your personal data, as well as the right to object to certain "
 "processing activities."
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:52
+#: .\shop\templates\shop\privacy_policy.html:63
 msgid "Contact"
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:54
+#: .\shop\templates\shop\privacy_policy.html:65
 msgid ""
 "For questions regarding privacy or data protection, please use the contact "
 "form available on this website."
 msgstr ""
 
-#: .\shop\templates\shop\privacy_policy.html:59
+#: .\shop\templates\shop\privacy_policy.html:70
 msgid "Last updated:"
 msgstr ""
 
@@ -1226,46 +1257,52 @@ msgstr ""
 msgid "Post Review"
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:13
+#: .\shop\templates\shop\terms.html:11
+msgid ""
+"Review the HEARTH Shop Terms of Service covering order availability, user "
+"accounts, and contact information."
+msgstr ""
+
+#: .\shop\templates\shop\terms.html:24
 msgid "Last updated: November 2026"
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:17
+#: .\shop\templates\shop\terms.html:28
 msgid "Acceptance of Terms"
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:19
+#: .\shop\templates\shop\terms.html:30
 msgid ""
 "By accessing and using HEARTH Shop, you accept and agree to be bound by the "
 "terms and provision of this agreement."
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:24
+#: .\shop\templates\shop\terms.html:35
 msgid "Products and Orders"
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:26
+#: .\shop\templates\shop\terms.html:37
 msgid ""
 "All orders are subject to availability and confirmation of the order price. "
 "We reserve the right to refuse any order placed with us."
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:31
+#: .\shop\templates\shop\terms.html:42
 msgid "User Accounts"
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:33
+#: .\shop\templates\shop\terms.html:44
 msgid ""
 "If you create an account on the website, you are responsible for maintaining "
 "the security of your account and you are fully responsible for all "
 "activities that occur under the account."
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:38
+#: .\shop\templates\shop\terms.html:49
 msgid "Contact Information"
 msgstr ""
 
-#: .\shop\templates\shop\terms.html:40
+#: .\shop\templates\shop\terms.html:51
 msgid ""
 "If you have any questions about these Terms, please contact us via our "
 "contact page."

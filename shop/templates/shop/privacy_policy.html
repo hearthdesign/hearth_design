@@ -4,6 +4,17 @@
 {% comment %} PRIVATE POLICY {% endcomment %}
 {% block title %}{% trans "Privacy Policy" %}{% endblock %}
 
+{% block meta_description %}
+<meta name="description" content="{% trans 'Read the HEARTH Shop Privacy Policy on personal data collection, payment processing, storage, and your GDPR rights.' %}">
+{% endblock %}
+
+{% block canonical %}
+{% url 'privacy_policy' as page_url %}
+{% if page_url and request %}
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ page_url }}">
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <article class="container privacy-policy-page" aria-labelledby="privacy-policy-heading">
     <h1 id="privacy-policy-heading">{% trans "Privacy Policy" %}</h1>

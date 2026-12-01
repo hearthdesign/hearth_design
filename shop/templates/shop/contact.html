@@ -7,6 +7,17 @@
 {% endcomment %}
 {% block title %}{% trans "Contact Us" %}{% endblock %}
 
+{% block meta_description %}
+<meta name="description" content="{% trans 'Get in touch with HEARTH Shop for custom print sizes, order inquiries, or general questions.' %}">
+{% endblock %}
+
+{% block canonical %}
+{% url 'contact' as page_url %}
+{% if page_url and request %}
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ page_url }}">
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <section class="contact-container" aria-labelledby="contact-heading">
   <h2 id="contact-heading">{% trans "Contact Us" %}</h2>

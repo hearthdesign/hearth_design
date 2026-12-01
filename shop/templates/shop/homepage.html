@@ -3,6 +3,17 @@
 <!-- Homepage -->
 {% block title %}{% trans "Welcome to HEARTH Shop" %}{% endblock %}
 
+{% block meta_description %}
+<meta name="description" content="{% trans 'Explore nature, family, and kid-friendly illustrations and photographs at HEARTH Shop—art made to bring calm and warmth into everyday spaces.' %}">
+{% endblock %}
+
+{% block canonical %}
+{% url 'homepage' as page_url %}
+{% if page_url and request %}
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ page_url }}">
+{% endif %}
+{% endblock %}
+
 {% block content %}
     <section class="home-intro" aria-labelledby="home-welcome-heading">
         <h2 id="home-welcome-heading">{% trans "Welcome to HEARTH Shop" %}</h2>

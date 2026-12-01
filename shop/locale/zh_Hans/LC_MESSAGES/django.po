@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hearth_design\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 15:30+0100\n"
+"POT-Creation-Date: 2026-12-01 14:29+0100\n"
 "PO-Revision-Date: 2026-11-11 00:00+0000\n"
 "Last-Translator: Silvio Streddi <1.space.channel.1@gmail.com>\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -51,7 +51,7 @@ msgstr "订单商品"
 #: .\checkout\services\emails.py:55
 #, python-format
 msgid "Order Confirmation — Order #%(id)s"
-msgstr "订单确认 — 订单 #%(id)s"
+msgstr "订单确认 — 订单号 #%(id)s"
 
 #: .\checkout\templates\checkout\cart.html:9
 msgid "Shopping Cart"
@@ -81,8 +81,8 @@ msgid "Shopping cart items"
 msgstr "购物车中的商品"
 
 #: .\checkout\templates\checkout\cart.html:27
-#: .\shop\templates\shop\illustration_gallery.html:62
-#: .\shop\templates\shop\photography_gallery.html:62
+#: .\shop\templates\shop\illustration_gallery.html:73
+#: .\shop\templates\shop\photography_gallery.html:73
 #: .\shop\templates\shop\themed_gallery.html:68
 msgid "No image available"
 msgstr "暂无图片"
@@ -118,7 +118,7 @@ msgstr "小计："
 #: .\checkout\templates\checkout\cart.html:75
 #, python-format
 msgid "Remove %(title)s from cart"
-msgstr "从购物车移除 %(title)s"
+msgstr "从购物车中移除 %(title)s"
 
 #: .\checkout\templates\checkout\cart.html:76
 msgid "Remove Item"
@@ -139,7 +139,7 @@ msgstr "购物车总计："
 #: .\checkout\templates\checkout\cart.html:98
 #: .\checkout\templates\checkout\cart.html:99
 msgid "Secure Checkout with Stripe"
-msgstr "使用 Stripe 安全结账"
+msgstr "通过 Stripe 安全结账"
 
 #: .\checkout\templates\checkout\checkout_thanks.html:8
 #: .\shop\templates\shop\thank_you.html:8
@@ -154,8 +154,7 @@ msgstr "谢谢！"
 msgid ""
 "We appreciate your support. Your submission or order has been successfully "
 "recorded."
-msgstr ""
-"感谢您的支持。您的提交或订单已成功记录。"
+msgstr "感谢您的支持。您的提交或订单已成功记录。"
 
 #: .\checkout\templates\checkout\checkout_thanks.html:18
 msgid "Thank you page actions"
@@ -177,7 +176,7 @@ msgstr "返回首页"
 #: .\checkout\templates\checkout\emails\order_confirmation.html:5
 #, python-format
 msgid "Order Confirmation — Order #%(order_id)s"
-msgstr "订单确认 — 订单 #%(order_id)s"
+msgstr "订单确认 — 订单号 #%(order_id)s"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.html:8
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:1
@@ -191,7 +190,7 @@ msgstr "订单编号："
 
 #: .\checkout\templates\checkout\emails\order_confirmation.html:11
 msgid "Checkout Reference:"
-msgstr "结账编号："
+msgstr "结账参考号："
 
 #: .\checkout\templates\checkout\emails\order_confirmation.html:17
 #: .\shop\models.py:29 .\shop\models.py:139
@@ -219,7 +218,7 @@ msgstr "订单编号：#%(order_id)s"
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:4
 #, python-format
 msgid "Session Reference: %(session_id)s"
-msgstr "会话编号：%(session_id)s"
+msgstr "会话参考号：%(session_id)s"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:6
 msgid "Items Purchased:"
@@ -256,12 +255,12 @@ msgstr "订单 #"
 
 #: .\checkout\templates\checkout\order_history.html:29
 msgid "Order status: Paid"
-msgstr "订单状态：已支付"
+msgstr "订单状态：已付款"
 
 #: .\checkout\templates\checkout\order_history.html:30
 #: .\checkout\templates\checkout\payment_success.html:18
 msgid "Paid"
-msgstr "已支付"
+msgstr "已付款"
 
 #: .\checkout\templates\checkout\order_history.html:35
 msgid "Order status: Pending"
@@ -292,7 +291,7 @@ msgstr "总计："
 
 #: .\checkout\templates\checkout\order_history.html:69
 msgid "You have no past orders."
-msgstr "您暂无历史订单。"
+msgstr "您没有历史订单。"
 
 #: .\checkout\templates\checkout\payment_cancel.html:8
 #: .\checkout\templates\checkout\payment_cancel.html:12
@@ -301,8 +300,7 @@ msgstr "支付已取消"
 
 #: .\checkout\templates\checkout\payment_cancel.html:15
 msgid "Your payment was cancelled or interrupted. No charges were made."
-msgstr ""
-"您的支付已取消或中断，未产生任何费用。"
+msgstr "您的支付已取消或中断，未产生任何扣款。"
 
 #: .\checkout\templates\checkout\payment_cancel.html:18
 msgid "Payment cancellation actions"
@@ -310,7 +308,7 @@ msgstr "取消支付操作"
 
 #: .\checkout\templates\checkout\payment_cancel.html:19
 msgid "Return to your shopping cart"
-msgstr "返回您的购物车"
+msgstr "返回购物车"
 
 #: .\checkout\templates\checkout\payment_cancel.html:20
 msgid "Return to Cart"
@@ -323,11 +321,11 @@ msgstr "支付状态"
 
 #: .\checkout\templates\checkout\payment_success.html:17
 msgid "Payment status: Paid"
-msgstr "支付状态：已支付"
+msgstr "支付状态：已付款"
 
 #: .\checkout\templates\checkout\payment_success.html:20
 msgid "Thank you for your purchase. Your payment has been confirmed."
-msgstr "感谢您的购买。您的支付已确认。"
+msgstr "感谢您的购买，您的付款已确认。"
 
 #: .\checkout\templates\checkout\payment_success.html:22
 #, python-format
@@ -342,20 +340,17 @@ msgstr "支付状态：待处理"
 msgid ""
 "We received your checkout session and payment confirmation is still in "
 "progress."
-msgstr ""
-"我们已收到您的结账会话，支付确认仍在进行中。"
+msgstr "我们已收到您的结账会话，付款确认仍在进行中。"
 
 #: .\checkout\templates\checkout\payment_success.html:30
 msgid "Your order status will update automatically once payment is confirmed."
-msgstr ""
-"支付确认后，您的订单状态将自动更新。"
+msgstr "付款确认后，您的订单状态将自动更新。"
 
 #: .\checkout\templates\checkout\payment_success.html:33
 msgid ""
 "If you completed a checkout, your order status will appear in your orders "
 "once payment is confirmed."
-msgstr ""
-"如果您已完成结账，支付确认后订单状态将显示在您的订单中。"
+msgstr "如果您已完成结账，付款确认后订单状态将显示在您的订单中。"
 
 #: .\checkout\templates\checkout\payment_success.html:37
 msgid "Payment result actions"
@@ -379,7 +374,7 @@ msgstr "无效的商品选择。"
 
 #: .\checkout\views.py:59
 msgid "Invalid quantity entered. Quantity has been reset to 1."
-msgstr "输入的商品数量无效，数量已重置为 1。"
+msgstr "输入的数量无效，数量已重置为 1。"
 
 #: .\checkout\views.py:68
 msgid "Quantity must be greater than zero. Quantity has been reset to 1."
@@ -392,16 +387,16 @@ msgstr "目前仅剩 %(stock)s 件库存。"
 
 #: .\checkout\views.py:83
 msgid "This item is currently out of stock."
-msgstr "该商品目前已售罄。"
+msgstr "此商品目前缺货。"
 
 #: .\checkout\views.py:103
 msgid "Requested quantity exceeds available stock."
-msgstr "请求的数量超出可用库存。"
+msgstr "请求的数量超过可用库存。"
 
 #: .\checkout\views.py:113
 #, python-format
 msgid "\"%(title)s\" added to your cart."
-msgstr "已将“%(title)s”加入购物车。"
+msgstr "已将“%(title)s”加入您的购物车。"
 
 #: .\checkout\views.py:162
 #, python-format
@@ -410,7 +405,7 @@ msgstr "“%(title)s”的数量已增加至 %(qty)s。"
 
 #: .\checkout\views.py:169
 msgid "No additional stock is available for this item."
-msgstr "该商品暂无额外库存。"
+msgstr "此商品暂无更多库存。"
 
 #: .\checkout\views.py:184
 #, python-format
@@ -420,12 +415,11 @@ msgstr "“%(title)s”的数量已减少至 %(qty)s。"
 #: .\checkout\views.py:196 .\checkout\views.py:215
 #, python-format
 msgid "'%(title)s' has been removed from your cart."
-msgstr "已从购物车移除“%(title)s”。"
+msgstr "已将“%(title)s”从您的购物车中移除。"
 
 #: .\checkout\views.py:223
 msgid "Your cart is now empty. Browse the gallery to discover more artwork."
-msgstr ""
-"您的购物车目前已空。浏览画廊探索更多艺术作品。"
+msgstr "您的购物车现在为空。浏览画廊以发现更多艺术作品。"
 
 #: .\hearth_shop\settings.py:224
 msgid "English"
@@ -459,11 +453,48 @@ msgstr "中文"
 msgid "日本語"
 msgstr "日本語"
 
-#: .\hearth_shop\templates\base.html:10 .\hearth_shop\templates\base.html:28
+#: .\hearth_shop\templates\404.html:4 .\hearth_shop\templates\404.html:11
+msgid "Page Not Found"
+msgstr "页面未找到"
+
+#: .\hearth_shop\templates\404.html:4 .\hearth_shop\templates\base.html:10
+#: .\hearth_shop\templates\base.html:28
 #: .\shop\templates\registration\delete_account.html:9
-#: .\shop\templates\shop\404.html:4
 msgid "Hearth Shop"
 msgstr "Hearth Shop"
+
+#: .\hearth_shop\templates\404.html:6
+msgid ""
+"The requested page could not be found on HEARTH Design Shop. Return to the "
+"homepage or browse illustrations and photography prints."
+msgstr ""
+"在 HEARTH Design Shop 中找不到请求的页面。请返回首页，或浏览插画与摄影"
+"版画。"
+
+#: .\hearth_shop\templates\404.html:13
+msgid "The page you are looking for does not exist or may have moved."
+msgstr "您查找的页面不存在或可能已被移动。"
+
+#: .\hearth_shop\templates\404.html:16
+msgid "Recovery navigation"
+msgstr "恢复导航"
+
+#: .\hearth_shop\templates\404.html:18
+msgid "Back to Shop"
+msgstr "返回商店"
+
+#: .\hearth_shop\templates\404.html:21
+msgid "Illustrations"
+msgstr "插画"
+
+#: .\hearth_shop\templates\404.html:24 .\shop\models.py:105
+msgid "Photography"
+msgstr "摄影"
+
+#: .\hearth_shop\templates\404.html:27 .\hearth_shop\templates\base.html:294
+#: .\shop\templates\shop\contact.html:8 .\shop\templates\shop\contact.html:23
+msgid "Contact Us"
+msgstr "联系我们"
 
 #: .\hearth_shop\templates\base.html:13
 msgid ""
@@ -471,16 +502,15 @@ msgid ""
 "kindness, acceptance, imagination, and the values that help people feel at "
 "home in the world."
 msgstr ""
-"HEARTH Design。探索插画与创意系列，颂扬友善、接纳、想象力以及让人在"
-"世界中感到温暖归属的价值观。"
+"HEARTH Design。探索颂扬善良、包容、想象力以及让人在世界中感到安心归属"
+"的插画与创意系列。"
 
 #: .\hearth_shop\templates\base.html:29
 msgid ""
 "Discover illustrations and creative collections celebrating kindness, "
 "acceptance, imagination, and feeling at home in the world."
 msgstr ""
-"探索颂扬友善、接纳、想象力以及让人在世界中感到自在归属的插画与创意"
-"系列。"
+"探索颂扬善良、包容、想象力以及在世界中感到归属的插画与创意系列。"
 
 #: .\hearth_shop\templates\base.html:65
 msgid "Shop"
@@ -504,7 +534,7 @@ msgstr "加入购物车"
 
 #: .\hearth_shop\templates\base.html:125
 msgid "Gallery controls"
-msgstr "画廊控制"
+msgstr "画廊控件"
 
 #: .\hearth_shop\templates\base.html:126
 msgid "Previous image"
@@ -524,11 +554,11 @@ msgstr "网站页脚"
 
 #: .\hearth_shop\templates\base.html:144 .\hearth_shop\templates\base.html:158
 msgid "Newsletter"
-msgstr "电子报"
+msgstr "电子简报"
 
 #: .\hearth_shop\templates\base.html:154
 msgid "Newsletter signup form"
-msgstr "电子报订阅表单"
+msgstr "电子简报订阅表单"
 
 #: .\hearth_shop\templates\base.html:162
 msgid "Required information"
@@ -554,19 +584,14 @@ msgstr "Intuit Mailchimp"
 msgid "Footer navigation"
 msgstr "页脚导航"
 
-#: .\hearth_shop\templates\base.html:294 .\shop\templates\shop\404.html:27
-#: .\shop\templates\shop\contact.html:8 .\shop\templates\shop\contact.html:12
-msgid "Contact Us"
-msgstr "联系我们"
-
 #: .\hearth_shop\templates\base.html:295
 #: .\shop\templates\shop\privacy_policy.html:6
-#: .\shop\templates\shop\privacy_policy.html:10
+#: .\shop\templates\shop\privacy_policy.html:21
 msgid "Privacy Policy"
 msgstr "隐私政策"
 
 #: .\hearth_shop\templates\base.html:296 .\shop\templates\shop\terms.html:8
-#: .\shop\templates\shop\terms.html:12
+#: .\shop\templates\shop\terms.html:23
 msgid "Terms of Service"
 msgstr "服务条款"
 
@@ -587,7 +612,7 @@ msgid "ILLUSTRATION"
 msgstr "插画"
 
 #: .\hearth_shop\templates\includes\navbar.html:16
-#: .\shop\templates\shop\photography_gallery.html:8
+#: .\shop\templates\shop\photography_gallery.html:19
 msgid "PHOTOGRAPHY"
 msgstr "摄影"
 
@@ -597,7 +622,7 @@ msgstr "选择主题"
 
 #: .\hearth_shop\templates\includes\navbar.html:31
 msgid "All Themes"
-msgstr "所有主题"
+msgstr "全部主题"
 
 #: .\hearth_shop\templates\includes\navbar.html:50
 #: .\shop\templates\shop\upload.html:31 .\shop\templates\shop\upload.html:32
@@ -659,14 +684,13 @@ msgstr "留言"
 msgid "Your message"
 msgstr "您的留言"
 
-#: .\shop\forms.py:47 .\shop\templates\shop\contact.html:87
+#: .\shop\forms.py:47 .\shop\templates\shop\contact.html:98
 msgid "I have read and agree to the Privacy Notice"
-msgstr "我已阅读并同意隐私声明"
+msgstr "我已阅读并同意《隐私声明》"
 
-#: .\shop\forms.py:51 .\shop\templates\shop\contact.html:93
+#: .\shop\forms.py:51 .\shop\templates\shop\contact.html:104
 msgid "I would like to receive updates about new art, offers, and newsletters"
-msgstr ""
-"我希望接收有关新艺术作品、优惠活动和电子报的最新消息"
+msgstr "我希望接收有关新艺术作品、优惠活动和电子简报的最新消息"
 
 #: .\shop\forms.py:96
 msgid "Current Password"
@@ -679,8 +703,7 @@ msgstr "输入您的当前密码"
 #: .\shop\forms.py:107
 msgid ""
 "I understand that deleting my account is permanent and cannot be undone."
-msgstr ""
-"我了解删除账户是永久性的，无法撤销。"
+msgstr "我了解删除账户是永久性的，且无法撤销。"
 
 #: .\shop\forms.py:135
 msgid "Incorrect password."
@@ -714,11 +737,7 @@ msgstr "主题"
 msgid "Themes"
 msgstr "主题"
 
-#: .\shop\models.py:105 .\shop\templates\shop\404.html:24
-msgid "Photography"
-msgstr "摄影"
-
-#: .\shop\models.py:106 .\shop\templates\shop\illustration_gallery.html:8
+#: .\shop\models.py:106 .\shop\templates\shop\illustration_gallery.html:19
 msgid "Illustration"
 msgstr "插画"
 
@@ -766,16 +785,15 @@ msgstr "删除您的账户"
 msgid ""
 "Deleting your account will permanently remove your login credentials, "
 "profile, and active shopping cart."
-msgstr ""
-"删除您的账户将永久移除您的登录凭证、个人资料和当前购物车。"
+msgstr "删除账户将永久移除您的登录凭证、个人资料和当前购物车。"
 
 #: .\shop\templates\registration\delete_account.html:21
 msgid ""
 "Previously placed orders are retained for record-keeping without your "
 "account link, and any reviews you wrote will remain visible as Anonymous."
 msgstr ""
-"此前下的订单会解除与您账户的关联并保留作记录，您撰写的评价也将继续以"
-"“匿名”显示。"
+"此前提交的订单将解除与您账户的关联并予以归档保留，您撰写的评价也将继续"
+"以“匿名”身份显示。"
 
 #: .\shop\templates\registration\delete_account.html:62
 #: .\shop\templates\registration\delete_account.html:63
@@ -848,7 +866,7 @@ msgstr "更改密码表单"
 #: .\shop\templates\registration\password_change_form.html:40
 #: .\shop\templates\registration\password_reset_confirm.html:45
 msgid "Submit new password"
-msgstr "提交新密码"
+msgstr "保存新密码"
 
 #: .\shop\templates\registration\password_change_form.html:41
 msgid "Change password"
@@ -862,8 +880,7 @@ msgstr "重置您的密码"
 #: .\shop\templates\registration\password_reset.html:11
 msgid ""
 "Enter your email address and we'll send you a link to reset your password."
-msgstr ""
-"输入您的电子邮箱地址，我们将向您发送重置密码的链接。"
+msgstr "输入您的电子邮箱地址，我们将向您发送重置密码的链接。"
 
 #: .\shop\templates\registration\password_reset.html:19
 msgid "Request password reset form"
@@ -884,8 +901,7 @@ msgstr "密码重置完成"
 
 #: .\shop\templates\registration\password_reset_complete.html:13
 msgid "Your password has been successfully reset. You may now log in."
-msgstr ""
-"您的密码已成功重置。现在您可以登录了。"
+msgstr "您的密码已成功重置，现在可以登录了。"
 
 #: .\shop\templates\registration\password_reset_complete.html:16
 msgid "Password reset completion actions"
@@ -907,7 +923,7 @@ msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used. Please request a new password reset."
 msgstr ""
-"密码重置链接无效，可能已被使用。请重新请求重置密码。"
+"密码重置链接无效，可能是因为它已被使用。请重新请求重置密码。"
 
 #: .\shop\templates\registration\password_reset_confirm.html:16
 msgid "Set new password form"
@@ -927,8 +943,7 @@ msgstr "密码重置邮件已发送"
 
 #: .\shop\templates\registration\password_reset_done.html:12
 msgid "Check your inbox for a link to reset your password."
-msgstr ""
-"请检查您的收件箱以获取重置密码的链接。"
+msgstr "请检查您的收件箱以获取重置密码的链接。"
 
 #: .\shop\templates\registration\password_reset_done.html:15
 msgid "Password reset follow-up actions"
@@ -944,8 +959,7 @@ msgstr "您已请求重置密码。"
 
 #: .\shop\templates\registration\password_reset_email.html:13
 msgid "Please click the link below to reset your password:"
-msgstr ""
-"请点击下方链接重置您的密码："
+msgstr "请点击下方链接重置您的密码："
 
 #: .\shop\templates\registration\password_reset_email.html:20
 msgid "Reset password using your recovery link"
@@ -960,7 +974,7 @@ msgid "Username:"
 msgstr "用户名："
 
 #: .\shop\templates\registration\signup.html:35
-#: .\shop\templates\shop\contact.html:41
+#: .\shop\templates\shop\contact.html:52
 msgid "Email:"
 msgstr "电子邮箱："
 
@@ -977,34 +991,6 @@ msgstr "确认密码："
 msgid "Create Account"
 msgstr "创建账户"
 
-#: .\shop\templates\shop\404.html:4 .\shop\templates\shop\404.html:11
-msgid "Page Not Found"
-msgstr "页面未找到"
-
-#: .\shop\templates\shop\404.html:6
-msgid ""
-"The requested page could not be found on HEARTH Design Shop. Return to the "
-"homepage or browse illustrations and photography prints."
-msgstr ""
-"在 HEARTH Design Shop 中未找到您请求的页面。请返回首页或浏览插画与摄影"
-"版画。"
-
-#: .\shop\templates\shop\404.html:13
-msgid "The page you are looking for does not exist or may have moved."
-msgstr "您查找的页面不存在或可能已移动。"
-
-#: .\shop\templates\shop\404.html:16
-msgid "Recovery navigation"
-msgstr "恢复导航"
-
-#: .\shop\templates\shop\404.html:18
-msgid "Back to Shop"
-msgstr "返回商店"
-
-#: .\shop\templates\shop\404.html:21
-msgid "Illustrations"
-msgstr "插画"
-
 #: .\shop\templates\shop\_pagination.html:7
 #: .\shop\templates\shop\_pagination.html:11
 msgid "Previous"
@@ -1012,30 +998,37 @@ msgstr "上一页"
 
 #: .\shop\templates\shop\_pagination.html:16
 msgid "Page"
-msgstr "页码"
+msgstr "页"
 
 #: .\shop\templates\shop\_pagination.html:21
 #: .\shop\templates\shop\_pagination.html:25
 msgid "Next"
 msgstr "下一页"
 
-#: .\shop\templates\shop\contact.html:18
+#: .\shop\templates\shop\contact.html:11
+msgid ""
+"Get in touch with HEARTH Shop for custom print sizes, order inquiries, or "
+"general questions."
+msgstr ""
+"如需定制版画尺寸、咨询订单或了解常规问题，请联系 HEARTH Shop。"
+
+#: .\shop\templates\shop\contact.html:29
 msgid "Contact us form"
 msgstr "联系我们表单"
 
-#: .\shop\templates\shop\contact.html:30
+#: .\shop\templates\shop\contact.html:41
 msgid "Name:"
 msgstr "姓名："
 
-#: .\shop\templates\shop\contact.html:52
+#: .\shop\templates\shop\contact.html:63
 msgid "Message:"
 msgstr "留言："
 
-#: .\shop\templates\shop\contact.html:68
+#: .\shop\templates\shop\contact.html:79
 msgid "Privacy Notice"
 msgstr "隐私声明"
 
-#: .\shop\templates\shop\contact.html:71
+#: .\shop\templates\shop\contact.html:82
 msgid ""
 "When you submit this form, we collect your name, email address, and message "
 "for the sole purpose of responding to your inquiry. Technical metadata (such "
@@ -1045,147 +1038,179 @@ msgid ""
 "deleted once they are no longer needed. You have the right to request "
 "access, correction, or deletion of your data at any time."
 msgstr ""
-"当您提交此表单时，我们收集您的姓名、电子邮箱地址和留言，仅用于回复您的"
-"咨询。我们还可能处理技术元数据（例如哈希处理的 IP 地址和浏览器信息），"
-"以确保安全并防止滥用。未经您的明确同意，我们不会将您的数据用于营销。"
-"提交内容会被安全存储，并在不再需要时删除。您有权随时请求访问、更正或"
-"删除您的数据。"
+"提交本表单时，我们仅出于回复您咨询的目的收集您的姓名、电子邮箱地址和"
+"留言内容。为保障安全并防止滥用，系统还可能处理技术元数据（例如哈希化"
+"处理的 IP 地址和浏览器信息）。未经您的明确同意，我们不会将您的数据用于"
+"营销。提交内容将被安全存储，并在不再需要时删除。您有权随时请求访问、"
+"更正或删除您的数据。"
 
-#: .\shop\templates\shop\contact.html:99 .\shop\templates\shop\contact.html:100
+#: .\shop\templates\shop\contact.html:110
+#: .\shop\templates\shop\contact.html:111
 msgid "Send Message"
 msgstr "发送留言"
 
-#: .\shop\templates\shop\homepage.html:4 .\shop\templates\shop\homepage.html:8
+#: .\shop\templates\shop\homepage.html:4 .\shop\templates\shop\homepage.html:19
 #: .\shop\templates\shop\illustration_gallery.html:4
 msgid "Welcome to HEARTH Shop"
 msgstr "欢迎来到 HEARTH Shop"
 
-#: .\shop\templates\shop\homepage.html:10
+#: .\shop\templates\shop\homepage.html:7
+msgid ""
+"Explore nature, family, and kid-friendly illustrations and photographs at "
+"HEARTH Shop—art made to bring calm and warmth into everyday spaces."
+msgstr ""
+"在 HEARTH Shop 探索自然、家庭及适合儿童的插画与摄影作品——让日常空间"
+"充满宁静与温暖的艺术。"
+
+#: .\shop\templates\shop\homepage.html:21
 msgid ""
 "A nature, family, and kid-friendly selection of illustrations and "
 "photographs made to bring calm and warmth into everyday spaces. Feel free to "
 "browse through the collections at your own pace."
 msgstr ""
-"甄选亲近自然、适合家庭与孩子的插画与摄影作品，为日常空间带来宁静与温"
-"暖。欢迎按自己的节奏浏览各个系列。"
+"精选自然、家庭及适合儿童的插画与摄影作品，为日常空间带来宁静与温暖。"
+"欢迎按自己的节奏浏览各个系列。"
 
-#: .\shop\templates\shop\homepage.html:20
+#: .\shop\templates\shop\homepage.html:31
 msgid "Discover Our Art — read the story behind HEARTH"
 msgstr "探索我们的艺术 — 阅读 HEARTH 背后的故事"
 
-#: .\shop\templates\shop\homepage.html:21
+#: .\shop\templates\shop\homepage.html:32
 msgid "Discover Our Art"
 msgstr "探索我们的艺术"
 
-#: .\shop\templates\shop\homepage.html:32
+#: .\shop\templates\shop\homepage.html:43
 msgid "A place for art between the earth and the heart."
-msgstr "一片介于大地与心灵之间的艺术天地。"
+msgstr "一片位于大地与心灵之间的艺术之地。"
 
-#: .\shop\templates\shop\homepage.html:35
+#: .\shop\templates\shop\homepage.html:46
 msgid ""
 "While a hearth already carries its own quiet meaning, HEARTH is also a "
 "gentle wordplay on two values behind our work: heart and earth."
 msgstr ""
-"“hearth（壁炉/炉火）”本身就蕴含着沉静之意，而 HEARTH 也巧妙呼应了"
-"我们作品背后的两个核心价值：心灵（heart）与大地（earth）。"
+"“hearth”（壁炉/炉火）本身已蕴含沉静的意象，而 HEARTH 也巧妙呼应了"
+"我们作品背后的两个核心价值：“heart”（心）与“earth”（大地）。"
 
-#: .\shop\templates\shop\homepage.html:39
+#: .\shop\templates\shop\homepage.html:50
 msgid ""
 "“Whoever wants to know something about me—as an artist, which alone is "
 "significant—should look attentively at my pictures and there seek to "
 "recognize what I am and what I want.”"
 msgstr ""
-"“凡是想了解我——唯独作为艺术家的我才具有意义——的人，都应当仔细端详"
-"我的画作，并在其中辨认出我是谁、我想要什么。”"
+"“凡是想了解我的人——仅就我作为艺术家而言，这是唯一重要的——都应该仔细"
+"端详我的画作，并在其中辨认出我是谁、我想要什么。”"
 
-#: .\shop\templates\shop\homepage.html:41
+#: .\shop\templates\shop\homepage.html:52
 msgid "Gustav Klimt"
 msgstr "古斯塔夫·克里姆特"
 
-#: .\shop\templates\shop\illustration_gallery.html:16
-#: .\shop\templates\shop\photography_gallery.html:16
-msgid "Print & Format Info"
-msgstr "版画与规格信息"
+#: .\shop\templates\shop\illustration_gallery.html:7
+msgid ""
+"Browse A4 laser-engraved original illustrations hand-coloured with acrylics "
+"at HEARTH Shop."
+msgstr ""
+"在 HEARTH Shop 浏览 A4 尺寸激光雕刻原创插画，均以丙烯颜料手工上色。"
 
-#: .\shop\templates\shop\illustration_gallery.html:22
+#: .\shop\templates\shop\illustration_gallery.html:27
+#: .\shop\templates\shop\photography_gallery.html:27
+msgid "Print & Format Info"
+msgstr "版画与规格说明"
+
+#: .\shop\templates\shop\illustration_gallery.html:33
 msgid ""
 "Laser-engraved original graphics hand-coloured with acrylic colours in A4 "
 "format. If you would like other sizes or formats, please reach out through "
 "the contact form in the navigation bar."
 msgstr ""
-"A4 规格激光雕刻原创版画，以丙烯颜料手工上色。如需其他尺寸或规格，请"
+"A4 规格激光雕刻原创图形，以丙烯颜料手工上色。如需其他尺寸或规格，请"
 "通过导航栏中的联系表单与我们联系。"
 
-#: .\shop\templates\shop\illustration_gallery.html:35
+#: .\shop\templates\shop\illustration_gallery.html:46
 msgid "Illustration gallery"
 msgstr "插画画廊"
 
-#: .\shop\templates\shop\illustration_gallery.html:86
-#: .\shop\templates\shop\photography_gallery.html:87
+#: .\shop\templates\shop\illustration_gallery.html:97
+#: .\shop\templates\shop\photography_gallery.html:98
 #: .\shop\templates\shop\themed_gallery.html:95
 msgid "Average rating"
 msgstr "平均评分"
 
-#: .\shop\templates\shop\illustration_gallery.html:87
-#: .\shop\templates\shop\photography_gallery.html:88
+#: .\shop\templates\shop\illustration_gallery.html:98
+#: .\shop\templates\shop\photography_gallery.html:99
 #: .\shop\templates\shop\themed_gallery.html:96
 msgid "out of 5 from"
-msgstr "满分 5 分，基于"
+msgstr "（满分 5 分，共"
 
-#: .\shop\templates\shop\illustration_gallery.html:88
-#: .\shop\templates\shop\photography_gallery.html:89
+#: .\shop\templates\shop\illustration_gallery.html:99
+#: .\shop\templates\shop\photography_gallery.html:100
 #: .\shop\templates\shop\themed_gallery.html:97
 msgid "reviews"
-msgstr "条评价"
+msgstr "条评价）"
 
-#: .\shop\templates\shop\illustration_gallery.html:91
-#: .\shop\templates\shop\photography_gallery.html:92
+#: .\shop\templates\shop\illustration_gallery.html:102
+#: .\shop\templates\shop\photography_gallery.html:103
 #: .\shop\templates\shop\themed_gallery.html:100
 msgid "No reviews yet"
 msgstr "暂无评价"
 
-#: .\shop\templates\shop\illustration_gallery.html:100
-#: .\shop\templates\shop\photography_gallery.html:101
+#: .\shop\templates\shop\illustration_gallery.html:111
+#: .\shop\templates\shop\photography_gallery.html:112
 #: .\shop\templates\shop\themed_gallery.html:109
 msgid "No reviews"
 msgstr "无评价"
 
-#: .\shop\templates\shop\illustration_gallery.html:109
-#: .\shop\templates\shop\photography_gallery.html:110
+#: .\shop\templates\shop\illustration_gallery.html:120
+#: .\shop\templates\shop\photography_gallery.html:121
 msgid "No prints found."
-msgstr "未找到任何版画。"
+msgstr "未找到版画。"
 
 #: .\shop\templates\shop\photography_gallery.html:4
 msgid "Photography — HEARTH Shop"
 msgstr "摄影 — HEARTH Shop"
 
-#: .\shop\templates\shop\photography_gallery.html:22
+#: .\shop\templates\shop\photography_gallery.html:7
+msgid ""
+"Browse A4 metal photography prints at HEARTH Shop. Contact us for custom "
+"sizes or formats."
+msgstr ""
+"在 HEARTH Shop 浏览 A4 尺寸金属摄影版画。如需定制尺寸或规格，请联系"
+"我们。"
+
+#: .\shop\templates\shop\photography_gallery.html:33
 msgid ""
 "Printed on metal in A4 format. If you would like other sizes or formats, "
 "please reach out through the contact form in the navigation bar."
 msgstr ""
-"A4 规格金属材质印刷。如需其他尺寸或规格，请通过导航栏中的联系表单与我"
-"们联系。"
+"A4 规格金属印制。如需其他尺寸或规格，请通过导航栏中的联系表单与我们"
+"联系。"
 
-#: .\shop\templates\shop\photography_gallery.html:35
+#: .\shop\templates\shop\photography_gallery.html:46
 msgid "Photography gallery"
 msgstr "摄影画廊"
 
-#: .\shop\templates\shop\privacy_policy.html:13
+#: .\shop\templates\shop\privacy_policy.html:9
+msgid ""
+"Read the HEARTH Shop Privacy Policy on personal data collection, payment "
+"processing, storage, and your GDPR rights."
+msgstr ""
+"阅读 HEARTH Shop 隐私政策，了解个人数据收集、支付处理、存储以及您在 "
+"GDPR 下的权利。"
+
+#: .\shop\templates\shop\privacy_policy.html:24
 msgid ""
 "We take the protection of your personal data seriously. This website "
 "processes personal information in accordance with the General Data "
 "Protection Regulation (GDPR) and applicable German and European data "
 "protection laws."
 msgstr ""
-"我们高度重视您的个人数据保护。本网站依据《通用数据保护条例》（GDPR）"
-"以及适用的德国和欧洲数据保护法律法规处理个人信息。"
+"我们高度重视对您个人数据的保护。本网站依据《通用数据保护条例》（GDPR）"
+"以及适用的德国和欧洲数据保护法律处理个人信息。"
 
-#: .\shop\templates\shop\privacy_policy.html:17
+#: .\shop\templates\shop\privacy_policy.html:28
 msgid "Data We Collect"
 msgstr "我们收集的数据"
 
-#: .\shop\templates\shop\privacy_policy.html:19
+#: .\shop\templates\shop\privacy_policy.html:30
 msgid ""
 "When you place an order, contact us through a form, or create an account, we "
 "may collect your name, email address, billing and shipping information, and "
@@ -1194,68 +1219,67 @@ msgstr ""
 "当您下单、通过表单联系我们或创建账户时，我们可能会收集您的姓名、电子"
 "邮箱地址、账单与配送信息，以及处理您请求所需的详细信息。"
 
-#: .\shop\templates\shop\privacy_policy.html:24
+#: .\shop\templates\shop\privacy_policy.html:35
 msgid "Purpose of Processing"
 msgstr "处理目的"
 
-#: .\shop\templates\shop\privacy_policy.html:26
+#: .\shop\templates\shop\privacy_policy.html:37
 msgid ""
 "Personal data is processed solely for the purpose of providing our services, "
 "fulfilling orders, responding to inquiries, maintaining security, and "
 "complying with legal obligations."
 msgstr ""
-"个人数据仅用于提供服务、履行订单、回复咨询、维护安全以及遵守法律义"
-"务。"
+"处理个人数据的唯一目的是提供服务、履行订单、回复咨询、维护安全以及履行"
+"法律义务。"
 
-#: .\shop\templates\shop\privacy_policy.html:31
+#: .\shop\templates\shop\privacy_policy.html:42
 msgid "Payments"
-msgstr "支付说明"
+msgstr "支付"
 
-#: .\shop\templates\shop\privacy_policy.html:33
+#: .\shop\templates\shop\privacy_policy.html:44
 msgid ""
 "Payments are processed through trusted third-party payment providers. We do "
 "not store complete payment card information on our servers."
 msgstr ""
-"支付通过可信的第三方支付服务商处理。我们不会在服务器上存储完整的支付"
-"卡信息。"
+"支付通过可信赖的第三方支付服务商处理。我们不会在服务器上存储完整的"
+"支付卡信息。"
 
-#: .\shop\templates\shop\privacy_policy.html:38
+#: .\shop\templates\shop\privacy_policy.html:49
 msgid "Data Storage"
 msgstr "数据存储"
 
-#: .\shop\templates\shop\privacy_policy.html:40
+#: .\shop\templates\shop\privacy_policy.html:51
 msgid ""
 "Personal data is stored only for as long as necessary to fulfil contractual, "
 "legal, or operational requirements and is deleted when no longer needed."
 msgstr ""
-"个人数据仅在满足合同、法律或运营要求所必需的期间内存储，并在不再需要"
-"时删除。"
+"个人数据仅在满足合同、法律或运营要求所必需的期限内存储，不再需要时将"
+"被删除。"
 
-#: .\shop\templates\shop\privacy_policy.html:45
+#: .\shop\templates\shop\privacy_policy.html:56
 msgid "Your Rights"
 msgstr "您的权利"
 
-#: .\shop\templates\shop\privacy_policy.html:47
+#: .\shop\templates\shop\privacy_policy.html:58
 msgid ""
 "Under the GDPR, you have the right to access, correct, restrict, delete, or "
 "transfer your personal data, as well as the right to object to certain "
 "processing activities."
 msgstr ""
-"根据 GDPR，您有权访问、更正、限制处理、删除或转移您的个人数据，也有权"
-"反对某些数据处理活动。"
+"根据 GDPR，您有权访问、更正、限制处理、删除或转移您的个人数据，并有权"
+"反对某些处理活动。"
 
-#: .\shop\templates\shop\privacy_policy.html:52
+#: .\shop\templates\shop\privacy_policy.html:63
 msgid "Contact"
-msgstr "联系方式"
+msgstr "联系"
 
-#: .\shop\templates\shop\privacy_policy.html:54
+#: .\shop\templates\shop\privacy_policy.html:65
 msgid ""
 "For questions regarding privacy or data protection, please use the contact "
 "form available on this website."
-msgstr ""
-"如对隐私或数据保护有任何疑问，请使用本网站提供的联系表单。"
+msgstr "如对隐私或数据保护有疑问，请使用本网站上的联系表单。"
 
-#: .\shop\templates\shop\privacy_policy.html:59
+#: .\shop\templates\shop\privacy_policy.html:70
 msgid "Last updated:"
 msgstr "最后更新："
 
@@ -1276,56 +1300,61 @@ msgstr "您的评价："
 msgid "Post Review"
 msgstr "发布评价"
 
-#: .\shop\templates\shop\terms.html:13
+#: .\shop\templates\shop\terms.html:11
+msgid ""
+"Review the HEARTH Shop Terms of Service covering order availability, user "
+"accounts, and contact information."
+msgstr ""
+"查看 HEARTH Shop 服务条款，了解订单供货情况、用户账户及联系信息。"
+
+#: .\shop\templates\shop\terms.html:24
 msgid "Last updated: November 2026"
 msgstr "最后更新：2026年11月"
 
-#: .\shop\templates\shop\terms.html:17
+#: .\shop\templates\shop\terms.html:28
 msgid "Acceptance of Terms"
 msgstr "接受条款"
 
-#: .\shop\templates\shop\terms.html:19
+#: .\shop\templates\shop\terms.html:30
 msgid ""
 "By accessing and using HEARTH Shop, you accept and agree to be bound by the "
 "terms and provision of this agreement."
 msgstr ""
-"访问并使用 HEARTH Shop，即表示您接受并同意受本协议条款和规定的约束。"
+"访问并使用 HEARTH Shop 即表示您接受并同意受本协议条款与规定的约束。"
 
-#: .\shop\templates\shop\terms.html:24
+#: .\shop\templates\shop\terms.html:35
 msgid "Products and Orders"
 msgstr "商品与订单"
 
-#: .\shop\templates\shop\terms.html:26
+#: .\shop\templates\shop\terms.html:37
 msgid ""
 "All orders are subject to availability and confirmation of the order price. "
 "We reserve the right to refuse any order placed with us."
 msgstr ""
-"所有订单均须视库存情况及订单价格确认而定。我们保留拒绝任何订单的权"
-"利。"
+"所有订单均视库存情况及订单价格确认而定。我们保留拒绝任何订单的权利。"
 
-#: .\shop\templates\shop\terms.html:31
+#: .\shop\templates\shop\terms.html:42
 msgid "User Accounts"
 msgstr "用户账户"
 
-#: .\shop\templates\shop\terms.html:33
+#: .\shop\templates\shop\terms.html:44
 msgid ""
 "If you create an account on the website, you are responsible for maintaining "
 "the security of your account and you are fully responsible for all "
 "activities that occur under the account."
 msgstr ""
-"如果您在本网站创建账户，您有责任维护账户的安全，并对该账户下发生的所"
-"有活动承担全部责任。"
+"如果您在本网站创建账户，您有责任维护账户安全，并对该账户下发生的所有"
+"活动承担全部责任。"
 
-#: .\shop\templates\shop\terms.html:38
+#: .\shop\templates\shop\terms.html:49
 msgid "Contact Information"
 msgstr "联系信息"
 
-#: .\shop\templates\shop\terms.html:40
+#: .\shop\templates\shop\terms.html:51
 msgid ""
 "If you have any questions about these Terms, please contact us via our "
 "contact page."
-msgstr ""
-"如果您对本条款有任何疑问，请通过我们的联系页面与我们联系。"
+msgstr "如对本条款有任何疑问，请通过我们的联系页面与我们联系。"
 
 #: .\shop\templates\shop\thank_you.html:12
 msgid "Thank You for Reaching Out!"
@@ -1336,7 +1365,8 @@ msgid ""
 "We have received your message and will get back to you as soon as possible. "
 "Usually, this takes within 24 to 48 hours."
 msgstr ""
-"我们已收到您的留言，并将尽快与您联系。通常情况下，这需要 24 到 48 小时。"
+"我们已收到您的留言，并将尽快与您联系。通常情况下，这会在 24 至 48 小时"
+"内完成。"
 
 #: .\shop\templates\shop\thank_you.html:20
 msgid "Contact confirmation actions"
@@ -1388,7 +1418,7 @@ msgstr "查看详情"
 
 #: .\shop\templates\shop\themed_gallery.html:134
 msgid "No prints found for this theme."
-msgstr "未找到该主题下的任何版画。"
+msgstr "未找到该主题下的版画。"
 
 #: .\shop\templates\shop\themed_gallery.html:135
 msgid "No artworks are currently available in this theme."
@@ -1409,7 +1439,7 @@ msgstr "上传操作"
 
 #: .\shop\views.py:354
 msgid "You must agree to the Privacy Notice"
-msgstr "您必须同意隐私声明"
+msgstr "您必须同意《隐私声明》"
 
 #: .\shop\views.py:375
 #, python-format
@@ -1433,7 +1463,7 @@ msgid ""
 msgstr ""
 "您好 %(name)s：\n"
 "\n"
-"感谢您联系我们。我们已收到您的留言，并将尽快回复您。\n"
+"感谢您的联系。我们已收到您的留言，并将尽快回复您。\n"
 "\n"
 "顺祝商祺，\n"
 "Hearth Design 团队"
@@ -1442,14 +1472,12 @@ msgstr ""
 msgid ""
 "Staff and administrator accounts cannot be deleted through this self-service "
 "form."
-msgstr ""
-"员工和管理员账户无法通过此自助表单删除。"
+msgstr "员工和管理员账户无法通过此自助表单删除。"
 
 #: .\shop\views.py:448
 msgid ""
 "Too many account deletion attempts. Please wait a few minutes and try again."
-msgstr ""
-"删除账户尝试次数过多。请等待几分钟后再试。"
+msgstr "删除账户尝试次数过多，请等待几分钟后再试。"
 
 #: .\shop\views.py:476
 msgid "Your account has been permanently deleted."

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hearth_design\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 15:30+0100\n"
+"POT-Creation-Date: 2026-12-01 14:29+0100\n"
 "PO-Revision-Date: 2026-11-11 00:00+0000\n"
 "Last-Translator: Silvio Streddi <1.space.channel.1@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -26,11 +26,11 @@ msgstr "カート"
 
 #: .\checkout\models.py:45
 msgid "Cart Item"
-msgstr "カートアイテム"
+msgstr "カート内商品"
 
 #: .\checkout\models.py:46
 msgid "Cart Items"
-msgstr "カートアイテム"
+msgstr "カート内商品"
 
 #: .\checkout\models.py:89
 msgid "Order"
@@ -42,11 +42,11 @@ msgstr "注文"
 
 #: .\checkout\models.py:113
 msgid "Order Item"
-msgstr "注文アイテム"
+msgstr "注文商品"
 
 #: .\checkout\models.py:114
 msgid "Order Items"
-msgstr "注文アイテム"
+msgstr "注文商品"
 
 #: .\checkout\services\emails.py:55
 #, python-format
@@ -81,8 +81,8 @@ msgid "Shopping cart items"
 msgstr "ショッピングカートの商品"
 
 #: .\checkout\templates\checkout\cart.html:27
-#: .\shop\templates\shop\illustration_gallery.html:62
-#: .\shop\templates\shop\photography_gallery.html:62
+#: .\shop\templates\shop\illustration_gallery.html:73
+#: .\shop\templates\shop\photography_gallery.html:73
 #: .\shop\templates\shop\themed_gallery.html:68
 msgid "No image available"
 msgstr "画像はありません"
@@ -130,7 +130,7 @@ msgstr "カート概要"
 
 #: .\checkout\templates\checkout\cart.html:87
 msgid "Your cart is currently empty."
-msgstr "カートは現在空です。"
+msgstr "現在カートは空です。"
 
 #: .\checkout\templates\checkout\cart.html:90
 msgid "Cart Total:"
@@ -139,7 +139,7 @@ msgstr "カート合計:"
 #: .\checkout\templates\checkout\cart.html:98
 #: .\checkout\templates\checkout\cart.html:99
 msgid "Secure Checkout with Stripe"
-msgstr "Stripe による安全な決済"
+msgstr "Stripe で安全に決済"
 
 #: .\checkout\templates\checkout\checkout_thanks.html:8
 #: .\shop\templates\shop\thank_you.html:8
@@ -155,8 +155,7 @@ msgid ""
 "We appreciate your support. Your submission or order has been successfully "
 "recorded."
 msgstr ""
-"ご支援ありがとうございます。お問い合わせまたはご注文が正常に記録されまし"
-"た。"
+"ご支援ありがとうございます。送信内容またはご注文が正常に記録されました。"
 
 #: .\checkout\templates\checkout\checkout_thanks.html:18
 msgid "Thank you page actions"
@@ -192,7 +191,7 @@ msgstr "注文番号:"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.html:11
 msgid "Checkout Reference:"
-msgstr "決済リファレンス:"
+msgstr "決済参照番号:"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.html:17
 #: .\shop\models.py:29 .\shop\models.py:139
@@ -220,16 +219,16 @@ msgstr "注文番号: #%(order_id)s"
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:4
 #, python-format
 msgid "Session Reference: %(session_id)s"
-msgstr "セッションリファレンス: %(session_id)s"
+msgstr "セッション参照番号: %(session_id)s"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:6
 msgid "Items Purchased:"
-msgstr "購入商品:"
+msgstr "ご購入商品:"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:7
 #, python-format
 msgid "%(qty)s x %(title)s (%(price)s each)"
-msgstr "%(qty)s × %(title)s（1点あたり %(price)s）"
+msgstr "%(qty)s × %(title)s（各 %(price)s）"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:9
 #, python-format
@@ -298,16 +297,15 @@ msgstr "過去の注文はありません。"
 #: .\checkout\templates\checkout\payment_cancel.html:8
 #: .\checkout\templates\checkout\payment_cancel.html:12
 msgid "Payment Cancelled"
-msgstr "お支払いがキャンセルされました"
+msgstr "決済がキャンセルされました"
 
 #: .\checkout\templates\checkout\payment_cancel.html:15
 msgid "Your payment was cancelled or interrupted. No charges were made."
-msgstr ""
-"お支払いはキャンセルまたは中断されました。請求は発生していません。"
+msgstr "お支払いはキャンセルまたは中断されました。請求は発生していません。"
 
 #: .\checkout\templates\checkout\payment_cancel.html:18
 msgid "Payment cancellation actions"
-msgstr "支払いキャンセル時の操作"
+msgstr "決済キャンセル時の操作"
 
 #: .\checkout\templates\checkout\payment_cancel.html:19
 msgid "Return to your shopping cart"
@@ -320,11 +318,11 @@ msgstr "カートに戻る"
 #: .\checkout\templates\checkout\payment_success.html:8
 #: .\checkout\templates\checkout\payment_success.html:12
 msgid "Payment Status"
-msgstr "お支払い状況"
+msgstr "決済ステータス"
 
 #: .\checkout\templates\checkout\payment_success.html:17
 msgid "Payment status: Paid"
-msgstr "お支払い状況: 支払い済み"
+msgstr "決済ステータス: 支払い済み"
 
 #: .\checkout\templates\checkout\payment_success.html:20
 msgid "Thank you for your purchase. Your payment has been confirmed."
@@ -337,31 +335,30 @@ msgstr "注文 #%(order_id)s が記録されました。"
 
 #: .\checkout\templates\checkout\payment_success.html:26
 msgid "Payment status: Pending"
-msgstr "お支払い状況: 保留中"
+msgstr "決済ステータス: 保留中"
 
 #: .\checkout\templates\checkout\payment_success.html:29
 msgid ""
 "We received your checkout session and payment confirmation is still in "
 "progress."
 msgstr ""
-"決済セッションを受け付けました。現在、支払い確認を進めています。"
+"決済セッションを受け付けました。お支払いの確認処理はまだ進行中です。"
 
 #: .\checkout\templates\checkout\payment_success.html:30
 msgid "Your order status will update automatically once payment is confirmed."
-msgstr ""
-"お支払いが確認されると、注文ステータスが自動的に更新されます。"
+msgstr "お支払いが確認されると、注文ステータスは自動的に更新されます。"
 
 #: .\checkout\templates\checkout\payment_success.html:33
 msgid ""
 "If you completed a checkout, your order status will appear in your orders "
 "once payment is confirmed."
 msgstr ""
-"決済を完了された場合、お支払いが確認されると注文履歴にステータスが表示さ"
-"れます。"
+"決済を完了された場合、お支払いが確認されると注文履歴にステータスが表示され"
+"ます。"
 
 #: .\checkout\templates\checkout\payment_success.html:37
 msgid "Payment result actions"
-msgstr "決済結果後の操作"
+msgstr "決済結果の操作"
 
 #: .\checkout\templates\checkout\payment_success.html:38
 msgid "View your order history"
@@ -381,12 +378,11 @@ msgstr "無効な商品が選択されました。"
 
 #: .\checkout\views.py:59
 msgid "Invalid quantity entered. Quantity has been reset to 1."
-msgstr "無効な数量が入力されました。数量を1にリセットしました。"
+msgstr "無効な数量が入力されました。数量は 1 にリセットされました。"
 
 #: .\checkout\views.py:68
 msgid "Quantity must be greater than zero. Quantity has been reset to 1."
-msgstr ""
-"数量は1以上である必要があります。数量を1にリセットしました。"
+msgstr "数量は 0 より大きくする必要があります。数量は 1 にリセットされました。"
 
 #: .\checkout\views.py:76
 #, python-format
@@ -428,7 +424,7 @@ msgstr "「%(title)s」をカートから削除しました。"
 #: .\checkout\views.py:223
 msgid "Your cart is now empty. Browse the gallery to discover more artwork."
 msgstr ""
-"カートが空になりました。ギャラリーで他の作品もご覧ください。"
+"カートは空になりました。ギャラリーを見て他の作品も探してみましょう。"
 
 #: .\hearth_shop\settings.py:224
 msgid "English"
@@ -462,11 +458,48 @@ msgstr "中文"
 msgid "日本語"
 msgstr "日本語"
 
-#: .\hearth_shop\templates\base.html:10 .\hearth_shop\templates\base.html:28
+#: .\hearth_shop\templates\404.html:4 .\hearth_shop\templates\404.html:11
+msgid "Page Not Found"
+msgstr "ページが見つかりません"
+
+#: .\hearth_shop\templates\404.html:4 .\hearth_shop\templates\base.html:10
+#: .\hearth_shop\templates\base.html:28
 #: .\shop\templates\registration\delete_account.html:9
-#: .\shop\templates\shop\404.html:4
 msgid "Hearth Shop"
 msgstr "Hearth Shop"
+
+#: .\hearth_shop\templates\404.html:6
+msgid ""
+"The requested page could not be found on HEARTH Design Shop. Return to the "
+"homepage or browse illustrations and photography prints."
+msgstr ""
+"お探しのページは HEARTH Design Shop で見つかりませんでした。ホームページに"
+"戻るか、イラストや写真のプリントをご覧ください。"
+
+#: .\hearth_shop\templates\404.html:13
+msgid "The page you are looking for does not exist or may have moved."
+msgstr "お探しのページは存在しないか、移動した可能性があります。"
+
+#: .\hearth_shop\templates\404.html:16
+msgid "Recovery navigation"
+msgstr "リカバリーナビゲーション"
+
+#: .\hearth_shop\templates\404.html:18
+msgid "Back to Shop"
+msgstr "ショップに戻る"
+
+#: .\hearth_shop\templates\404.html:21
+msgid "Illustrations"
+msgstr "イラスト"
+
+#: .\hearth_shop\templates\404.html:24 .\shop\models.py:105
+msgid "Photography"
+msgstr "写真"
+
+#: .\hearth_shop\templates\404.html:27 .\hearth_shop\templates\base.html:294
+#: .\shop\templates\shop\contact.html:8 .\shop\templates\shop\contact.html:23
+msgid "Contact Us"
+msgstr "お問い合わせ"
 
 #: .\hearth_shop\templates\base.html:13
 msgid ""
@@ -474,8 +507,8 @@ msgid ""
 "kindness, acceptance, imagination, and the values that help people feel at "
 "home in the world."
 msgstr ""
-"HEARTH Design。優しさや受容、想像力、そして世界で心地よく居場所を感じ"
-"られる価値観を大切にしたイラストやクリエイティブコレクションをご覧くだ"
+"HEARTH Design。優しさや受容、想像力、そしてこの世界で自分らしく心地よく"
+"いられる価値観を大切にしたイラストやクリエイティブコレクションをご覧くだ"
 "さい。"
 
 #: .\hearth_shop\templates\base.html:29
@@ -483,8 +516,8 @@ msgid ""
 "Discover illustrations and creative collections celebrating kindness, "
 "acceptance, imagination, and feeling at home in the world."
 msgstr ""
-"優しさ、受容、想像力、そして世界で心地よく過ごせる感覚を大切にしたイラ"
-"ストやコレクションをお届けします。"
+"優しさや受容、想像力、そしてこの世界で心地よくいられる感覚を大切にした"
+"イラストやクリエイティブコレクションをご覧ください。"
 
 #: .\hearth_shop\templates\base.html:65
 msgid "Shop"
@@ -520,7 +553,7 @@ msgstr "次の画像"
 
 #: .\hearth_shop\templates\base.html:137
 msgid "Back to top"
-msgstr "トップへ戻る"
+msgstr "ページ上部へ"
 
 #: .\hearth_shop\templates\base.html:141
 msgid "Site footer"
@@ -558,19 +591,14 @@ msgstr "Intuit Mailchimp"
 msgid "Footer navigation"
 msgstr "フッターナビゲーション"
 
-#: .\hearth_shop\templates\base.html:294 .\shop\templates\shop\404.html:27
-#: .\shop\templates\shop\contact.html:8 .\shop\templates\shop\contact.html:12
-msgid "Contact Us"
-msgstr "お問い合わせ"
-
 #: .\hearth_shop\templates\base.html:295
 #: .\shop\templates\shop\privacy_policy.html:6
-#: .\shop\templates\shop\privacy_policy.html:10
+#: .\shop\templates\shop\privacy_policy.html:21
 msgid "Privacy Policy"
 msgstr "プライバシーポリシー"
 
 #: .\hearth_shop\templates\base.html:296 .\shop\templates\shop\terms.html:8
-#: .\shop\templates\shop\terms.html:12
+#: .\shop\templates\shop\terms.html:23
 msgid "Terms of Service"
 msgstr "利用規約"
 
@@ -591,7 +619,7 @@ msgid "ILLUSTRATION"
 msgstr "イラスト"
 
 #: .\hearth_shop\templates\includes\navbar.html:16
-#: .\shop\templates\shop\photography_gallery.html:8
+#: .\shop\templates\shop\photography_gallery.html:19
 msgid "PHOTOGRAPHY"
 msgstr "写真"
 
@@ -645,7 +673,7 @@ msgstr "お名前"
 
 #: .\shop\forms.py:30
 msgid "Your name"
-msgstr "お名前を入力"
+msgstr "お名前"
 
 #: .\shop\forms.py:34
 msgid "Email"
@@ -653,7 +681,7 @@ msgstr "メールアドレス"
 
 #: .\shop\forms.py:36
 msgid "Your email"
-msgstr "メールアドレスを入力"
+msgstr "メールアドレス"
 
 #: .\shop\forms.py:40
 msgid "Message"
@@ -661,16 +689,15 @@ msgstr "メッセージ"
 
 #: .\shop\forms.py:42
 msgid "Your message"
-msgstr "メッセージを入力"
+msgstr "メッセージ内容"
 
-#: .\shop\forms.py:47 .\shop\templates\shop\contact.html:87
+#: .\shop\forms.py:47 .\shop\templates\shop\contact.html:98
 msgid "I have read and agree to the Privacy Notice"
-msgstr "プライバシーポリシーを読み、同意します"
+msgstr "プライバシー通知を読み、内容に同意します"
 
-#: .\shop\forms.py:51 .\shop\templates\shop\contact.html:93
+#: .\shop\forms.py:51 .\shop\templates\shop\contact.html:104
 msgid "I would like to receive updates about new art, offers, and newsletters"
-msgstr ""
-"新作アート、オファー、ニュースレターに関するお知らせを受け取りたいです"
+msgstr "新作アート、キャンペーン、ニュースレターの案内を受け取る"
 
 #: .\shop\forms.py:96
 msgid "Current Password"
@@ -692,7 +719,7 @@ msgstr "パスワードが正しくありません。"
 
 #: .\shop\models.py:28
 msgid "Info"
-msgstr "お知らせ"
+msgstr "情報"
 
 #: .\shop\models.py:30
 msgid "Blog"
@@ -718,11 +745,7 @@ msgstr "テーマ"
 msgid "Themes"
 msgstr "テーマ"
 
-#: .\shop\models.py:105 .\shop\templates\shop\404.html:24
-msgid "Photography"
-msgstr "写真"
-
-#: .\shop\models.py:106 .\shop\templates\shop\illustration_gallery.html:8
+#: .\shop\models.py:106 .\shop\templates\shop\illustration_gallery.html:19
 msgid "Illustration"
 msgstr "イラスト"
 
@@ -764,28 +787,28 @@ msgstr "匿名"
 
 #: .\shop\templates\registration\delete_account.html:14
 msgid "Delete Your Account"
-msgstr "アカウントを削除する"
+msgstr "アカウントの削除"
 
 #: .\shop\templates\registration\delete_account.html:18
 msgid ""
 "Deleting your account will permanently remove your login credentials, "
 "profile, and active shopping cart."
 msgstr ""
-"アカウントを削除すると、ログイン情報、プロフィール、および現在のショッ"
-"ピングカートが完全に削除されます。"
+"アカウントを削除すると、ログイン情報、プロフィール、および現在の"
+"ショッピングカートが完全に削除されます。"
 
 #: .\shop\templates\registration\delete_account.html:21
 msgid ""
 "Previously placed orders are retained for record-keeping without your "
 "account link, and any reviews you wrote will remain visible as Anonymous."
 msgstr ""
-"過去のご注文はアカウントとの紐づけを解除したうえで記録として保持され、"
-"投稿されたレビューは「匿名」として表示されたままになります。"
+"過去の注文記録はアカウントとの紐付けを解除したうえで保管され、投稿された"
+"レビューは「匿名」として引き続き表示されます。"
 
 #: .\shop\templates\registration\delete_account.html:62
 #: .\shop\templates\registration\delete_account.html:63
 msgid "Permanently Delete Account"
-msgstr "アカウントを完全に削除する"
+msgstr "アカウントを完全に削除"
 
 #: .\shop\templates\registration\delete_account.html:68
 msgid "Cancel account deletion and return home"
@@ -799,7 +822,7 @@ msgstr "キャンセル"
 #: .\shop\templates\registration\logged_out.html:5
 #: .\shop\templates\registration\logged_out.html:9
 msgid "Logged Out"
-msgstr "ログアウトしました"
+msgstr "ログアウト完了"
 
 #: .\shop\templates\registration\logged_out.html:12
 msgid "You have been logged out."
@@ -811,7 +834,7 @@ msgstr "ログアウト後の操作"
 
 #: .\shop\templates\registration\logged_out.html:16
 msgid "Log in to your account"
-msgstr "アカウントにログインする"
+msgstr "アカウントにログイン"
 
 #: .\shop\templates\registration\logged_out.html:17
 msgid "Log In"
@@ -840,7 +863,7 @@ msgstr "アカウントナビゲーション"
 
 #: .\shop\templates\registration\password_change_form.html:5
 msgid "Change Password"
-msgstr "パスワードの変更"
+msgstr "パスワード変更"
 
 #: .\shop\templates\registration\password_change_form.html:9
 msgid "Change your password"
@@ -868,8 +891,8 @@ msgstr "パスワードのリセット"
 msgid ""
 "Enter your email address and we'll send you a link to reset your password."
 msgstr ""
-"メールアドレスを入力してください。パスワードリセット用のリンクをお送りし"
-"ます。"
+"メールアドレスを入力してください。パスワードリセット用のリンクをお送りしま"
+"す。"
 
 #: .\shop\templates\registration\password_reset.html:19
 msgid "Request password reset form"
@@ -886,13 +909,11 @@ msgstr "リセットリンクを送信"
 #: .\shop\templates\registration\password_reset_complete.html:6
 #: .\shop\templates\registration\password_reset_complete.html:10
 msgid "Password reset complete"
-msgstr "パスワードのリセットが完了しました"
+msgstr "パスワードリセット完了"
 
 #: .\shop\templates\registration\password_reset_complete.html:13
 msgid "Your password has been successfully reset. You may now log in."
-msgstr ""
-"パスワードが正常にリセットされました。ログインできるようになりまし"
-"た。"
+msgstr "パスワードが正常にリセットされました。ログインできます。"
 
 #: .\shop\templates\registration\password_reset_complete.html:16
 msgid "Password reset completion actions"
@@ -907,15 +928,15 @@ msgstr "ログインページへ移動"
 #: .\shop\templates\registration\password_reset_confirm.html:5
 #: .\shop\templates\registration\password_reset_confirm.html:9
 msgid "Enter new password"
-msgstr "新しいパスワードの入力"
+msgstr "新しいパスワードを入力"
 
 #: .\shop\templates\registration\password_reset_confirm.html:13
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used. Please request a new password reset."
 msgstr ""
-"パスワードリセットリンクが無効です。すでに使用されている可能性がありま"
-"す。再度パスワードリセットを申請してください。"
+"パスワードリセットリンクが無効です。すでに使用済みの可能性があります。"
+"改めてパスワードリセットをリクエストしてください。"
 
 #: .\shop\templates\registration\password_reset_confirm.html:16
 msgid "Set new password form"
@@ -935,9 +956,7 @@ msgstr "パスワードリセットメールを送信しました"
 
 #: .\shop\templates\registration\password_reset_done.html:12
 msgid "Check your inbox for a link to reset your password."
-msgstr ""
-"受信トレイを確認し、パスワードリセット用のリンクをクリックしてくださ"
-"い。"
+msgstr "受信トレイでパスワードリセット用のリンクをご確認ください。"
 
 #: .\shop\templates\registration\password_reset_done.html:15
 msgid "Password reset follow-up actions"
@@ -969,7 +988,7 @@ msgid "Username:"
 msgstr "ユーザー名:"
 
 #: .\shop\templates\registration\signup.html:35
-#: .\shop\templates\shop\contact.html:41
+#: .\shop\templates\shop\contact.html:52
 msgid "Email:"
 msgstr "メールアドレス:"
 
@@ -979,41 +998,12 @@ msgstr "パスワード:"
 
 #: .\shop\templates\registration\signup.html:61
 msgid "Confirm Password:"
-msgstr "パスワードの確認:"
+msgstr "パスワード（確認）:"
 
 #: .\shop\templates\registration\signup.html:76
 #: .\shop\templates\registration\signup.html:77
 msgid "Create Account"
 msgstr "アカウントを作成"
-
-#: .\shop\templates\shop\404.html:4 .\shop\templates\shop\404.html:11
-msgid "Page Not Found"
-msgstr "ページが見つかりません"
-
-#: .\shop\templates\shop\404.html:6
-msgid ""
-"The requested page could not be found on HEARTH Design Shop. Return to the "
-"homepage or browse illustrations and photography prints."
-msgstr ""
-"HEARTH Design Shop でお探しのページが見つかりませんでした。ホームペー"
-"ジに戻るか、イラストや写真のプリントをご覧ください。"
-
-#: .\shop\templates\shop\404.html:13
-msgid "The page you are looking for does not exist or may have moved."
-msgstr ""
-"お探しのページは存在しないか、移動した可能性があります。"
-
-#: .\shop\templates\shop\404.html:16
-msgid "Recovery navigation"
-msgstr "リカバリーナビゲーション"
-
-#: .\shop\templates\shop\404.html:18
-msgid "Back to Shop"
-msgstr "ショップに戻る"
-
-#: .\shop\templates\shop\404.html:21
-msgid "Illustrations"
-msgstr "イラスト"
 
 #: .\shop\templates\shop\_pagination.html:7
 #: .\shop\templates\shop\_pagination.html:11
@@ -1029,23 +1019,31 @@ msgstr "ページ"
 msgid "Next"
 msgstr "次へ"
 
-#: .\shop\templates\shop\contact.html:18
+#: .\shop\templates\shop\contact.html:11
+msgid ""
+"Get in touch with HEARTH Shop for custom print sizes, order inquiries, or "
+"general questions."
+msgstr ""
+"カスタムプリントサイズ、ご注文に関するお問い合わせ、その他ご質問は "
+"HEARTH Shop までご連絡ください。"
+
+#: .\shop\templates\shop\contact.html:29
 msgid "Contact us form"
 msgstr "お問い合わせフォーム"
 
-#: .\shop\templates\shop\contact.html:30
+#: .\shop\templates\shop\contact.html:41
 msgid "Name:"
 msgstr "お名前:"
 
-#: .\shop\templates\shop\contact.html:52
+#: .\shop\templates\shop\contact.html:63
 msgid "Message:"
 msgstr "メッセージ:"
 
-#: .\shop\templates\shop\contact.html:68
+#: .\shop\templates\shop\contact.html:79
 msgid "Privacy Notice"
-msgstr "プライバシーポリシー"
+msgstr "プライバシー通知"
 
-#: .\shop\templates\shop\contact.html:71
+#: .\shop\templates\shop\contact.html:82
 msgid ""
 "When you submit this form, we collect your name, email address, and message "
 "for the sole purpose of responding to your inquiry. Technical metadata (such "
@@ -1055,119 +1053,136 @@ msgid ""
 "deleted once they are no longer needed. You have the right to request "
 "access, correction, or deletion of your data at any time."
 msgstr ""
-"このフォームを送信されると、お問い合わせへの回答のみを目的として、お名"
-"前、メールアドレス、メッセージを収集します。セキュリティ確保と不正利用"
-"防止のため、技術的メタデータ（ハッシュ化されたIPアドレスやブラウザ情報"
-"など）が処理される場合があります。明示的な同意なくマーケティング目的で"
-"データが利用されることはありません。送信データは安全に保管され、不要に"
-"なり次第削除されます。お客様はいつでもご自身のデータへのアクセス、訂"
-"正、または削除を請求する権利を有します。"
+"本フォームを送信いただくと、お問い合わせへの回答のみを目的として、お名前、"
+"メールアドレス、メッセージを収集します。セキュリティ確保と不正利用防止の"
+"ため、ハッシュ化されたIPアドレスやブラウザ情報などの技術的メタデータも処理"
+"される場合があります。明示的な同意なくマーケティング目的でデータを"
+"使用することはありません。送信データは安全に保管され、不要になり次第削除"
+"されます。お客様はいつでもご自身のデータへのアクセス、訂正、削除を請求する"
+"権利を有します。"
 
-#: .\shop\templates\shop\contact.html:99 .\shop\templates\shop\contact.html:100
+#: .\shop\templates\shop\contact.html:110
+#: .\shop\templates\shop\contact.html:111
 msgid "Send Message"
 msgstr "メッセージを送信"
 
-#: .\shop\templates\shop\homepage.html:4 .\shop\templates\shop\homepage.html:8
+#: .\shop\templates\shop\homepage.html:4 .\shop\templates\shop\homepage.html:19
 #: .\shop\templates\shop\illustration_gallery.html:4
 msgid "Welcome to HEARTH Shop"
 msgstr "HEARTH Shop へようこそ"
 
-#: .\shop\templates\shop\homepage.html:10
+#: .\shop\templates\shop\homepage.html:7
+msgid ""
+"Explore nature, family, and kid-friendly illustrations and photographs at "
+"HEARTH Shop—art made to bring calm and warmth into everyday spaces."
+msgstr ""
+"自然や家族、子どもにも親しみやすいイラストや写真を HEARTH Shop でお楽しみ"
+"ください。日常の空間に穏やかさと温もりをもたらすアートをお届けします。"
+
+#: .\shop\templates\shop\homepage.html:21
 msgid ""
 "A nature, family, and kid-friendly selection of illustrations and "
 "photographs made to bring calm and warmth into everyday spaces. Feel free to "
 "browse through the collections at your own pace."
 msgstr ""
-"日常の空間に落ち着きと温かみを届ける、自然やご家族、お子様にも親しみ"
-"やすいイラストと写真のセレクションです。ご自身のペースでコレクションを"
+"自然や家族、子どもにも親しみやすいイラストや写真をセレクトし、日常の"
+"空間に穏やかさと温もりをもたらします。ご自身のペースでコレクションを"
 "ご覧ください。"
 
-#: .\shop\templates\shop\homepage.html:20
+#: .\shop\templates\shop\homepage.html:31
 msgid "Discover Our Art — read the story behind HEARTH"
-msgstr "アートを知る — HEARTH に込められたストーリーを読む"
-
-#: .\shop\templates\shop\homepage.html:21
-msgid "Discover Our Art"
-msgstr "アートを知る"
+msgstr "HEARTH のアートを見る — HEARTH に込められたストーリーを読む"
 
 #: .\shop\templates\shop\homepage.html:32
-msgid "A place for art between the earth and the heart."
-msgstr "大地と心のあいだにある、アートの場所。"
+msgid "Discover Our Art"
+msgstr "HEARTH のアートを見る"
 
-#: .\shop\templates\shop\homepage.html:35
+#: .\shop\templates\shop\homepage.html:43
+msgid "A place for art between the earth and the heart."
+msgstr "大地と心のあいだにある、アートのための場所。"
+
+#: .\shop\templates\shop\homepage.html:46
 msgid ""
 "While a hearth already carries its own quiet meaning, HEARTH is also a "
 "gentle wordplay on two values behind our work: heart and earth."
 msgstr ""
-"「hearth（炉・暖炉）」という言葉自体が静かな意味を持っていますが、"
-"HEARTH には作品に込めた2つの価値観、heart（心）と earth（大地）へのさ"
-"りげない言葉遊びも込められています。"
+"「hearth（炉・暖炉）」という言葉自体に静かな意味が込められていますが、"
+"HEARTH には私たちの作品を支える2つの価値観「heart（心）」と「earth（大地）」"
+"を重ねた穏やかな言葉遊びも込めています。"
 
-#: .\shop\templates\shop\homepage.html:39
+#: .\shop\templates\shop\homepage.html:50
 msgid ""
 "“Whoever wants to know something about me—as an artist, which alone is "
 "significant—should look attentively at my pictures and there seek to "
 "recognize what I am and what I want.”"
 msgstr ""
-"「芸術家としての私——それだけが重要なのですが——について何かを知りた"
-"いと思う人は、私の作品を注意深く見つめ、そこに私が何者であり、何を望"
-"んでいるのかを見出そうとすべきです。」"
+"「芸術家としての私について何かを知りたいと思う人は――それだけが重要なの"
+"だが――私の絵を注意深く見つめ、そこに私が何者であり、何を求めているのかを"
+"見つけようとすべきである。」"
 
-#: .\shop\templates\shop\homepage.html:41
+#: .\shop\templates\shop\homepage.html:52
 msgid "Gustav Klimt"
 msgstr "グスタフ・クリムト"
 
-#: .\shop\templates\shop\illustration_gallery.html:16
-#: .\shop\templates\shop\photography_gallery.html:16
-msgid "Print & Format Info"
-msgstr "プリント・フォーマット情報"
+#: .\shop\templates\shop\illustration_gallery.html:7
+msgid ""
+"Browse A4 laser-engraved original illustrations hand-coloured with acrylics "
+"at HEARTH Shop."
+msgstr ""
+"HEARTH Shop で、A4サイズのレーザー彫刻オリジナルイラストにアクリル絵具で"
+"手彩色を施した作品をご覧ください。"
 
-#: .\shop\templates\shop\illustration_gallery.html:22
+#: .\shop\templates\shop\illustration_gallery.html:27
+#: .\shop\templates\shop\photography_gallery.html:27
+msgid "Print & Format Info"
+msgstr "プリントと仕様のご案内"
+
+#: .\shop\templates\shop\illustration_gallery.html:33
 msgid ""
 "Laser-engraved original graphics hand-coloured with acrylic colours in A4 "
 "format. If you would like other sizes or formats, please reach out through "
 "the contact form in the navigation bar."
 msgstr ""
-"レーザー彫刻によるオリジナルグラフィックを、A4サイズでアクリル絵具に"
-"て手彩色した作品です。他のサイズやフォーマットをご希望の場合は、ナビ"
-"ゲーションバーのお問い合わせフォームよりご連絡ください。"
+"A4サイズのレーザー彫刻オリジナルグラフィックにアクリル絵具で手彩色を施し"
+"ています。他のサイズや仕様をご希望の場合は、ナビゲーションバーのお問い"
+"合わせフォームからご連絡ください。"
 
-#: .\shop\templates\shop\illustration_gallery.html:35
+#: .\shop\templates\shop\illustration_gallery.html:46
 msgid "Illustration gallery"
 msgstr "イラストギャラリー"
 
-#: .\shop\templates\shop\illustration_gallery.html:86
-#: .\shop\templates\shop\photography_gallery.html:87
+#: .\shop\templates\shop\illustration_gallery.html:97
+#: .\shop\templates\shop\photography_gallery.html:98
 #: .\shop\templates\shop\themed_gallery.html:95
 msgid "Average rating"
 msgstr "平均評価"
 
-#: .\shop\templates\shop\illustration_gallery.html:87
-#: .\shop\templates\shop\photography_gallery.html:88
+#: .\shop\templates\shop\illustration_gallery.html:98
+#: .\shop\templates\shop\photography_gallery.html:99
 #: .\shop\templates\shop\themed_gallery.html:96
 msgid "out of 5 from"
-msgstr "（5段階評価・対象件数:"
+msgstr "（5点満点／評価数"
 
-#: .\shop\templates\shop\illustration_gallery.html:88
-#: .\shop\templates\shop\photography_gallery.html:89
+#: .\shop\templates\shop\illustration_gallery.html:99
+#: .\shop\templates\shop\photography_gallery.html:100
 #: .\shop\templates\shop\themed_gallery.html:97
 msgid "reviews"
-msgstr "件のレビュー）"
+msgstr "件）"
 
-#: .\shop\templates\shop\illustration_gallery.html:91
-#: .\shop\templates\shop\photography_gallery.html:92
+#: .\shop\templates\shop\illustration_gallery.html:102
+#: .\shop\templates\shop\photography_gallery.html:103
 #: .\shop\templates\shop\themed_gallery.html:100
 msgid "No reviews yet"
 msgstr "まだレビューはありません"
 
-#: .\shop\templates\shop\illustration_gallery.html:100
-#: .\shop\templates\shop\photography_gallery.html:101
+#: .\shop\templates\shop\illustration_gallery.html:111
+#: .\shop\templates\shop\photography_gallery.html:112
 #: .\shop\templates\shop\themed_gallery.html:109
 msgid "No reviews"
 msgstr "レビューなし"
 
-#: .\shop\templates\shop\illustration_gallery.html:109
-#: .\shop\templates\shop\photography_gallery.html:110
+#: .\shop\templates\shop\illustration_gallery.html:120
+#: .\shop\templates\shop\photography_gallery.html:121
 msgid "No prints found."
 msgstr "プリントが見つかりませんでした。"
 
@@ -1175,107 +1190,123 @@ msgstr "プリントが見つかりませんでした。"
 msgid "Photography — HEARTH Shop"
 msgstr "写真 — HEARTH Shop"
 
-#: .\shop\templates\shop\photography_gallery.html:22
+#: .\shop\templates\shop\photography_gallery.html:7
+msgid ""
+"Browse A4 metal photography prints at HEARTH Shop. Contact us for custom "
+"sizes or formats."
+msgstr ""
+"HEARTH Shop で A4サイズのメタルフォトプリントをご覧ください。カスタム"
+"サイズや仕様についてはお問い合わせください。"
+
+#: .\shop\templates\shop\photography_gallery.html:33
 msgid ""
 "Printed on metal in A4 format. If you would like other sizes or formats, "
 "please reach out through the contact form in the navigation bar."
 msgstr ""
-"A4サイズのメタルプリントです。他のサイズやフォーマットをご希望の場合"
-"は、ナビゲーションバーのお問い合わせフォームよりご連絡ください。"
+"A4サイズのメタルプリントです。他のサイズや仕様をご希望の場合は、ナビ"
+"ゲーションバーのお問い合わせフォームからご連絡ください。"
 
-#: .\shop\templates\shop\photography_gallery.html:35
+#: .\shop\templates\shop\photography_gallery.html:46
 msgid "Photography gallery"
-msgstr "写真ギャラリー"
+msgstr "フォトギャラリー"
 
-#: .\shop\templates\shop\privacy_policy.html:13
+#: .\shop\templates\shop\privacy_policy.html:9
+msgid ""
+"Read the HEARTH Shop Privacy Policy on personal data collection, payment "
+"processing, storage, and your GDPR rights."
+msgstr ""
+"個人データの収集、決済処理、保管、および GDPR に基づくお客様の権利に"
+"ついて、HEARTH Shop のプライバシーポリシーをお読みください。"
+
+#: .\shop\templates\shop\privacy_policy.html:24
 msgid ""
 "We take the protection of your personal data seriously. This website "
 "processes personal information in accordance with the General Data "
 "Protection Regulation (GDPR) and applicable German and European data "
 "protection laws."
 msgstr ""
-"当社はお客様の個人データ保護を真摯に受け止めています。当ウェブサイト"
-"は、EU一般データ保護規則（GDPR）ならびに適用されるドイツおよび欧州の"
-"データ保護法に従って個人情報を処理します。"
+"当社はお客様の個人データ保護を重視しています。当ウェブサイトは、EU一般"
+"データ保護規則（GDPR）および適用されるドイツおよび欧州のデータ保護法に"
+"従って個人情報を処理します。"
 
-#: .\shop\templates\shop\privacy_policy.html:17
+#: .\shop\templates\shop\privacy_policy.html:28
 msgid "Data We Collect"
 msgstr "収集するデータ"
 
-#: .\shop\templates\shop\privacy_policy.html:19
+#: .\shop\templates\shop\privacy_policy.html:30
 msgid ""
 "When you place an order, contact us through a form, or create an account, we "
 "may collect your name, email address, billing and shipping information, and "
 "details necessary to process your request."
 msgstr ""
-"ご注文、フォームからのお問い合わせ、またはアカウント作成の際に、お名"
-"前、メールアドレス、請求先・配送先情報、およびリクエスト処理に必要な"
-"詳細情報を収集する場合があります。"
+"ご注文、フォームからのお問い合わせ、またはアカウント作成の際に、お名前、"
+"メールアドレス、請求先・配送先情報、およびご依頼の処理に必要な詳細情報を"
+"収集する場合があります。"
 
-#: .\shop\templates\shop\privacy_policy.html:24
+#: .\shop\templates\shop\privacy_policy.html:35
 msgid "Purpose of Processing"
 msgstr "処理の目的"
 
-#: .\shop\templates\shop\privacy_policy.html:26
+#: .\shop\templates\shop\privacy_policy.html:37
 msgid ""
 "Personal data is processed solely for the purpose of providing our services, "
 "fulfilling orders, responding to inquiries, maintaining security, and "
 "complying with legal obligations."
 msgstr ""
-"個人データは、サービスの提供、注文の履行、お問い合わせへの対応、セ"
-"キュリティの維持、および法的義務の遵守のみを目的として処理されます。"
+"個人データは、サービスの提供、注文の履行、お問い合わせへの対応、セキュリティ"
+"の維持、および法的義務の遵守のみを目的として処理されます。"
 
-#: .\shop\templates\shop\privacy_policy.html:31
+#: .\shop\templates\shop\privacy_policy.html:42
 msgid "Payments"
 msgstr "お支払いについて"
 
-#: .\shop\templates\shop\privacy_policy.html:33
+#: .\shop\templates\shop\privacy_policy.html:44
 msgid ""
 "Payments are processed through trusted third-party payment providers. We do "
 "not store complete payment card information on our servers."
 msgstr ""
 "お支払いは信頼できる外部決済プロバイダーを通じて処理されます。当社の"
-"サーバーに完全な決済カード情報を保存することはありません。"
+"サーバーに完全なクレジットカード情報は保存しません。"
 
-#: .\shop\templates\shop\privacy_policy.html:38
+#: .\shop\templates\shop\privacy_policy.html:49
 msgid "Data Storage"
 msgstr "データの保管"
 
-#: .\shop\templates\shop\privacy_policy.html:40
+#: .\shop\templates\shop\privacy_policy.html:51
 msgid ""
 "Personal data is stored only for as long as necessary to fulfil contractual, "
 "legal, or operational requirements and is deleted when no longer needed."
 msgstr ""
-"個人データは、契約上、法務上、または運用上の要件を満たすために必要な"
-"期間のみ保管され、不要になり次第削除されます。"
+"個人データは、契約上、法務上、または運用上の要件を満たすために必要な期間"
+"のみ保管され、不要になった時点で削除されます。"
 
-#: .\shop\templates\shop\privacy_policy.html:45
+#: .\shop\templates\shop\privacy_policy.html:56
 msgid "Your Rights"
 msgstr "お客様の権利"
 
-#: .\shop\templates\shop\privacy_policy.html:47
+#: .\shop\templates\shop\privacy_policy.html:58
 msgid ""
 "Under the GDPR, you have the right to access, correct, restrict, delete, or "
 "transfer your personal data, as well as the right to object to certain "
 "processing activities."
 msgstr ""
-"GDPRに基づき、お客様にはご自身の個人データへのアクセス、訂正、処理の"
-"制限、削除、またはデータポータビリティを請求する権利、ならびに特定の処"
-"理活動に異議を唱える権利があります。"
+"GDPR に基づき、お客様にはご自身の個人データへのアクセス、訂正、処理の"
+"制限、削除、またはデータポータビリティ（移行）を請求する権利、ならびに"
+"特定の処理活動に異議を唱える権利があります。"
 
-#: .\shop\templates\shop\privacy_policy.html:52
+#: .\shop\templates\shop\privacy_policy.html:63
 msgid "Contact"
 msgstr "お問い合わせ"
 
-#: .\shop\templates\shop\privacy_policy.html:54
+#: .\shop\templates\shop\privacy_policy.html:65
 msgid ""
 "For questions regarding privacy or data protection, please use the contact "
 "form available on this website."
 msgstr ""
-"プライバシーやデータ保護に関するご質問は、当ウェブサイトのお問い合わ"
-"せフォームをご利用ください。"
+"プライバシーやデータ保護に関するご質問は、当ウェブサイト上の問い合わせ"
+"フォームをご利用ください。"
 
-#: .\shop\templates\shop\privacy_policy.html:59
+#: .\shop\templates\shop\privacy_policy.html:70
 msgid "Last updated:"
 msgstr "最終更新日:"
 
@@ -1296,59 +1327,66 @@ msgstr "レビュー内容:"
 msgid "Post Review"
 msgstr "レビューを投稿"
 
-#: .\shop\templates\shop\terms.html:13
+#: .\shop\templates\shop\terms.html:11
+msgid ""
+"Review the HEARTH Shop Terms of Service covering order availability, user "
+"accounts, and contact information."
+msgstr ""
+"注文の在庫状況、ユーザーアカウント、および連絡先情報に関する HEARTH Shop "
+"の利用規約をご確認ください。"
+
+#: .\shop\templates\shop\terms.html:24
 msgid "Last updated: November 2026"
 msgstr "最終更新日: 2026年11月"
 
-#: .\shop\templates\shop\terms.html:17
+#: .\shop\templates\shop\terms.html:28
 msgid "Acceptance of Terms"
 msgstr "利用規約への同意"
 
-#: .\shop\templates\shop\terms.html:19
+#: .\shop\templates\shop\terms.html:30
 msgid ""
 "By accessing and using HEARTH Shop, you accept and agree to be bound by the "
 "terms and provision of this agreement."
 msgstr ""
-"HEARTH Shop にアクセスし利用することで、本規約の条項および規定に拘束さ"
-"れることに同意したものとみなされます。"
+"HEARTH Shop にアクセスし利用することで、本規約および本契約の規定に拘束"
+"されることを承諾し、同意したものとみなされます。"
 
-#: .\shop\templates\shop\terms.html:24
+#: .\shop\templates\shop\terms.html:35
 msgid "Products and Orders"
 msgstr "商品とご注文"
 
-#: .\shop\templates\shop\terms.html:26
+#: .\shop\templates\shop\terms.html:37
 msgid ""
 "All orders are subject to availability and confirmation of the order price. "
 "We reserve the right to refuse any order placed with us."
 msgstr ""
-"すべてのご注文は在庫状況および注文価格の確認を条件とします。当社は、"
-"行われたご注文をお断りする権利を留保します。"
+"すべてのご注文は在庫状況および注文価格の確認を条件とします。当社は、行われ"
+"たご注文をお断りする権利を留保します。"
 
-#: .\shop\templates\shop\terms.html:31
+#: .\shop\templates\shop\terms.html:42
 msgid "User Accounts"
 msgstr "ユーザーアカウント"
 
-#: .\shop\templates\shop\terms.html:33
+#: .\shop\templates\shop\terms.html:44
 msgid ""
 "If you create an account on the website, you are responsible for maintaining "
 "the security of your account and you are fully responsible for all "
 "activities that occur under the account."
 msgstr ""
-"当ウェブサイトでアカウントを作成される場合、アカウントのセキュリティ"
-"を維持する責任はお客様にあり、アカウント下で発生するすべての活動につ"
-"いて全責任を負うものとします。"
+"当ウェブサイトでアカウントを作成される場合、アカウントのセキュリティを"
+"維持する責任はお客様にあり、当該アカウント下で発生するすべての行為に"
+"ついて全責任を負うものとします。"
 
-#: .\shop\templates\shop\terms.html:38
+#: .\shop\templates\shop\terms.html:49
 msgid "Contact Information"
 msgstr "連絡先情報"
 
-#: .\shop\templates\shop\terms.html:40
+#: .\shop\templates\shop\terms.html:51
 msgid ""
 "If you have any questions about these Terms, please contact us via our "
 "contact page."
 msgstr ""
-"本規約に関してご質問がある場合は、お問い合わせページよりご連絡くださ"
-"い。"
+"本規約に関してご質問がある場合は、お問い合わせページよりご連絡ください。"
 
 #: .\shop\templates\shop\thank_you.html:12
 msgid "Thank You for Reaching Out!"
@@ -1359,8 +1397,8 @@ msgid ""
 "We have received your message and will get back to you as soon as possible. "
 "Usually, this takes within 24 to 48 hours."
 msgstr ""
-"メッセージを受け付けました。可能な限り折り返しご連絡いたします。通常、"
-"24〜48時間以内にお返事いたします。"
+"メッセージを受け付けました。可能な限り早く折り返しご連絡いたします。"
+"通常、24〜48時間以内にご返信します。"
 
 #: .\shop\templates\shop\thank_you.html:20
 msgid "Contact confirmation actions"
@@ -1412,7 +1450,7 @@ msgstr "詳細を見る"
 
 #: .\shop\templates\shop\themed_gallery.html:134
 msgid "No prints found for this theme."
-msgstr "このテーマに一致するプリントが見つかりませんでした。"
+msgstr "このテーマのプリントは見つかりませんでした。"
 
 #: .\shop\templates\shop\themed_gallery.html:135
 msgid "No artworks are currently available in this theme."
@@ -1433,12 +1471,12 @@ msgstr "アップロード操作"
 
 #: .\shop\views.py:354
 msgid "You must agree to the Privacy Notice"
-msgstr "プライバシーポリシーに同意する必要があります"
+msgstr "プライバシー通知に同意する必要があります"
 
 #: .\shop\views.py:375
 #, python-format
 msgid "New Contact Form Submission from %(name)s"
-msgstr "%(name)s 様から新しいお問い合わせがありました"
+msgstr "%(name)s 様からの新しいお問い合わせ"
 
 #: .\shop\views.py:383
 msgid "Thank you for contacting Hearth Design"
@@ -1457,8 +1495,8 @@ msgid ""
 msgstr ""
 "%(name)s 様\n"
 "\n"
-"お問い合わせありがとうございます。メッセージを受け付けましたので、折り返"
-"しご連絡いたします。\n"
+"お問い合わせありがとうございます。メッセージを受け付けましたので、"
+"担当者より折り返しご連絡いたします。\n"
 "\n"
 "よろしくお願いいたします。\n"
 "Hearth Design チーム"
@@ -1475,9 +1513,8 @@ msgstr ""
 msgid ""
 "Too many account deletion attempts. Please wait a few minutes and try again."
 msgstr ""
-"アカウント削除の試行回数が多すぎます。数分待ってから再度お試しくださ"
-"い。"
+"アカウント削除の試行回数が多すぎます。数分待ってから再度お試しください。"
 
 #: .\shop\views.py:476
 msgid "Your account has been permanently deleted."
-msgstr "アカウントが完全に削除されました。"
+msgstr "アカウントは完全に削除されました。"
