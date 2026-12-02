@@ -201,7 +201,12 @@ class ContactSubmission(models.Model):
         verbose_name_plural = _("Contact Submissions")
 
     def __str__(self):
-        return f"{self.name} ({self.email}) - {self.submitted_at.strftime('%Y-%m-%d %H:%M')}"
+        submitted = (
+            self.submitted_at.strftime("%Y-%m-%d %H:%M")
+            if self.submitted_at
+            else "unsaved"
+        )
+        return f"{self.name} ({self.email}) - {submitted}"
 
 
 class Review(models.Model):

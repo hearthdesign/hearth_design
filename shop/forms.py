@@ -47,17 +47,34 @@ class ContactForm(forms.Form):
         ),
     )
     website = forms.CharField(
-        required=False, widget=forms.HiddenInput
-    )  # Honeypot
+        required=False,
+        widget=forms.TextInput(
+            attrs={"autocomplete": "off", "tabindex": "-1"}
+        ),
+    )
     privacy_agree = forms.BooleanField(
-        label=_("I have read and agree to the Privacy Notice"), required=True
+        label=_("I have read and agree to the Privacy Notice"),
+        required=True,
     )
     marketing_consent = forms.BooleanField(
         label=_(
-            "I would like to receive updates about new art, offers, and newsletters"
+            "I would like to receive updates about new art, offers, "
+            "and newsletters"
         ),
         required=False,
     )
+
+    def clean_name(self):
+        name = self.cleaned_data["name"].strip()
+        if not name:
+            raise forms.ValidationError(_("Please enter your name."))
+        return name
+
+    def clean_website(self):
+        website = self.cleaned_data.get("website", "").strip()
+        if website:
+            raise forms.ValidationError(_("Spam detected."))
+        return website
 
 
 class ReviewForm(forms.ModelForm):
@@ -98,10 +115,6 @@ class CustomSignupForm(UserCreationForm):
         fields = ("username", "email", "password1", "password2")
 
 
-from django import forms
-from django.utils.translation import gettext_lazy as _
-
-
 class AccountDeleteForm(forms.Form):
     current_password = forms.CharField(
         label=_("Current Password"),
@@ -115,7 +128,8 @@ class AccountDeleteForm(forms.Form):
     )
     confirm_deletion = forms.BooleanField(
         label=_(
-            "I understand that deleting my account is permanent and cannot be undone."
+            "I understand that deleting my account is permanent and "
+            "cannot be undone."
         ),
         required=True,
         widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),

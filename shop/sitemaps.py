@@ -9,7 +9,7 @@ class StaticViewSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        # We define the base view names and build localized entries in location()
+        # Define the base view names and build localized entries in location()
         base_views = [
             "homepage",
             "illustration_gallery",

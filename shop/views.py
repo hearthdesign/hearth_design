@@ -51,6 +51,7 @@ def _get_client_ip(request):
 # ==========================================
 #               HOMEPAGE
 # ==========================================
+
 def homepage(request):
     # Get filters from query string
     print_type = request.GET.get("type")  # 'illustration' or 'photo'
@@ -93,6 +94,7 @@ def homepage(request):
 # ==========================================
 #               UPLOAD PRINT
 # ==========================================
+
 @staff_member_required
 def upload_print(request):
     if request.method == "POST":
@@ -122,6 +124,7 @@ def upload_print(request):
 # ==========================================
 #          ILLUSTRATION GALLERY
 # ==========================================
+
 def illustration_gallery(request):
     prints = Print.objects.filter(
         type="illustration",
@@ -148,6 +151,7 @@ def illustration_gallery(request):
 # ==========================================
 #         PHOTOGRAPHY GALLERY
 # ==========================================
+
 def photography_gallery(request):
     prints = Print.objects.filter(
         type="photo",
@@ -175,6 +179,7 @@ def photography_gallery(request):
 #          THEME FILTER
 # ==========================================
 # with optional print type
+
 def theme_filter(request):
     slug = request.GET.get("theme")
 
@@ -263,9 +268,7 @@ def add_review(request, print_id):
 # ==========================================
 #              SET LANGUAGE
 # ==========================================
-# ==========================================
-#              SET LANGUAGE
-# ==========================================
+
 def custom_set_language(request):
     """
     Custom language switcher view that safely handles i18n URL prefixes,
@@ -350,73 +353,99 @@ def custom_set_language(request):
 # ==========================================
 #             CONTACT FORM
 # ==========================================
+
+def _get_contact_recipient():
+    return getattr(
+        settings,
+        "CONTACT_RECIPIENT_EMAIL",
+        getattr(settings, "DEFAULT_FROM_EMAIL", "noreply@hearth.design"),
+    )
+
 def contact_view(request):
     if request.method == "POST":
         form = ContactForm(request.POST)
         if form.is_valid():
-            # Honeypot check
-            if form.cleaned_data.get("website"):
-                return redirect("thank_you")
+            ip = _get_client_ip(request)
+            user_agent = request.META.get("HTTP_USER_AGENT", "")
+            ip_hash = hashlib.sha256(ip.encode()).hexdigest()
 
-            # Privacy checkbox server-side validation
-            if not form.cleaned_data.get("privacy_agree"):
-                form.add_error(
-                    "privacy_agree", _("You must agree to the Privacy Notice")
+            ContactSubmission.objects.create(
+                name=form.cleaned_data["name"],
+                email=form.cleaned_data["email"],
+                message=form.cleaned_data["message"],
+                ip_hash=ip_hash,
+                user_agent=user_agent,
+                submitted_at=timezone.now(),
+                marketing_consent=form.cleaned_data.get(
+                    "marketing_consent", False
+                ),
+            )
+
+            sender_email = getattr(
+                settings, "DEFAULT_FROM_EMAIL", "noreply@hearth.design"
+            )
+            recipient_email = _get_contact_recipient()
+
+            send_mail(
+                subject=_("New Contact Form Submission from %(name)s")
+                % {"name": form.cleaned_data["name"]},
+                message=_(
+                    "From: %(name)s <%(email)s>\n\n%(message)s"
                 )
-            else:
-                # Metadata
-                ip = request.META.get("REMOTE_ADDR", "")
-                user_agent = request.META.get("HTTP_USER_AGENT", "")
-                ip_hash = hashlib.sha256(ip.encode()).hexdigest()
+                % {
+                    "name": form.cleaned_data["name"],
+                    "email": form.cleaned_data["email"],
+                    "message": form.cleaned_data["message"],
+                },
+                from_email=sender_email,
+                recipient_list=[recipient_email],
+                fail_silently=False,
+            )
 
-                # Save to database
-                ContactSubmission.objects.create(
-                    name=form.cleaned_data["name"],
-                    email=form.cleaned_data["email"],
-                    message=form.cleaned_data["message"],
-                    ip_hash=ip_hash,
-                    user_agent=user_agent,
-                    submitted_at=timezone.now(),
-                    marketing_consent=form.cleaned_data.get(
-                        "marketing_consent", False
-                    ),
-                )
+            confirmation_subject = _(
+                "Thank you for contacting Hearth Design"
+            )
+            confirmation_body = _(
+                "Hi %(name)s,\n\n"
+                "Thank you for reaching out to us. "
+                "We've received your message and will get back to you "
+                "shortly.\n\n"
+                "Best regards,\n"
+                "Hearth Design Team"
+            ) % {"name": form.cleaned_data["name"]}
+            send_mail(
+                subject=confirmation_subject,
+                message=confirmation_body,
+                from_email=sender_email,
+                recipient_list=[form.cleaned_data["email"]],
+                fail_silently=False,
+            )
 
-                # Send email to admin
-                send_mail(
-                    subject=_("New Contact Form Submission from %(name)s")
-                    % {"name": form.cleaned_data["name"]},
-                    message=form.cleaned_data["message"],
-                    from_email=form.cleaned_data["email"],
-                    recipient_list=["1.space.channel.1@gmail.com"],
-                )
-
-                # Confirmation email to user
-                subject = _("Thank you for contacting Hearth Design")
-                message = _(
-                    "Hi %(name)s,\n\n"
-                    "Thank you for reaching out to us. "
-                    "We've received your message and will get back to you"
-                    "shortly.\n\n"
-                    "Best regards,\n"
-                    "Hearth Design Team"
-                ) % {"name": form.cleaned_data["name"]}
-                send_mail(
-                    subject=subject,
-                    message=message,
-                    from_email="noreply@hearth.design",
-                    recipient_list=[form.cleaned_data["email"]],
-                )
-
-                return redirect("thank_you")
+            messages.success(
+                request,
+                _(
+                    "Thank you for your message. We have received your "
+                    "enquiry."
+                ),
+            )
+            return redirect("thank_you")
     else:
         form = ContactForm()
     return render(request, "shop/contact.html", {"form": form})
 
 
 # ==========================================
+#          CONTACT RESPONSE
+# ==========================================
+
+def thank_you(request):
+    return render(request, "shop/thank_you.html")
+
+
+# ==========================================
 #              SIGNUP
 # ==========================================
+
 def signup(request):
     if request.user.is_authenticated:
         return redirect("homepage")
@@ -440,6 +469,7 @@ def signup(request):
 # ==========================================
 #              DELETE ACCOUNT
 # ==========================================
+
 @login_required
 @require_http_methods(["GET", "POST"])
 def delete_account(request):
@@ -504,16 +534,9 @@ def delete_account(request):
 
 
 # ==========================================
-#          CONTACT RESPONSE
-# ==========================================
-@login_required
-def thank_you(request):
-    return render(request, "shop/thank_you.html")
-
-
-# ==========================================
 #          FOOTER LINKS
 # ==========================================
+
 # Terms of Service
 def terms_of_service(request):
     return render(request, "shop/terms.html")

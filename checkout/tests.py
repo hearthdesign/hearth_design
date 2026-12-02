@@ -361,7 +361,7 @@ class StripeWebhookEndpointTests(TestCase):
         self.assertEqual(self.print_item.stock, 6)
 
     def test_webhook_fulfills_paid_event_and_deduplicates_replay(self):
-        # Paid events fulfill once and duplicate deliveries do not 
+        # Paid events fulfill once and duplicate deliveries do not
         # double-deduct.
         event = {
             "id": "evt_paid_1",

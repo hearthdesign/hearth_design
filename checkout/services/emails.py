@@ -35,7 +35,7 @@ def send_order_confirmation_email(order_id: int) -> bool:
             return False
         if not order.customer_email:
             logger.warning(
-                "Order #%s has no customer_email; " 
+                "Order #%s has no customer_email; "
                 "skipping confirmation email.",
                 order.id,
             )

@@ -22,7 +22,7 @@ from .models import Cart, CartItem, Order
 # Configure Stripe SDK secret key from Django settings; webhook verification
 # uses STRIPE_WEBHOOK_SECRET inside checkout.services.webhooks.
 stripe.api_key = settings.STRIPE_SECRET_KEY
-# Server-side logger for diagnostic/security events (not user-facing; 
+# Server-side logger for diagnostic/security events (not user-facing;
 # keep un-translated)
 logger = logging.getLogger(__name__)
 
@@ -68,7 +68,7 @@ def add_to_cart(request):
         messages.warning(
             request,
             _(
-                "Quantity must be greater than zero. " 
+                "Quantity must be greater than zero. "
                 "Quantity has been reset to 1."
             ),
         )
@@ -109,7 +109,7 @@ def add_to_cart(request):
                 request, _("Requested quantity exceeds available stock.")
             )
 
-        # Clamp to current stock so cart quantity never exceeds available 
+        # Clamp to current stock so cart quantity never exceeds available
         # inventory
         cart_item.quantity = min(
             requested_total,
@@ -128,7 +128,7 @@ def add_to_cart(request):
 @login_required
 def cart_view(request):
     cart, _created = Cart.objects.get_or_create(user=request.user)
-    # select_related("print") avoids N+1 queries when rendering print 
+    # select_related("print") avoids N+1 queries when rendering print
     # details/prices
     cart_items = cart.cartitem_set.select_related("print")
 
@@ -159,7 +159,7 @@ def cart_view(request):
 @login_required
 def increase_cart_quantity(request, item_id):
 
-    # Scope lookup by cart__user=request.user so users can only modify their 
+    # Scope lookup by cart__user=request.user so users can only modify their
     # own cart items
     cart_item = get_object_or_404(
         CartItem,
@@ -241,7 +241,7 @@ def remove_from_cart(request, item_id):
         messages.info(
             request,
             _(
-                "Your cart is now empty. Browse the gallery to discover more " 
+                "Your cart is now empty. Browse the gallery to discover more "
                 "artwork."
             ),
         )
@@ -264,8 +264,8 @@ def create_checkout_session(request):
 
     line_items = []
 
-    # Build Stripe line items in minor currency units (EUR cents); final 
-    # payment fulfillment, order creation, stock decrement, and cart clearing 
+    # Build Stripe line items in minor currency units (EUR cents); final
+    # payment fulfillment, order creation, stock decrement, and cart clearing
     # occur in theverified webhook handler rather than on checkout start or
     # success redirect.
     for item in cart_items:
@@ -285,7 +285,7 @@ def create_checkout_session(request):
     if not settings.STRIPE_SECRET_KEY:
         raise ImproperlyConfigured("Stripe secret key is not configured.")
 
-    # Attach client_reference_id so the webhook handler can reconcile the 
+    # Attach client_reference_id so the webhook handler can reconcile the
     # session back to the authenticated user idempotently.
     session = stripe.checkout.Session.create(
         customer_email=request.user.email,
@@ -328,13 +328,13 @@ def stripe_webhook_view(request):
     if request.method != "POST":
         return HttpResponse(status=405)
 
-    # Pass raw request.body so Stripe's signature HMAC matches the exact wire 
+    # Pass raw request.body so Stripe's signature HMAC matches the exact wire
     # payload
     payload = request.body
     sig_header = request.META.get("HTTP_STRIPE_SIGNATURE", "")
 
-    # Order creation, payment verification, atomic stock updates, and cart 
-    # clearing are handled inside handle_stripe_webhook / 
+    # Order creation, payment verification, atomic stock updates, and cart
+    # clearing are handled inside handle_stripe_webhook /
     # handle_checkout_session.
     _event, status_code = handle_stripe_webhook(payload, sig_header)
     return HttpResponse(status=status_code)
@@ -345,8 +345,8 @@ def stripe_webhook_view(request):
 # ==========================================
 @login_required
 def payment_success(request):
-    # Strictly read-only: visiting or refreshing the success URL must never 
-    # mark orders paid, decrement stock, or clear carts; only look up orders 
+    # Strictly read-only: visiting or refreshing the success URL must never
+    # mark orders paid, decrement stock, or clear carts; only look up orders
     # owned by request.user so unknown or foreign session_ids fail safely.
     session_id = request.GET.get("session_id", "").strip()
     order = None

@@ -32,6 +32,7 @@ EMPTY_STAR = f"""
   <path fill="#cbd5e1" d="{STAR_PATH}"/>
 </svg>"""
 
+
 @register.filter(name="render_stars")
 def render_stars(rating):
     """

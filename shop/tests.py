@@ -2,16 +2,19 @@ import tempfile
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import translation
 
-from .models import Print, Theme
+from .forms import ContactForm
+from .models import ContactSubmission, Print, Theme
 
 # ======================================================
 # Model Tests
 # ======================================================
+
 
 class ThemeModelTest(TestCase):
     def test_theme_creation(self):
@@ -46,6 +49,7 @@ class PrintModelTest(TestCase):
 # Print Create Test
 # ======================================================
 
+
 class PrintCrudTests(TestCase):
     def setUp(self):
         user_model = get_user_model()
@@ -53,7 +57,7 @@ class PrintCrudTests(TestCase):
             username="editor",
             password="testpassword123",
             is_staff=True,
-            )
+        )
         self.upload_url = reverse("upload_print")
         self.tiny_gif = (
             b"GIF89a\x01\x00\x01\x00\x80\x00\x00\xff\xff\xff"
@@ -105,6 +109,7 @@ class PrintCrudTests(TestCase):
 # Theme Filter Tests
 # ======================================================
 
+
 class ThemeFilterTest(TestCase):
     def setUp(self):
 
@@ -145,6 +150,7 @@ class ThemeFilterTest(TestCase):
 # Homepage Test
 # ======================================================
 
+
 class HomepageTest(TestCase):
     def test_homepage_loads(self):
 
@@ -157,6 +163,7 @@ class HomepageTest(TestCase):
 # 404 Test
 # ======================================================
 
+
 class Custom404Tests(TestCase):
     def test_nonexistent_url_returns_custom_404_template(self):
         response = self.client.get("/en/this-page-does-not-exist/")
@@ -167,6 +174,7 @@ class Custom404Tests(TestCase):
 # ==========================================================
 # Verify robots.txt, sitemap.xml, and custom 404 responses.
 # ==========================================================
+
 
 class SeoAndErrorHandlingTests(TestCase):
     def test_robots_txt_accessible_and_valid(self):
@@ -240,6 +248,7 @@ class CheckoutAndOrderRouteTests(TestCase):
                     response.status_code, 404, f"{url} returned 404."
                 )
 
+
 class AuthAndPermissionTests(TestCase):
     def setUp(self):
         self.user_model = get_user_model()
@@ -297,3 +306,69 @@ class AuthAndPermissionTests(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse("upload_print"))
         self.assertIn(response.status_code, (302, 403))
+
+
+# ==========================================================
+#  Contact Form and Spam Protection Tests
+# ==========================================================
+
+
+class ContactFormAndSpamTests(TestCase):
+    def setUp(self):
+        self.url = reverse("contact")
+        self.valid_payload = {
+            "name": "Mary Rose",
+            "email": "mary@example.com",
+            "message": "Interested in framing options for a botanical print.",
+            "website": "",
+            "privacy_agree": "on",
+            "marketing_consent": "",
+        }
+
+    def test_valid_contact_submission_creates_record_and_sends_mail(self):
+        response = self.client.post(self.url, self.valid_payload)
+        self.assertRedirects(response, reverse("thank_you"))
+        self.assertEqual(ContactSubmission.objects.count(), 1)
+        submission = ContactSubmission.objects.get()
+        self.assertEqual(submission.name, "Mary Rose")
+        self.assertEqual(submission.email, "mary@example.com")
+        self.assertFalse(submission.marketing_consent)
+        self.assertEqual(len(mail.outbox), 2)
+
+    def test_missing_required_fields_rejected(self):
+        payload = {
+            "name": "",
+            "email": "",
+            "message": "",
+            "privacy_agree": "",
+        }
+        response = self.client.post(self.url, payload)
+        self.assertEqual(response.status_code, 200)
+        form = response.context["form"]
+        self.assertIn("name", form.errors)
+        self.assertIn("email", form.errors)
+        self.assertIn("message", form.errors)
+        self.assertIn("privacy_agree", form.errors)
+        self.assertEqual(ContactSubmission.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_invalid_email_rejected(self):
+        payload = {**self.valid_payload, "email": "not-a-valid-email"}
+        response = self.client.post(self.url, payload)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("email", response.context["form"].errors)
+        self.assertEqual(ContactSubmission.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_honeypot_field_blocks_spam_submission(self):
+        payload = {**self.valid_payload, "website": "https://spam-bot.example"}
+        response = self.client.post(self.url, payload)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("website", response.context["form"].errors)
+        self.assertEqual(ContactSubmission.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_whitespace_only_name_rejected(self):
+        form = ContactForm(data={**self.valid_payload, "name": "   "})
+        self.assertFalse(form.is_valid())
+        self.assertIn("name", form.errors)

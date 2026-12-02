@@ -28,6 +28,23 @@ python manage.py test checkout.tests.OrderHistoryTests -v 2
 # PEP 8 / style and static lint checks on shop/tests.py (use `ruff check .` for the full repo)
 ruff check shop/tests.py
 # Result: All checks passed
+
+# Targeted contact tests
+python manage.py test shop.tests.ContactFormAndSpamTests --keepdb
+# Result: Found 5 test(s).
+# System check identified no issues (0 silenced)
+# Ran 5 tests in 2.217s
+# OK
+
+ruff format .
+# Result: 7 files reformatted, 49 files left unchanged
+
+ruff format --check .
+# Result: 56 files already formatted
+
+# PEP 8 / style and static lint for the full repo
+ruff check .
+# Result: All checks passed!
 ```
 
 **Coverage by Test Suite includes:**
@@ -53,6 +70,11 @@ ruff check shop/tests.py
   - Verifies authentication redirects on protected cart, checkout, order history, and `upload_print` routes (including staff-only upload checks and `Print` creation via `PrintCrudTests`), plus Print creation via PrintCrudTests.
   - Tests homepage loading, theme filtering on catalog views, cart/order/payment route resolution, custom 404 rendering on default and localized paths (/en/..., /de/...), and robots.txt / sitemap.xml availability and validity.
   
+- **Contact Form, Spam Protection, Access Control, Catalog, Pages, SEO & Error Handling (shop.tests, pages.tests):**
+  - Tests ContactFormAndSpamTests (shop.tests): valid contact submission creating ContactSubmission and sending admin/confirmation emails, required field validation, invalid email rejection, privacy notice requirement, and honeypot (website) spam rejection without writing records or sending mail.
+  - Verifies access protection on cart, checkout, order history, and upload_print routes (@staff_member_required), plus Print creation via PrintCrudTests.
+  - Tests homepage loading, theme filtering on catalog views, cart/order/payment route resolution, custom 404 rendering on default and localized paths (/en/..., /de/...), and robots.txt / sitemap.xml availability and validity.
+
 - **Localization Catalogs & Code Quality (.po / .mo & ruff check .):**
   - Validates .po/.mo catalogs across all supported locales (en, de, es, fr, it, ja, pt, zh_Hans) for preserved python-format placeholders (%(name)s) and escaped newlines/multiline strings.
   - Verifies Python linting with ruff check . (including replacing unused loop/tuple variables with _ and using %(name)s formatting instead of f-strings inside _()).
@@ -65,10 +87,10 @@ ruff check shop/tests.py
 
 ´´´text
 python manage.py test --keepdb
-Found 45 test(s).
+Found 50 test(s).
 Using existing test database for alias 'default'...
 System check identified no issues (0 silenced).
-....Not Found: /en/cart/remove/301/
+....Not Found: /en/cart/remove/331/
 .................Bad Request: /checkout/stripe/webhook/
 .Method Not Allowed: /checkout/stripe/webhook/
 .STRIPE_WEBHOOK_SECRET is not configured.
@@ -78,27 +100,31 @@ Internal Server Error: /checkout/stripe/webhook/
 .Not Found: /this-page-does-not-exist-404/
 ......
 ----------------------------------------------------------------------
-Ran 45 tests in 62.590s
+Ran 50 tests in 66.990s
 
 OK
 Preserving test database for alias 'default'...
-**Note on test count:** Full-project run (python manage.py test --keepdb): Shows 45 tests across the entire project (from the prior full run before adding the latest auth/staff tests; re-run after adding the final tests to get the new total).
-**Test Scope Note:** `python manage.py test --keepdb` runs the full project suite (**45 tests** in the recorded run prior to the latest auth/staff test additions), whereas `python manage.py test shop --keepdb` runs only the `shop` app suite (**19 tests**). Once the latest tests are added, re-run `python manage.py test --keepdb` to record the updated project total.
+**Note on test count:** Full-project run (python manage.py test --keepdb): Shows 50 tests across the entire project (from the prior full run before adding the latest auth/staff tests; re-run after adding the final tests to get the new total).
+    **Test Scope Note:** `python manage.py test --keepdb` runs the entire project suite (**50 tests**), whereas `python manage.py test shop --keepdb` runs only the `shop` app suite (**24 tests**). 
 ```
 
 ```text
-python manage.py test shop --keepdb
-Found 19 test(s).
+Found 24 test(s).
 Using existing test database for alias 'default'...
-System check identified no issues (0 silenced)
+System check identified no issues (0 silenced).
+............Not Found: /en/this-page-does-not-exist/
+.....Not Found: /de/this-page-does-not-exist-404/
+.Not Found: /this-page-does-not-exist-404/
+......
 ----------------------------------------------------------------------
-Ran 19 tests in 20.810s # All tests passed
+Ran 24 tests in 23.547s
+
 OK
 Preserving test database for alias 'default'...
 ```
 
 ```text
-ruff check shop/tests.py
+ruff check .
 All checks passed!
 ```
 
@@ -118,7 +144,7 @@ re-run `python manage.py test --keepdb` to record the updated total test count.
 
 ---
 
-## Example: Model Test
+### Example: Model Test
 
 The following test verifies successful creation of a `Theme` object.
 
@@ -137,7 +163,7 @@ class ThemeModelTest(TestCase):
 
 ---
 
-## Example: Theme Filter Test
+### Example: Theme Filter Test
 
 The following test verifies that theme filtering returns the expected artwork.
 
@@ -154,7 +180,7 @@ def test_theme_filter_returns_print(self):
 
 ---
 
-## Example: Print Upload & Access Test
+### Example: Print Upload & Access Test
 
 Verifies that unauthenticated requests to `upload_print` redirect without creating a `Print`, and authenticated users can create a `Print` record (`shop/tests.py`).
 
@@ -228,127 +254,102 @@ class PrintCrudTests(TestCase):
 
 ---
 
-## Example: Authentication Test
+### Example: Authentication Test
 
-The following test verifies access protection for authenticated pages.
+Verifies that unauthenticated requests to protected checkout views such as `cart_view` redirect instead of exposing cart state (`checkout/tests.py` — `CartAndStockTests`).
 
 ```python
 def test_cart_requires_login(self):
-
+    self.client.logout()
     response = self.client.get(reverse("cart_view"))
-
     self.assertEqual(response.status_code, 302)
 ```
-
 ---
 
-## Example: Cart Test
-
-The following test verifies that cart items can be created and associated with a user.
+### Example: Cart Test
+Verifies that Cart and CartItem instances can be created for a user and produce a readable string representation (checkout/tests.py — CartAndStockTests).
 
 ```python
-def test_cart_item_creation(self):
-
+def test_cart_and_cartitem_creation_and_str(self):
     cart = Cart.objects.create(user=self.user)
-
     item = CartItem.objects.create(
         cart=cart,
-        print=self.print_obj,
+        print=self.print_item,
         quantity=2,
-        price_at_time=self.print_obj.price,
+        price_at_time=self.print_item.price,
     )
-
+    self.assertEqual(cart.user, self.user)
     self.assertEqual(item.quantity, 2)
+    self.assertIn(self.print_item.title, str(item))
 ```
 
 ---
 
-## Example: Order Test
-
-The following test verifies successful order creation.
+### Example: Order Test
+Verifies that new Order records start unpaid (is_paid=False) and calculate_total() sums associated OrderItem line items accurately (checkout/tests.py — OrderAndCheckoutTests).
 
 ```python
-def test_order_creation(self):
-
+    def test_order_starts_unpaid_and_calculates_total(self):
     order = Order.objects.create(
-        customer_name="John Doe",
-        customer_email="john@example.com",
-        total_price=Decimal("35.00"),
+        user=self.user,
+        customer_name="User",
+        customer_email=self.user.email,
     )
-
-    self.assertIsNotNone(order.id)
+    order_item = OrderItem.objects.create(
+        order=order,
+        print=self.print_item,
+        quantity=2,
+        price=Decimal("30.00"),
+    )
+    self.assertEqual(order_item.quantity, 2)
     self.assertFalse(order.is_paid)
+    self.assertEqual(order.calculate_total(), Decimal("60.00"))
 ```
 
 ---
 
-## Example: Stripe Webhook and Checkout Tests
+### Example: Stripe Webhook and Checkout Tests
 
-Validates the checkout workflow and Stripe webhook processing across these invariants:
+Validates checkout and Stripe webhook handling in checkout/tests.py (OrderAndCheckoutTests, StripeWebhookEndpointTests):
 
-- Successful Stripe checkout creates an order and decrements stock
-- Orders are marked as paid after webhook fulfillment
-- Duplicate webhook events do not create duplicate orders or double-decrement stock
-- Unpaid checkout sessions, unknown users, and empty carts are safely ignored without leaving orphaned orders
-- Invalid or tampered Stripe signatures (`400`), non-`POST` requests (`405`), and missing webhook secrets (`500`) are rejected
-- Shopping carts are cleared after successful checkout
-- Order totals are calculated correctly
-- The `payment_success` view remains read-only and hides orders owned by other users
+- Creating a Stripe Checkout Session redirects without creating a paid order or clearing the cart (test_checkout_session_creates_stripe_session_without_marking_paid)
+- Fulfilling a completed session creates a paid order, decrements product stock, clears the cart, and deduplicates duplicate session_id / event replays (test_handle_checkout_session_fulfills_once_and_clears_cart, test_webhook_fulfills_paid_event_and_deduplicates_replay)
+- Unknown users, empty carts, and unpaid checkout sessions are ignored without creating orders or changing stock
+- Invalid or tampered Stripe signatures (400), non-POST requests (405), and missing STRIPE_WEBHOOK_SECRET (500) are rejected
+- payment_success remains read-only and hides orders owned by other users (test_payment_success_view_read_only_and_hides_foreign_order)
 
-### Example: Webhook Creates Order
+### Example: Webhook Fulfills Once and Clears Cart
 
-The following test verifies that a completed Stripe checkout session creates a paid order, records order items, and decrements product stock.
+Verifies that handle_checkout_session() marks the order paid, decrements stock once, clears the user's cart, and remains idempotent on duplicate deliveries (checkout/tests.py — OrderAndCheckoutTests).
 
 ```python
-def test_handle_checkout_session_creates_order_and_decrements_stock(self):
+def test_handle_checkout_session_fulfills_once_and_clears_cart(self):
+    session_payload = {
+        "id": "cs_fulfill_once",
+        "client_reference_id": str(self.user.id),
+        "currency": "eur",
+        "amount_total": 6000,
+    }
 
-    order = handle_checkout_session(session, event_id="evt_paid_1")
-
+    order = handle_checkout_session(session_payload, event_id="evt_1")
     self.assertIsNotNone(order)
     self.assertTrue(order.is_paid)
+    self.assertEqual(order.total_price, Decimal("60.00"))
+
+    self.print_item.refresh_from_db()
+    self.assertEqual(self.print_item.stock, 3)
+    self.assertFalse(CartItem.objects.filter(cart=self.cart).exists())
+
+    handle_checkout_session(session_payload, event_id="evt_1_dup")
+    self.assertEqual(
+        Order.objects.filter(stripe_session_id="cs_fulfill_once").count(),
+        1,
+    )
 ```
 
-### Example: Duplicate Order Prevention
+### Example: Order Confirmation Email Tests
 
-The following test verifies that repeated webhook events do not generate duplicate orders.
-
-```python
-def test_webhook_does_not_create_duplicate_orders(self):
-
-    handle_checkout_session(session)
-
-    handle_checkout_session(session)
-
-    self.assertEqual(Order.objects.count(), 1)
-```
-
-### Example: Cart Cleanup After Checkout
-
-The following test confirms that cart contents are removed after a successful order is created.
-
-```python
-def test_cart_is_cleared_after_checkout(self):
-
-    handle_checkout_session(session)
-
-    self.assertEqual(cart.cartitem_set.count(), 0)
-```
-
-### Example: Order Total Validation
-
-The following test verifies accurate calculation of order totals based on associated `OrderItem` records.
-
-```python
-def test_order_total_calculation(self):
-
-    self.assertEqual(order.calculate_total(), Decimal("70.00"))
-```
-
----
-
-## Order Confirmation Email Tests
-
-Verifies that order confirmation emails are delivered reliably, deduplicated across repeated calls, triggered from completed Stripe checkouts, and logged cleanly on transport errors.
+Verifies that order confirmation emails are delivered reliably, deduplicated across repeated calls, triggered from completed Stripe checkouts, and logged cleanly on transport errors (checkout/tests.py — OrderConfirmationEmailTests, OrderConfirmationEmailFailureTests).
 
 ```python
 def test_confirmation_email_is_idempotent_when_already_sent(self):
@@ -382,3 +383,6 @@ def test_failed_confirmation_email_logged_without_breaking(self, mock_send):
     self.assertEqual(len(mail.outbox), 0)
     self.assertIn(str(self.order.id), "\n".join(log_ctx.output))
 ```
+
+---
+

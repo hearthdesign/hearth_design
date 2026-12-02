@@ -700,9 +700,12 @@ git clone https://github.com/hearthdesign/hearth_design.git
 cd hearth_design
 ```
 
-### 2. Install dependencies
+### 2. Create a Virtual Environment & Install Dependencies
 
 ```bash
+python -m venv hvenv
+# On Windows: hvenv\Scripts\activate
+# On macOS/Linux: source hvenv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -781,57 +784,58 @@ zstandard==0.25.0
 ---
 
 ### 3. Configure environment variables
-
+Copy .env.example to .env and fill in your values (never commit .env to Git):
+or
 Create a `.env` file:
 
-```env
+```text
 SECRET_KEY=your_django_secret
 DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
 
-## PostgreSQL / Neon DB
+# Database (Neon PostgreSQL)
 DATABASE_URL=postgresql://<user>:<password>@<neon-hostname>/<dbname>?sslmode=require
 
-## Cloudinary
+# Cloudinary Media Hosting
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 
-## Stripe
+# Stripe Payments & Webhooks
 STRIPE_SECRET_KEY=sk_test_xxx
 STRIPE_PUBLISHABLE_KEY=pk_test_xxx
 STRIPE_WEBHOOK_SECRET=whsec_xxx
+
+# Email & Contact Form
+DEFAULT_FROM_EMAIL=noreply@hearth.design
+CONTACT_RECIPIENT_EMAIL=hello@hearth.design
 ```
 ---
 
-### 4. Apply Migrations
+### 4. Apply Migrations, Compile Translations & Run Server
 
 ```bash
 python manage.py migrate
-```
-
-### 5. Run the Development Server
-
-```bash
+python manage.py compilemessages
 python manage.py runserver
 ```
 
 ---
 
-## Cloudinary Setup
+### Cloudinary Setup
 
-Cloudinary is used to store and deliver all public-facing images.
+Cloudinary stores and delivers public-facing artwork and UI images (print images, category images, and theme icons).
 
 ### Create a Cloudinary Account
 
 1. Create an account at https://cloudinary.com
 2. Open the Cloudinary Dashboard.
-3. Obtain:
+3. Copy:
 
 - Cloud Name
 - API Key
 - API Secret
-
-### Add Credentials to `.env`
+4. Add Credentials to `.env`.env and your deployment environment set:
 
 ```env
 CLOUDINARY_CLOUD_NAME=your_cloud_name
@@ -839,111 +843,124 @@ CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 ```
 
-Cloudinary handles:
-
-  - Print images
-  - Category images
-  - Theme icons
-
 ---
 
-## Neon PostgreSQL & Storage Setup
+### Neon PostgreSQL & Storage Setup
 
-Neon provides the PostgreSQL database (`DATABASE_URL`), while `django-storages` and the project's storage modules (`storage_cloudinary.py`, `storage_backups.py`) manage media and document/backup storage.
+Neon provides the PostgreSQL database (`DATABASE_URL`), while `django-storages` and the project's storage modules (`storage_cloudinary.py`) manage media and document/backup storage.
 
 1. Open your project in the **Neon Console** and copy your PostgreSQL connection string (`DATABASE_URL` with `?sslmode=require`).
 2. Add `DATABASE_URL` to `.env` locally and to your deployment environment (such as Heroku Config Vars).
-3. Configure your storage backend settings (`django-storages` / `storage_backups.py`) and run migrations (`python manage.py migrate`).
+3. Configure your storage backend settings (`django-storages`) and run migrations (`python manage.py migrate`).
 
 4.  Create a bucket (e.g. media) and set it to Public (for images visibility)
     Open your project in the **Neon Console** and copy your PostgreSQL connection string (or host, database name, user, password, and `sslmode=require`).
 
 
-5. Add the connection details to `.env` (and to Heroku config vars when deploying):
+5. Add the connection details to `.env` (and to 'Heroku config vars' when deploying):
 
-```env
+```text
 DATABASE_URL=postgresql://<user>:<password>@<neon-hostname>/<dbname>?sslmode=require
 ```
 
 ---
 
-## Stripe Setup
+### Stripe Setup
 
 1. Create a Stripe account.
 
 2. Obtain:
   - Publishable Key (pk_...)
   - Secret Key (sk_...)
+  - Webhook Signing Secret (whsec_...).
 
-1. Add them to .env as:
+3. Add them to .env as:
 ```env
 STRIPE_SECRET_KEY=sk_test_xxx
 STRIPE_PUBLISHABLE_KEY=pk_test_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx
 ```
 
 > **Important:** Do not reverse the keys.
 > - Secret keys begin with `sk_`
 > - Publishable keys begin with `pk_`
+> Keep secret keys (sk_...) server-side only; never swap secret and publishable keys.
 
-Update `success_url` and `cancel_url` to match your deployment domain.
+4. Update `success_url` and `cancel_url` to match your deployment domain.
 
 
+## Deployment
+1. Create App & Push Code
 
-## Heroku Deployment
-
-### Login and Create Application
-```bash
+```Bash
 heroku login
 heroku create
-```
-
-### Deploy
-```bash
 git push heroku main
 ```
 
-### Configure environment variables:
-```bash
-heroku config:set SECRET_KEY=...
+2. Configure Production Environment Variables
+Set all required variables in Heroku Config Vars (matching .env.example):
 
-heroku config:set CLOUDINARY_CLOUD_NAME=...
-heroku config:set CLOUDINARY_API_KEY=...
-heroku config:set CLOUDINARY_API_SECRET=...
+```Bash
 
-heroku config:set STRIPE_SECRET_KEY=...
-heroku config:set STRIPE_PUBLISHABLE_KEY=...
+heroku config:set \
+  SECRET_KEY="your-production-secret-key" \
+  DEBUG="False" \
+  ALLOWED_HOSTS=".herokuapp.com" \
+  DATABASE_URL="postgresql://<user>:<password>@<neon-hostname>/<dbname>?sslmode=require" \
+  CLOUDINARY_CLOUD_NAME="your_cloud_name" \
+  CLOUDINARY_API_KEY="your_api_key" \
+  CLOUDINARY_API_SECRET="your_api_secret" \
+  STRIPE_SECRET_KEY="sk_live_or_test_xxx" \
+  STRIPE_PUBLISHABLE_KEY="pk_live_or_test_xxx" \
+  STRIPE_WEBHOOK_SECRET="whsec_xxx" \
+  DEFAULT_FROM_EMAIL="noreply@hearth.design" \
+  CONTACT_RECIPIENT_EMAIL="hello@hearth.design"
 ```
 
-### Apply migrations:
+3. Run Migrations, Compile Translations & Collect Static Files
+   
 ```bash
-heroku run python manage.py migrate
-```
-
-### Collect static files:
-```bash
+heroku run python manage.py migrate --noinput
+heroku run python manage.py compilemessages
 heroku run python manage.py collectstatic --noinput
 ```
 
-### Verify deployment:
-Open the Application
+4. Start WSGI / ASGI Server
+Ensure your Procfile defines the web process (Gunicorn for WSGI):
 
 ```bash
+web: gunicorn hearth_shop.wsgi:application --bind 0.0.0.0:${PORT:-8000}
+```
+(If running ASGI instead, use an ASGI server such as Uvicorn with hearth_shop.asgi:application.)
+
+5. Pre- / Post-Deploy Verification
+   
+```bash
+heroku run python manage.py check
+heroku run python manage.py check --deploy
+heroku config:get STRIPE_WEBHOOK_SECRET
 heroku open
 ```
 
----
+### Verify deployment:
 
-## Deployment
+  - **'python manage.py check'** and **'python manage.py check --deploy pass'** with **'DEBUG=False'**, a strong **'SECRET_KEY'**, and **'HTTPS/cookie'** flags enabled.
+  - Compiled .mo catalogs under locale directories match updated .po files and switch cleanly across all 8 locales.
+  - WhiteNoise serves hashed static assets (collectstatic --noinput) and media/Cloudinary images load properly.
+  - Email delivery and Stripe checkout + webhook signature/idempotency behave as expected in the live environment.
+
+---
 
 ### Complete these checks before or right after deploying to Heroku:
 
-  1. Compile Translation Catalogs: Run python manage.py compilemessages so .mo files match updated .po catalogs under shop/locale/.
+  1. Compile Translation Catalogs: Run '**python manage.py compilemessages**' so .mo files match updated .po catalogs under shop/locale/.
 
-  2. Run Django Security & System Checks: Run python manage.py check and python manage.py check --deploy with production environment variables active (DEBUG=False, a strong SECRET_KEY, and HTTPS redirect/cookie flags configured).
+  2. Run Django Security & System Checks: Run **python manage.py check** and **python manage.py check --deploy** with production environment variables active (DEBUG=False, a strong SECRET_KEY, and HTTPS redirect/cookie flags configured).
 
   3. Verify STRIPE_WEBHOOK_SECRET: Confirm STRIPE_WEBHOOK_SECRET is set in Heroku Config Vars (heroku config:get STRIPE_WEBHOOK_SECRET) and verified against request.body and HTTP_STRIPE_SIGNATURE in your webhook handler.
 
-  4. Collect Static Files: Run python manage.py collectstatic --noinput so WhiteNoise updates hashed asset filenames (logo.<hash>.avif, the_world.<hash>.avif, style.<hash>.css).
+  4. Collect Static Files: Run **'python manage.py collectstatic --noinput'** so WhiteNoise updates hashed asset filenames (logo.<hash>.avif, the_world.<hash>.avif, style.<hash>.css).
 
 ---
 
@@ -960,14 +977,13 @@ HEARTH Shop uses Django's internationalization framework (USE_I18N = True) acros
 ```
 normalizing language codes with |lower so switching between /en/ and /zh-hans/ keeps active and selectable states accurate.
 
-- Redirect Safety: custom_set_language in shop/views.py parses target URLs with urlsplit and normalizes locale prefixes cleanly.
+- Redirect Safety: '**custom_set_language**' in **shop/views.py** parses target URLs with urlsplit and normalizes locale prefixes cleanly and sets the language cookie..
 
-- Catalog Commands:
+- **Catalog Commands**:
   ```PowerShell
   python manage.py makemessages -l zh_Hans --ignore="hvenv/*" --ignore="staticfiles/*"
   python manage.py compilemessages
   ```
-
 
 ### Configure languages in settings.py:
 
@@ -981,7 +997,7 @@ LANGUAGES = [
     ("it", "Italiano"),
     ("ja", "日本語"),
     ("pt", "Português"),
-    ("zh-hans", "简体中文"),
+    ("zh-hans", "中文"),
 ]
 ```
 
@@ -1020,31 +1036,31 @@ Specialized templates (homepage.html, illustration_gallery.html, photography_gal
 ### Shopping Experience
 
 - Add items to the cart.
-![alt text](docs\readme\image-12.png)
+![alt text](docs/readme/image-12.png)
 
 - Update quantities.
-![alt text](docs\readme\image-13.png)
-![alt text](docs\readme\image-14.png)
-![alt text](docs\readme\image-15.png)
+![alt text](docs/readme/image-13.png)
+![alt text](docs/readme/image-14.png)
+![alt text](docs/readme/image-15.png)
 
 - Remove items.
-![alt text](docs\readme\image-16.png)
+![alt text](docs/readme/image-16.png)
 
 ### Checkout
 
 - Complete a Stripe test transaction.
-![alt text](docs\readme\image-17.png)
-![alt text](docs\readme\image-18.png)
-![alt text](docs\readme\image-19.png)
+![alt text](docs/readme/image-17.png)
+![alt text](docs/readme/image-18.png)
+![alt text](docs/readme/image-19.png)
 
 - Verify order creation.
-![alt text](docs\readme\image-20.png)
+![alt text](docs/readme/image-20.png)
 
 - Confirm order history functionality.
-![alt text](docs\readme\image-21.png)
+![alt text](docs/readme/image-21.png)
 
 - Payment Cancelled
-![alt text](docs\readme\image-11.png)
+![alt text](docs/readme/image-11.png)
 
 ---
 
@@ -1149,17 +1165,17 @@ The most complex function has a cyclomatic complexity value of 6 while the media
 
 ## Lighthouse Performance
 
-![alt text](docs\readme\image.png)
+![alt text](docs/readme/image.png)
 
-![alt text](docs\readme\image-1.png)
+![alt text](docs/readme/image-1.png)
 
-![alt text](docs\readme\image-2.png)
+![alt text](docs/readme/image-2.png)
 
-![alt text](docs\readme\image-7.png)
+![alt text](docs/readme/image-7.png)
 
-![alt text](docs\readme\image-8.png)
+![alt text](docs/readme/image-8.png)
 
-![alt text](docs\readme\image-6.png)
+![alt text](docs/readme/image-6.png)
 
 ### Passed audits (21)
 
@@ -1186,7 +1202,7 @@ The most complex function has a cyclomatic complexity value of 6 while the media
 - Page didn't prevent back/forward cache restoration
 
 
-![alt text](docs\readme\image-9.png)
+![alt text](docs/readme/image-9.png)
 
 ### Passed audits (21)
 
@@ -1212,7 +1228,7 @@ The most complex function has a cyclomatic complexity value of 6 while the media
 - Document has a main landmark.
 - Elements with role="none" or role="presentation" do not have conflicts
 
-![alt text](docs\readme\image-10.png)
+![alt text](docs/readme/image-10.png)
 
 ### Passed audits (13)
 
@@ -1231,7 +1247,7 @@ The most complex function has a cyclomatic complexity value of 6 while the media
 - Page has valid source maps
 
 
-![alt text](docs\readme\image-22.png)
+![alt text](docs/readme/image-22.png)
 
 ### Passed audits (8)
 
