@@ -13,7 +13,6 @@ from .models import Print, Theme
 # Model Tests
 # ======================================================
 
-
 class ThemeModelTest(TestCase):
     def test_theme_creation(self):
 
@@ -47,14 +46,14 @@ class PrintModelTest(TestCase):
 # Print Create Test
 # ======================================================
 
-
 class PrintCrudTests(TestCase):
     def setUp(self):
         user_model = get_user_model()
         self.user = user_model.objects.create_user(
             username="editor",
             password="testpassword123",
-        )
+            is_staff=True,
+            )
         self.upload_url = reverse("upload_print")
         self.tiny_gif = (
             b"GIF89a\x01\x00\x01\x00\x80\x00\x00\xff\xff\xff"
@@ -106,7 +105,6 @@ class PrintCrudTests(TestCase):
 # Theme Filter Tests
 # ======================================================
 
-
 class ThemeFilterTest(TestCase):
     def setUp(self):
 
@@ -147,7 +145,6 @@ class ThemeFilterTest(TestCase):
 # Homepage Test
 # ======================================================
 
-
 class HomepageTest(TestCase):
     def test_homepage_loads(self):
 
@@ -160,7 +157,6 @@ class HomepageTest(TestCase):
 # 404 Test
 # ======================================================
 
-
 class Custom404Tests(TestCase):
     def test_nonexistent_url_returns_custom_404_template(self):
         response = self.client.get("/en/this-page-does-not-exist/")
@@ -171,6 +167,7 @@ class Custom404Tests(TestCase):
 # ==========================================================
 # Verify robots.txt, sitemap.xml, and custom 404 responses.
 # ==========================================================
+
 class SeoAndErrorHandlingTests(TestCase):
     def test_robots_txt_accessible_and_valid(self):
         response = self.client.get("/robots.txt")
@@ -242,3 +239,61 @@ class CheckoutAndOrderRouteTests(TestCase):
                 self.assertNotEqual(
                     response.status_code, 404, f"{url} returned 404."
                 )
+
+class AuthAndPermissionTests(TestCase):
+    def setUp(self):
+        self.user_model = get_user_model()
+        self.password = "StrongPass123!"
+        self.user = self.user_model.objects.create_user(
+            username="member_user",
+            email="member@example.com",
+            password=self.password,
+            is_staff=False,
+        )
+        self.staff_user = self.user_model.objects.create_user(
+            username="staff_user",
+            email="staff@example.com",
+            password=self.password,
+            is_staff=True,
+        )
+
+    def test_login_and_logout_flow(self):
+        login_url = reverse("login")
+        response = self.client.post(
+            login_url,
+            {"username": self.user.username, "password": self.password},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("_auth_user_id", self.client.session)
+
+        logout_url = reverse("logout")
+        logout_resp = self.client.post(logout_url)
+        self.assertEqual(logout_resp.status_code, 302)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_authenticated_user_redirected_from_login_page(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("login"))
+        self.assertEqual(response.status_code, 302)
+
+    def test_registration_creates_non_staff_user(self):
+        signup_url = reverse("signup")
+        response = self.client.post(
+            signup_url,
+            {
+                "username": "newbuyer",
+                "email": "newbuyer@example.com",
+                "password1": self.password,
+                "password2": self.password,
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        created = self.user_model.objects.filter(username="newbuyer").first()
+        self.assertIsNotNone(created)
+        self.assertFalse(created.is_staff)
+        self.assertFalse(created.is_superuser)
+
+    def test_non_staff_user_cannot_access_staff_upload_view(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("upload_print"))
+        self.assertIn(response.status_code, (302, 403))

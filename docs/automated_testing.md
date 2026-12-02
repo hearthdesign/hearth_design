@@ -11,7 +11,10 @@ Tests were executed using:
 ```bash
 # Model validation issues, URL routing errors, broken template tags/loaders, missing app configuration, and security misconfigurations
 python manage.py check 
-result: System check identified no issues (0 silenced).
+# result: System check identified no issues (0 silenced).
+
+# app shop specific tests
+python manage.py test shop --keepdb
 
 # Full suite
 python manage.py test 
@@ -29,28 +32,28 @@ ruff check shop/tests.py
 
 **Coverage by Test Suite includes:**
 
-+ **Cart, Stock & Checkout** (checkout.tests — CartAndStockTests, OrderAndCheckoutTests):
+- **Cart, Stock & Checkout** (checkout.tests — CartAndStockTests, OrderAndCheckoutTests):
   - **Models & Constraints:** Cart, cart item, print, and theme creation, default values, string representations, unpaid initial order creation, and database constraints such as unique stripe_session_id values and race/integrity handling.
   - **Cart & Order Totals:** Adding items to cart with stock clamping, price snapshotting, per-user cart item isolation, order total calculation (calculate_total()), cart clearing after checkout fulfillment, and deleting newly created empty orders when a cart or order has no items.
-  - **Checkout Session Fulfillment(handle_checkout_session):** Links orders to the authenticated buyer via client_reference_id, fulfills once idempotently, clamps concurrent oversold stock cleanly to 0 via Greatest(), and ignores unknown users or empty carts.
+  - **Checkout Session Fulfillment (handle_checkout_session):** Links orders to the authenticated buyer via client_reference_id, fulfills once idempotently, clamps concurrent oversold stock cleanly to 0 via Greatest(), and ignores unknown users or empty carts.
   - **Payment Result Views:** Keeps payment_success read-only (never marking orders paid on redirect alone) and prevents exposing or attaching another user's order.
   
-+ **Order History (checkout.tests — OrderHistoryTests):**
+- **Order History (checkout.tests — OrderHistoryTests):**
   - Enforces authentication with a 302 redirect to login for unauthenticated requests.
   - Enforces strict user=request.user ownership so users see only their own orders and never see another user's orders or unlinked user=None records.
   - Renders order ID, created date, total price, line items, and Paid vs. Pending status; displays review links only for Paid orders and omits them for Pending orders; handles empty order history cleanly.
    
-+ **Order Confirmation Emails (checkout.tests — OrderConfirmationEmailTests, OrderConfirmationEmailFailureTests):** 
+- **Order Confirmation Emails (checkout.tests — OrderConfirmationEmailTests, OrderConfirmationEmailFailureTests):** 
   - Sends multi-alternative (plain-text and HTML) confirmation emails on completed checkout webhooks, verifies expected English template content, tracks confirmation_email_sent_at for idempotent repeat calls, and logs SMTP/delivery failures without marking orders as sent or breaking fulfillment.
   
-+ **Stripe Webhook Endpoint (checkout.tests — StripeWebhookEndpointTests):** 
+- **Stripe Webhook Endpoint (checkout.tests — StripeWebhookEndpointTests):** 
   - Enforces POST (405 for non-POST), validates webhook signatures and payloads (400 on invalid input), returns 500 when STRIPE_WEBHOOK_SECRET is missing, ignores unpaid session statuses, and deduplicates replayed paid events.
   
-+ **Access Control, Catalog, Pages, SEO & Error Handling (shop.tests, pages.tests):** 
-  - Verifies authentication redirects on protected cart, checkout, order history, and upload_print routes, plus Print creation via PrintCrudTests.
+- **Access Control, Catalog, Pages, SEO & Error Handling (shop.tests, pages.tests):** 
+  - Verifies authentication redirects on protected cart, checkout, order history, and `upload_print` routes (including staff-only upload checks and `Print` creation via `PrintCrudTests`), plus Print creation via PrintCrudTests.
   - Tests homepage loading, theme filtering on catalog views, cart/order/payment route resolution, custom 404 rendering on default and localized paths (/en/..., /de/...), and robots.txt / sitemap.xml availability and validity.
   
-+ **Localization Catalogs & Code Quality (.po / .mo & ruff check .):**
+- **Localization Catalogs & Code Quality (.po / .mo & ruff check .):**
   - Validates .po/.mo catalogs across all supported locales (en, de, es, fr, it, ja, pt, zh_Hans) for preserved python-format placeholders (%(name)s) and escaped newlines/multiline strings.
   - Verifies Python linting with ruff check . (including replacing unused loop/tuple variables with _ and using %(name)s formatting instead of f-strings inside _()).
 
@@ -60,28 +63,36 @@ ruff check shop/tests.py
 
 **Results**
 
-- 41 tests executed
-- 41 tests passed
-- 0 failures
-- 0 test errors
-
-```text
-Ran 41 tests in 61.287s
+´´´text
+python manage.py test --keepdb
+Found 45 test(s).
+Using existing test database for alias 'default'...
+System check identified no issues (0 silenced).
+....Not Found: /en/cart/remove/301/
+.................Bad Request: /checkout/stripe/webhook/
+.Method Not Allowed: /checkout/stripe/webhook/
+.STRIPE_WEBHOOK_SECRET is not configured.
+Internal Server Error: /checkout/stripe/webhook/
+..........Not Found: /en/this-page-does-not-exist/
+.....Not Found: /de/this-page-does-not-exist-404/
+.Not Found: /this-page-does-not-exist-404/
+......
+----------------------------------------------------------------------
+Ran 45 tests in 62.590s
 
 OK
-Preserving test database for alias 'default' ('test_neondb')..
-
+Preserving test database for alias 'default'...
+**Note on test count:** Full-project run (python manage.py test --keepdb): Shows 45 tests across the entire project (from the prior full run before adding the latest auth/staff tests; re-run after adding the final tests to get the new total).
+**Test Scope Note:** `python manage.py test --keepdb` runs the full project suite (**45 tests** in the recorded run prior to the latest auth/staff test additions), whereas `python manage.py test shop --keepdb` runs only the `shop` app suite (**19 tests**). Once the latest tests are added, re-run `python manage.py test --keepdb` to record the updated project total.
 ```
 
 ```text
 python manage.py test shop --keepdb
-Found 7 test(s).
+Found 19 test(s).
 Using existing test database for alias 'default'...
-System check identified no issues (0 silenced).
-.......
+System check identified no issues (0 silenced)
 ----------------------------------------------------------------------
-Ran 7 tests in 9.610s
-
+Ran 19 tests in 20.810s # All tests passed
 OK
 Preserving test database for alias 'default'...
 ```
@@ -165,6 +176,7 @@ class PrintCrudTests(TestCase):
         self.user = user_model.objects.create_user(
             username="editor",
             password="testpassword123",
+            is_staff=True,
         )
         self.upload_url = reverse("upload_print")
         self.tiny_gif = (

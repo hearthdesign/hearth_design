@@ -2,7 +2,7 @@
 
 ## A multilingual Django e-commerce application for selling photography prints and illustrations. 
 
-The platform includes artwork browsing, theme-based filtering, shopping cart functionality, **Stripe**-powered payments, **Cloudinary** image hosting, **Supabase** document storage, and internationalization support.
+The platform includes artwork browsing, theme-based filtering, shopping cart functionality, **Stripe**-powered payments, **Cloudinary** image hosting, **Neon PostgreSQL** with `django-storages` document/backup support, and internationalization support.
 
 ---
 
@@ -22,7 +22,7 @@ The platform includes artwork browsing, theme-based filtering, shopping cart fun
 - [Artwork Classification](#artwork-classification)
 - [Installation](#installation)
 - [Cloudinary Setup](#cloudinary-setup)
-- [Neon DB Storage Setup](#neon-db-storage-setup)
+- [Neon PostgreSQL & Storage Setup](#neon-postgresql--storage-setup)
 - [Stripe Setup](#stripe-setup)
 - [Heroku Deployment](#heroku-deployment)
 - [Deployment](#deployment)
@@ -354,7 +354,12 @@ Cloudinary is used for:
 
 ### Newsletter & Social Channels
 
-### Newsletter & Social Channels
+- **Marketing & Brand Documentation:** Full strategy and positioning notes are documented in:
+  - [Brand Positioning & Marketing Strategy](docs/brand_positioning.md)
+  - [Newsletter Strategy](docs/newsletter_strategy.md)
+  - [SEO Strategy](docs/seo_strategy.md)
+- **Mailchimp Newsletter Signup:** Integrated into the site footer (`base.html`) so visitors can subscribe to updates on new illustrations, prints, and shop releases via Mailchimp (including a hidden honeypot field to deter bots).
+- **Facebook Business Page (Mockup):** No live Facebook link is included in the storefront UI; social links are intentionally withheld until an official public page is active.
 
 - **Mailchimp Newsletter Signup:** Integrated into the site footer (`base.html`) so visitors can subscribe to updates on new illustrations, prints, and shop releases via Mailchimp (including a hidden honeypot field to deter bots).
 ```text
@@ -371,14 +376,15 @@ Mailchimp <-- Newsletter
 
 - **Facebook Link Omitted:** No live Facebook link is included in the storefront UI; social links are intentionally left out until an official public page is active.
 
-![alt text](docs\readme\image_facebook.png)
+![HEARTH Shop Facebook page mockup showing branding and print preview](docs/readme/image_facebook.png)
+*Mockup preview of the planned HEARTH Shop Facebook business page.*
 
 ---
 
 ## Project Structure
 
 ### ERD
-![alt text](docs\readme\hearth_erd1.png)
+![HEARTH Shop entity relationship diagram](docs/readme/hearth_erd1.png)
 
 ```text
 hearth_design/
@@ -691,7 +697,7 @@ The `Print` model acts as the single source of truth for:
 
 ```bash
 git clone https://github.com/hearthdesign/hearth_design.git
-cd hearth-shop
+cd hearth_design
 ```
 
 ### 2. Install dependencies
@@ -762,9 +768,6 @@ storage3==2.28.0
 StrEnum==0.4.15
 strictyaml==1.7.3
 stripe==12.5.1
-supabase==2.28.0
-supabase-auth==2.28.0
-supabase-functions==2.28.0
 tenacity==9.1.4
 typing-inspection==0.4.2
 typing_extensions==4.15.0
@@ -844,19 +847,13 @@ Cloudinary handles:
 
 ---
 
-## NEON-DB Storage Setup
+## Neon PostgreSQL & Storage Setup
 
-Neon DB & django-storages: 
-Provides the production PostgreSQL database (DATABASE_URL) and storage/document handling via django-storages and custom storage modules (storage_cloudinary.py, storage_backups.py).
+Neon provides the PostgreSQL database (`DATABASE_URL`), while `django-storages` and the project's storage modules (`storage_cloudinary.py`, `storage_backups.py`) manage media and document/backup storage.
 
-1. Go to NEON-DB Dashboard 
-
-2. Navigate to
-→ Storage → Configuration → S3.
-
-3. Generate:
-  - Access Key ID 
-  - Secret Access Key.
+1. Open your project in the **Neon Console** and copy your PostgreSQL connection string (`DATABASE_URL` with `?sslmode=require`).
+2. Add `DATABASE_URL` to `.env` locally and to your deployment environment (such as Heroku Config Vars).
+3. Configure your storage backend settings (`django-storages` / `storage_backups.py`) and run migrations (`python manage.py migrate`).
 
 4.  Create a bucket (e.g. media) and set it to Public (for images visibility)
     Open your project in the **Neon Console** and copy your PostgreSQL connection string (or host, database name, user, password, and `sslmode=require`).
@@ -1345,9 +1342,21 @@ Additional documentation is available in the `docs/` directory:
 docs/
 ├── user_stories.md
 ├── project_workflow.md
+├── manual_testing.md
 ├── automated_testing.md
-└── manual_testing.md
+├── brand_positioning.md
+├── newsletter_strategy.md
+└── seo_strategy.md
 
+### LINKS:
+- [User Stories](docs/user_stories.md)
+- [Project Workflow](docs/project_workflow.md)
+- [Manual Testing](docs/manual_testing.md)
+- [Automated Testing](docs/automated_testing.md)
+- [Brand Positioning & Marketing Strategy](docs/brand_positioning.md)
+- [Newsletter Strategy](docs/newsletter_strategy.md)
+- [SEO Strategy](docs/seo_strategy.md)
+  
 ---
 
 ## Credits & External Resources

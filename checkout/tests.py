@@ -172,7 +172,8 @@ class OrderAndCheckoutTests(TestCase):
     def test_checkout_session_creates_stripe_session_without_marking_paid(
         self,
     ):
-        # Starting checkout redirects without creating a paid order or clearing.
+        # Starting checkout redirects without creating a paid order or clearing
+        # the cart;
         self.client.login(username="User", password="password123")
 
         class DummySession:
@@ -360,7 +361,8 @@ class StripeWebhookEndpointTests(TestCase):
         self.assertEqual(self.print_item.stock, 6)
 
     def test_webhook_fulfills_paid_event_and_deduplicates_replay(self):
-        # Paid events fulfill once and duplicate deliveries do not double-deduct.
+        # Paid events fulfill once and duplicate deliveries do not 
+        # double-deduct.
         event = {
             "id": "evt_paid_1",
             "type": "checkout.session.completed",

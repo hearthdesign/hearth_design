@@ -1,6 +1,7 @@
 # ==========================================
 #             SHOP APP URL ROUTES
 # ==========================================
+from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from . import views
@@ -32,6 +33,14 @@ urlpatterns = [
     #       ACCOUNT, CONTACT & LEGAL PAGES
     # ==========================================
     path("signup/", views.signup, name="signup"),
+    path(
+        "login/",
+        auth_views.LoginView.as_view(
+            template_name="registration/login.html",
+            redirect_authenticated_user=True,
+        ),
+        name="login",
+    ),
     path("account/delete/", views.delete_account, name="delete_account"),
     path("thank-you/", views.thank_you, name="thank_you"),
     path("contact/", views.contact_view, name="contact"),

@@ -3,33 +3,34 @@ from django.utils.safestring import mark_safe
 
 register = template.Library()
 
-FULL_STAR = """
-<svg class="star-icon star-full" viewBox="0 0 24 24" width="16" height="16" 
-aria-hidden="true">
-  <path fill="#f59e0b" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12"
-  "2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+STAR_PATH = (
+    "M12 17.27L18.18 21l-1.64-7.03L22 9.24"
+    "l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+)
+
+FULL_STAR = f"""
+<svg class="star-icon star-full" viewBox="0 0 24 24"
+     width="16" height="16" aria-hidden="true">
+  <path fill="#f59e0b" d="{STAR_PATH}"/>
 </svg>"""
 
-HALF_STAR = """
-<svg class="star-icon star-half" viewBox="0 0 24 24" width="16" height="16" 
-aria-hidden="true">
+HALF_STAR = f"""
+<svg class="star-icon star-half" viewBox="0 0 24 24"
+     width="16" height="16" aria-hidden="true">
   <defs>
     <linearGradient id="half-grad">
       <stop offset="50%" stop-color="#f59e0b"/>
       <stop offset="50%" stop-color="#cbd5e1"/>
     </linearGradient>
   </defs>
-  <path fill="url(#half-grad)" d="M12 17.27L18.18 21l-1.64-7.03L22"
-  "9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+  <path fill="url(#half-grad)" d="{STAR_PATH}"/>
 </svg>"""
 
-EMPTY_STAR = """
-<svg class="star-icon star-empty" viewBox="0 0 24 24" width="16" height="16" 
-aria-hidden="true">
-  <path fill="#cbd5e1" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12"
-  "2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+EMPTY_STAR = f"""
+<svg class="star-icon star-empty" viewBox="0 0 24 24"
+     width="16" height="16" aria-hidden="true">
+  <path fill="#cbd5e1" d="{STAR_PATH}"/>
 </svg>"""
-
 
 @register.filter(name="render_stars")
 def render_stars(rating):

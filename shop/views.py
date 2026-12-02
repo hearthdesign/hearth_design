@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
@@ -92,11 +93,10 @@ def homepage(request):
 # ==========================================
 #               UPLOAD PRINT
 # ==========================================
-@login_required
+@staff_member_required
 def upload_print(request):
     if request.method == "POST":
         form = PrintForm(request.POST, request.FILES)
-
         if form.is_valid():
             print_obj = form.save(commit=False)
 
@@ -418,6 +418,8 @@ def contact_view(request):
 #              SIGNUP
 # ==========================================
 def signup(request):
+    if request.user.is_authenticated:
+        return redirect("homepage")
     if request.method == "POST":
         form = CustomSignupForm(request.POST)
         if form.is_valid():
