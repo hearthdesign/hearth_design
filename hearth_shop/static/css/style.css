@@ -373,7 +373,7 @@ form {
 form input[type="text"], 
 form input[type="password"], 
 form input[type="email"],
-form input[type="message"]{
+form input[type="form textarea"]{
   border: 1px solid rgb(5, 73, 90);
   border-radius: 0.35rem;
   outline: none;
@@ -1417,14 +1417,6 @@ img {
   align-items: flex-start;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  flex-direction: column;
-  gap: 1.5rem;}
-
-
 /* Wide screens: side-by-side balanced layout */
 @media (min-width: 768px) {
   .footer-content {
@@ -1435,25 +1427,6 @@ img {
     row-gap: 0.75rem;
     text-align: right;
   }
-
-  .footer-community {
-    grid-area: newsletter;
-    justify-self: start;
-    width: 100%;
-  }
-
-  .footer-links {
-    grid-area: links;
-    justify-content: flex-end;
-    align-self: end;
-  }
-
-  .footer-copy {
-    grid-area: copy;
-    justify-self: end;
-    align-self: start;
-  }
-}
 
 /* Newsletter */
 .footer-community,
