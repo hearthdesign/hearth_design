@@ -9,7 +9,7 @@ Automated tests are implemented using Django's built-in testing framework (`djan
 Tests were executed using:
 
 ```bash
-# Model validation issues, URL routing errors, broken template tags/loaders, missing app configuration, and security misconfigurations
+# Verify Django configuration, models, URLs, and templates
 python manage.py check 
 # result: System check identified no issues (0 silenced).
 
@@ -19,7 +19,7 @@ python manage.py test shop --keepdb
 # Full suite
 python manage.py test 
 
-# Fast local iteration with existing test DB
+# Run all automated tests (reuses the test database to avoid active-session locks on Neon)
 python manage.py test --keepdb 
 
 # Targeted class run e.g.,:
@@ -45,6 +45,16 @@ ruff format --check .
 # PEP 8 / style and static lint for the full repo
 ruff check .
 # Result: All checks passed!
+
+# Django security and production configuration settings
+heroku run -a hearth-design -- "python manage.py check --deploy"
+# Result: 
+# Running python manage.py check --deploy on ⬢ hearth-design... up, run.9417
+# System check identified no issues (0 silenced).
+
+# Confirm migrations, compiled translations, and static files are applied on Heroku
+heroku run -a hearth-design -- "python manage.py migrate --noinput && python manage.py compilemessages && python manage.py collectstatic --noinput"
+
 ```
 
 **Coverage by Test Suite includes:**
