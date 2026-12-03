@@ -179,7 +179,7 @@ if DEBUG:
 else:
     # Production on Heroku — Heroku injects DATABASE_URL automatically
     DATABASES = {
-        "default": dj_database_url.config(conn_max_age=600, ssl_require=True)
+        "default": dj_database_url.config(conn_max_age=0, ssl_require=True)
     }
 
 # -----------------------------
