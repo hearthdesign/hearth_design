@@ -1176,7 +1176,7 @@ img {
   position: relative;
   flex-wrap: wrap; 
   padding: 1rem; 
-  justify-items: center;
+  justify-content: center;
   align-items: center;
   text-align: end;
 }
@@ -1195,7 +1195,7 @@ img {
   position: relative;
   flex-wrap: wrap; 
   padding: 2rem;
-  justify-items: center;
+  justify-content: center;
   align-items: center;
   text-align: end;
 }
@@ -1384,7 +1384,6 @@ img {
 }
 
 
-
 /* ======================
      FOOTER STYLING
    ====================== */
@@ -1414,7 +1413,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  align-items: flex-start;
+  align-items: center;
 }
 
 /* Wide screens: side-by-side balanced layout */
@@ -1427,6 +1426,7 @@ img {
     row-gap: 0.75rem;
     text-align: right;
   }
+}
 
 /* Newsletter */
 .footer-community,
@@ -1536,7 +1536,8 @@ img {
 }
 
 /* Footer Navigation & Copyright */
-.footer-links {
+.footer-links,
+.footer-links nav  {
   display: flex;
   flex-wrap: wrap;
   flex-direction: column;
@@ -1563,8 +1564,8 @@ img {
   font-size: 0.85rem;
   color: rgb(20, 90, 120);
   margin: 0;
+  text-align: right;
 }  
-
 
 /* ======================
      PRIVACY DROPDOWN
