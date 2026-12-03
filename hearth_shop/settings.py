@@ -25,7 +25,8 @@ load_dotenv()
 # ---------------------------------------------------------
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-DEBUG = config("DEBUG", default=False, cast=bool)
+# DEBUG = config("DEBUG", default=False, cast=bool)
+DEBUG=False
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -144,10 +145,15 @@ WSGI_APPLICATION = "hearth_shop.wsgi.application"
 # -------------------------
 if DEBUG:
     ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
-else:
-    ALLOWED_HOSTS = config(
-        "ALLOWED_HOSTS", default="hearth-design-044ecd91e469.herokuapp.com"
-    ).split(",")
+else:        
+    ALLOWED_HOSTS = [
+        host.strip()
+        for host in config(
+            "ALLOWED_HOSTS",
+            default="hearth-design-044ecd91e469.herokuapp.com",
+        ).split(",")
+        if host.strip()
+    ]
     # Secure cookies for production (Heroku uses HTTPS)
     SESSION_COOKIE_SECURE = not DEBUG
     CSRF_COOKIE_SECURE = not DEBUG
