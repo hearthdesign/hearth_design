@@ -26,7 +26,7 @@ The platform includes artwork browsing, theme-based filtering, shopping cart fun
 - [Stripe Setup](#stripe-setup)
 - [Heroku Deployment](#heroku-deployment)
 - [Deployment](#deployment)
-- [Internationalization](#internationalization)
+- [Internationalization & Translation Compilation](#internationalization--translation-compilation)
 - [Manual Testing](#manual-testing)
 - [Automated Testing](#automated-testing)
 - [Validation Testing](#validation-testing)
@@ -964,18 +964,24 @@ heroku open
 
 ---
 
-## Internationalization
+## Internationalization & Translation Compilation 
 
-HEARTH Shop uses Django's internationalization framework (USE_I18N = True) across 8 supported locales (en, es, de, fr, it, ja, pt, zh-Hans) with native language labels in the navigation bar.
+HEARTH Shop uses Django's internationalization framework (USE_I18N = True) across 8 supported locales (`en`, `de`, `es`, `fr`, `it`, `pt`, `zh_Hans`, `ja`) with native language labels in the navigation bar.
+Tests and views that render localized strings across the 8 supported locales  rely on compiled `.mo` message catalogs under `shop/locale/`.
 
-### In the Templates 
-- Translations are implemented using:
+### Local Prerequisite (`gettext`)
+Ensure GNU `gettext` (`msgfmt`) is installed locally, then compile `.po` catalogs before running the test suite:
 
+```bash
+# Compile human-readable .po files into binary .mo files used by Django at runtime
+python manage.py compilemessages
+
+# In the Templates, translations are implemented using:
 ```django
 {% trans %}
 {% blocktrans %}
 ```
-normalizing language codes with |lower so switching between /en/ and /zh-hans/ keeps active and selectable states accurate.
+normalizing language codes with '|lower' so switching between /en/ and /zh-hans/ keeps active and selectable states accurate.
 
 - Redirect Safety: '**custom_set_language**' in **shop/views.py** parses target URLs with urlsplit and normalizes locale prefixes cleanly and sets the language cookie..
 
