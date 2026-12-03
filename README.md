@@ -942,6 +942,36 @@ heroku run python manage.py check --deploy
 heroku config:get STRIPE_WEBHOOK_SECRET
 heroku open
 ```
+6. Configure `Aptfile` for GNU `gettext` (`msgfmt`)
+
+Create an `Aptfile` at the repository root (next to `manage.py`) so `msgfmt` is available when compiling translation catalogs in containerized/Heroku builds:
+
+```text
+# Install GNU gettext (provides msgfmt for django-admin compilemessages)
+gettext
+```
+
+Verify the file contents and Git status before committing/pushing:
+```text
+git status
+cat Aptfile
+```
+Place the Heroku buildpack check and `compilemessages` step right before migrations and `collectstatic` so a new slug includes `gettext` before running translation compilation:
+
+```markdown
+### Verify Buildpack Order & Compile Translations
+
+Ensure `heroku-community/apt` is ordered before `heroku/python` on your app, push your changes so a new slug builds with `gettext`, and run `compilemessages`:
+
+```bash
+heroku buildpacks -a hearth-design
+# If heroku-community/apt is not first:
+# heroku buildpacks:remove heroku-community/apt -a hearth-design
+# heroku buildpacks:add --index 1 heroku-community/apt -a hearth-design
+
+git push heroku main
+heroku run -a hearth-design -- "python manage.py compilemessages"
+```
 
 ### Verify deployment:
 
