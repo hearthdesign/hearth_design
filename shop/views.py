@@ -261,7 +261,7 @@ def add_review(request, print_id):
     has_purchased = OrderItem.objects.filter(
         order__user=request.user,
         order__is_paid=True,
-        print=print_obj,
+        print=print_item,
     ).exists()
 
     if not has_purchased:
@@ -273,9 +273,9 @@ def add_review(request, print_id):
         )
         return redirect(request.META.get("HTTP_REFERER", "/"))
 
-    # Prevent duplicate reviews
+    # Duplicate review protection
     existing_review = Review.objects.filter(
-        print_item=print_obj,
+        print_item=print_item,
         user=request.user,
     ).exists()
 
@@ -290,6 +290,7 @@ def add_review(request, print_id):
     
     if request.method == "POST":
         form = ReviewForm(request.POST)
+
         # Honeypot spam protection
         if request.POST.get("website"):
             messages.error(
@@ -314,23 +315,33 @@ def add_review(request, print_id):
                 request,
                 _("Thank you for your review.")
             )
-        else:
-            messages.error(
-                request,
-                _("Please correct the errors below.")
-            )
             # Redirect back to the page from which the review was submitted
-            return redirect(request.META.get("HTTP_REFERER", "/"))
+            return redirect(
+                request.META.get("HTTP_REFERER", "/")
+            )
+
+        messages.error(
+            request,
+            _("Please correct the errors below.")
+        )
+
+        return redirect(
+            request.META.get("HTTP_REFERER", "/")
+        )
+
+    return redirect(
+        request.META.get("HTTP_REFERER", "/")
+    )
 
 # GET REVIEWS
 def get_reviews(request, print_id):
 
-    print_obj = get_object_or_404(
+    print_item = get_object_or_404(
         Print,
         id=print_id,
     )
 
-    reviews = print_obj.reviews.select_related(
+    reviews = print_item.reviews.select_related(
         "user"
     )
 
@@ -363,6 +374,9 @@ def get_reviews(request, print_id):
 
 @login_required
 def edit_review(request, review_id):
+    """
+    Allow users to edit only their own reviews.
+    """
     review = get_object_or_404(
         Review,
         id=review_id,
@@ -370,7 +384,24 @@ def edit_review(request, review_id):
     )
 
     if request.method == "POST":
-        form = ReviewForm(request.POST, instance=review)
+        # Honeypot protection
+        if request.POST.get("website"):
+            messages.error(
+                request,
+                _("Spam detection triggered.")
+            )
+
+            return redirect(
+                request.META.get(
+                    "HTTP_REFERER",
+                    "/"
+                )
+            )
+
+        form = ReviewForm(
+            request.POST, 
+            instance=review
+            )
 
         if form.is_valid():
             form.save()
@@ -381,33 +412,43 @@ def edit_review(request, review_id):
             )
 
             return redirect(
-                "print_detail",
-                slug=review.print_item.slug
+                request.META.get(
+                    "HTTP_REFERER",
+                    "/"
+                )
             )
 
-    else:
-        form = ReviewForm(instance=review)
+        messages.error(
+            request,
+            _("Please correct the errors below.")
+        )
 
-    return render(
-        request,
-        "shop/edit_review.html",
-        {
-            "form": form,
-            "review": review,
-        },
+        return redirect(
+            request.META.get(
+                "HTTP_REFERER",
+                "/"
+            )
+        )
+
+    return redirect(
+        request.META.get(
+            "HTTP_REFERER",
+            "/"
+        )
     )
 
-# DELETEREVIEWS
+# DELETE REVIEWS
 
 @login_required
 def delete_review(request, review_id):
+    """
+    Allow users to delete only their own reviews.
+    """
     review = get_object_or_404(
         Review,
         id=review_id,
         user=request.user,
     )
-
-    print_slug = review.print_item.slug
 
     if request.method == "POST":
         review.delete()
@@ -418,14 +459,17 @@ def delete_review(request, review_id):
         )
 
         return redirect(
-            "print_detail",
-            slug=print_slug,
+            request.META.get(
+                "HTTP_REFERER",
+                "/"
+            )
         )
 
-    return render(
-        request,
-        "shop/delete_review.html",
-        {"review": review},
+    return redirect(
+        request.META.get(
+            "HTTP_REFERER",
+            "/"
+        )
     )
 
 # ==========================================

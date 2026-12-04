@@ -353,6 +353,20 @@ galleryLinks.forEach((link, index) => {
 // ==========================
 // REVIEW MODAL ELEMENTS
 // ========================== 
+
+const csrfToken =
+    document.querySelector(
+        'meta[name="csrf-token"]'
+    )?.content || "";
+
+const deleteMessage =
+    reviewModal.dataset.deleteConfirm;
+
+const confirmed =
+    window.confirm(
+        deleteMessage
+    );
+
 const reviewModal =
     document.getElementById(
       "review-modal"
@@ -537,12 +551,33 @@ function openReviewModal(
     ) {
         return;
     }
+    const printId =
+    trigger.dataset.printId;
+
+    const printTitle =
+        trigger.dataset.printTitle;
+
+    const reviewsUrl =
+        trigger.dataset.reviewsUrl;
 
     lastFocusedElement =
         trigger;
 
     reviewTitle.textContent =
         printTitle;
+
+    reviewSubtitle.textContent =
+       `Reviews for "${printTitle}"`;
+
+    reviewForm.action =
+        reviewForm.dataset.urlTemplate.replace(
+            "000000",
+            printId
+        );
+    
+        loadReviews(
+        reviewsUrl
+    );
 
     reviewForm.action =
             reviewForm.dataset.urlTemplate.replace(
@@ -623,27 +658,7 @@ reviewTriggers.forEach(
         );
 
     }
-);
-
-/* ==========================
-   OPEN BUTTONS
-========================== */
-
-reviewTriggers.forEach(trigger => {
-
-    trigger.addEventListener(
-        "click",
-        () => {
-
-            openReviewModal(
-                trigger.dataset.printId,
-                trigger.dataset.printTitle,
-                trigger
-            );
-
-        }
-    );
-});
+)
 
 /* ==========================
    CLOSE BUTTON

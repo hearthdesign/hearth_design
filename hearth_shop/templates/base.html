@@ -12,7 +12,7 @@
       name="description"
       content="{% block meta_description %}{% trans 'HEARTH Design. Discover illustrations and creative collections celebrating kindness, acceptance, imagination, and the values that help people feel at home in the world.' %}{% endblock %}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="csrf-token" content="{{ csrf_token }}">
     <!-- Canonical & Hreflang Alternate Links -->
     <link rel="canonical" href="{{ request.build_absolute_uri }}">
     {% for lang_code, _lang_name in AVAILABLE_LANGUAGES %}
@@ -29,7 +29,7 @@
     <meta property="og:description" content="{% block og_description %}{% trans 'Discover illustrations and creative collections celebrating kindness, acceptance, imagination, and feeling at home in the world.' %}{% endblock %}">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/the_world.avif' %}">
-
+    
     <!-- Stylesheets & Preloads -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="preload" as="image" href="{% static 'images/the_world.avif' %}" fetchpriority="high">
@@ -303,5 +303,6 @@
     </footer>
 
     {% block extra_scripts %}{% endblock %}
+{% include "includes/review_modal.html" %}
 </body>
 </html>
