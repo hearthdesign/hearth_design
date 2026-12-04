@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hearth_design\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:29+0100\n"
+"POT-Creation-Date: 2026-12-04 09:13+0100\n"
 "PO-Revision-Date: 2026-11-11 00:00+0000\n"
 "Last-Translator: Silvio Streddi <1.space.channel.1@gmail.com>\n"
 "Language-Team: English\n"
@@ -278,20 +278,20 @@ msgstr ""
 msgid "Items in Order #%(order_id)s"
 msgstr ""
 
-#: .\checkout\templates\checkout\order_history.html:51
+#: .\checkout\templates\checkout\order_history.html:55
 #, python-format
-msgid "Write a review for %(title)s"
+msgid "Leave a review for %(title)s"
 msgstr ""
 
-#: .\checkout\templates\checkout\order_history.html:52
-msgid "Write a review"
+#: .\checkout\templates\checkout\order_history.html:57
+msgid "Rate"
 msgstr ""
 
-#: .\checkout\templates\checkout\order_history.html:61
+#: .\checkout\templates\checkout\order_history.html:66
 msgid "Total:"
 msgstr ""
 
-#: .\checkout\templates\checkout\order_history.html:69
+#: .\checkout\templates\checkout\order_history.html:74
 msgid "You have no past orders."
 msgstr ""
 
@@ -423,35 +423,35 @@ msgstr ""
 msgid "Your cart is now empty. Browse the gallery to discover more artwork."
 msgstr ""
 
-#: .\hearth_shop\settings.py:236
+#: .\hearth_shop\settings.py:238
 msgid "English"
 msgstr "English"
 
-#: .\hearth_shop\settings.py:237
+#: .\hearth_shop\settings.py:239
 msgid "Deutsch"
 msgstr "Deutsch"
 
-#: .\hearth_shop\settings.py:238
+#: .\hearth_shop\settings.py:240
 msgid "Français"
 msgstr "Français"
 
-#: .\hearth_shop\settings.py:239
+#: .\hearth_shop\settings.py:241
 msgid "Español"
 msgstr "Español"
 
-#: .\hearth_shop\settings.py:240
+#: .\hearth_shop\settings.py:242
 msgid "Italiano"
 msgstr "Italiano"
 
-#: .\hearth_shop\settings.py:241
+#: .\hearth_shop\settings.py:243
 msgid "Português"
 msgstr "Português"
 
-#: .\hearth_shop\settings.py:242
+#: .\hearth_shop\settings.py:244
 msgid "中文"
 msgstr "中文"
 
-#: .\hearth_shop\settings.py:243
+#: .\hearth_shop\settings.py:245
 msgid "日本語"
 msgstr "日本語"
 
@@ -658,6 +658,26 @@ msgstr ""
 msgid "Select Language"
 msgstr ""
 
+#: .\hearth_shop\templates\includes\review_modal.html:8
+msgid "Are you sure you want to delete this review?"
+msgstr ""
+
+#: .\hearth_shop\templates\includes\review_modal.html:21
+msgid "Close review dialog"
+msgstr ""
+
+#: .\hearth_shop\templates\includes\review_modal.html:27
+msgid "Artwork Reviews"
+msgstr ""
+
+#: .\hearth_shop\templates\includes\review_modal.html:36
+msgid "Customer Reviews"
+msgstr ""
+
+#: .\hearth_shop\templates\includes\review_modal.html:45
+msgid "Loading reviews..."
+msgstr ""
+
 #: .\shop\forms.py:28
 msgid "Name"
 msgstr ""
@@ -780,7 +800,7 @@ msgstr ""
 msgid "Reviews"
 msgstr ""
 
-#: .\shop\models.py:234
+#: .\shop\models.py:240 .\shop\views.py:364
 msgid "Anonymous"
 msgstr ""
 
@@ -1119,38 +1139,44 @@ msgstr ""
 msgid "Illustration gallery"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:98
-#: .\shop\templates\shop\photography_gallery.html:97
-#: .\shop\templates\shop\themed_gallery.html:95
+#: .\shop\templates\shop\illustration_gallery.html:103
+#: .\shop\templates\shop\photography_gallery.html:102
+#: .\shop\templates\shop\themed_gallery.html:101
 msgid "Average rating"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:99
-#: .\shop\templates\shop\photography_gallery.html:98
-#: .\shop\templates\shop\themed_gallery.html:96
+#: .\shop\templates\shop\illustration_gallery.html:104
+#: .\shop\templates\shop\photography_gallery.html:103
+#: .\shop\templates\shop\themed_gallery.html:102
 msgid "out of 5 from"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:100
-#: .\shop\templates\shop\photography_gallery.html:99
-#: .\shop\templates\shop\themed_gallery.html:97
+#: .\shop\templates\shop\illustration_gallery.html:105
+#: .\shop\templates\shop\photography_gallery.html:104
+#: .\shop\templates\shop\themed_gallery.html:103
 msgid "reviews"
-msgstr ""
-
-#: .\shop\templates\shop\illustration_gallery.html:103
-#: .\shop\templates\shop\photography_gallery.html:102
-#: .\shop\templates\shop\themed_gallery.html:100
-msgid "No reviews yet"
 msgstr ""
 
 #: .\shop\templates\shop\illustration_gallery.html:112
 #: .\shop\templates\shop\photography_gallery.html:111
-#: .\shop\templates\shop\themed_gallery.html:109
+#: .\shop\templates\shop\themed_gallery.html:110
+msgid "Click to view or leave a review"
+msgstr ""
+
+#: .\shop\templates\shop\illustration_gallery.html:114
+#: .\shop\templates\shop\photography_gallery.html:113
+#: .\shop\templates\shop\themed_gallery.html:112
+msgid "No reviews yet. Click to be the first reviewer."
+msgstr ""
+
+#: .\shop\templates\shop\illustration_gallery.html:125
+#: .\shop\templates\shop\photography_gallery.html:124
+#: .\shop\templates\shop\themed_gallery.html:123
 msgid "No reviews"
 msgstr ""
 
-#: .\shop\templates\shop\illustration_gallery.html:120
-#: .\shop\templates\shop\photography_gallery.html:119
+#: .\shop\templates\shop\illustration_gallery.html:133
+#: .\shop\templates\shop\photography_gallery.html:132
 msgid "No prints found."
 msgstr ""
 
@@ -1251,20 +1277,20 @@ msgstr ""
 msgid "Last updated:"
 msgstr ""
 
-#: .\shop\templates\shop\review_form.html:11
+#: .\shop\templates\shop\review_form.html:13
 msgid "Write a review form"
 msgstr ""
 
-#: .\shop\templates\shop\review_form.html:23
+#: .\shop\templates\shop\review_form.html:30
 msgid "Rating:"
 msgstr ""
 
-#: .\shop\templates\shop\review_form.html:34
+#: .\shop\templates\shop\review_form.html:46
 msgid "Your Review:"
 msgstr ""
 
-#: .\shop\templates\shop\review_form.html:52
-#: .\shop\templates\shop\review_form.html:53
+#: .\shop\templates\shop\review_form.html:73
+#: .\shop\templates\shop\review_form.html:74
 msgid "Post Review"
 msgstr ""
 
@@ -1335,7 +1361,7 @@ msgstr ""
 
 #: .\shop\templates\shop\thank_you.html:21
 #: .\shop\templates\shop\thank_you.html:22
-#: .\shop\templates\shop\themed_gallery.html:138
+#: .\shop\templates\shop\themed_gallery.html:152
 msgid "Return to Homepage"
 msgstr ""
 
@@ -1368,24 +1394,24 @@ msgstr ""
 msgid "Gallery items"
 msgstr ""
 
-#: .\shop\templates\shop\themed_gallery.html:118
+#: .\shop\templates\shop\themed_gallery.html:132
 #, python-format
 msgid "View %(title)s"
 msgstr ""
 
-#: .\shop\templates\shop\themed_gallery.html:119
+#: .\shop\templates\shop\themed_gallery.html:133
 msgid "View Details"
 msgstr ""
 
-#: .\shop\templates\shop\themed_gallery.html:134
+#: .\shop\templates\shop\themed_gallery.html:148
 msgid "No prints found for this theme."
 msgstr ""
 
-#: .\shop\templates\shop\themed_gallery.html:135
+#: .\shop\templates\shop\themed_gallery.html:149
 msgid "No artworks are currently available in this theme."
 msgstr ""
 
-#: .\shop\templates\shop\themed_gallery.html:136
+#: .\shop\templates\shop\themed_gallery.html:150
 msgid "Gallery navigation"
 msgstr ""
 
@@ -1398,12 +1424,40 @@ msgstr ""
 msgid "Upload actions"
 msgstr ""
 
-#: .\shop\views.py:398
+#: .\shop\views.py:271
+msgid "You can only review artwork you have purchased."
+msgstr ""
+
+#: .\shop\views.py:286
+msgid "You have already reviewed this artwork."
+msgstr ""
+
+#: .\shop\views.py:298 .\shop\views.py:391
+msgid "Spam detection triggered."
+msgstr ""
+
+#: .\shop\views.py:316
+msgid "Thank you for your review."
+msgstr ""
+
+#: .\shop\views.py:325 .\shop\views.py:423
+msgid "Please correct the errors below."
+msgstr ""
+
+#: .\shop\views.py:411
+msgid "Your review has been updated."
+msgstr ""
+
+#: .\shop\views.py:458
+msgid "Your review has been deleted."
+msgstr ""
+
+#: .\shop\views.py:597
 #, python-format
 msgid "New Contact Form Submission from %(name)s"
 msgstr ""
 
-#: .\shop\views.py:400
+#: .\shop\views.py:600
 #, python-format
 msgid ""
 "From: %(name)s <%(email)s>\n"
@@ -1411,11 +1465,11 @@ msgid ""
 "%(message)s"
 msgstr ""
 
-#: .\shop\views.py:411
+#: .\shop\views.py:613
 msgid "Thank you for contacting Hearth Design"
 msgstr ""
 
-#: .\shop\views.py:413
+#: .\shop\views.py:616
 #, python-format
 msgid ""
 "Hi %(name)s,\n"
@@ -1427,21 +1481,21 @@ msgid ""
 "Hearth Design Team"
 msgstr ""
 
-#: .\shop\views.py:431
+#: .\shop\views.py:634
 msgid "Thank you for your message. We have received your enquiry."
 msgstr ""
 
-#: .\shop\views.py:487
+#: .\shop\views.py:687
 msgid ""
 "Staff and administrator accounts cannot be deleted through this self-service "
 "form."
 msgstr ""
 
-#: .\shop\views.py:501
+#: .\shop\views.py:701
 msgid ""
 "Too many account deletion attempts. Please wait a few minutes and try again."
 msgstr ""
 
-#: .\shop\views.py:530
+#: .\shop\views.py:730
 msgid "Your account has been permanently deleted."
 msgstr ""
