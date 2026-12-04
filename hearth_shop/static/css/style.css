@@ -883,7 +883,11 @@ img {
   box-shadow: 0 0 0.35rem rgb(5, 73, 90);
 }
 
-.review-modal {
+/* ===========================
+   REVIEW
+   =========================== */
+
+/* .review-modal {
     position: fixed;
     inset: 0;
 
@@ -954,6 +958,43 @@ img {
 .review-modal-close:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 3px;
+} */
+.review-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+
+  background-color: rgb(247, 241, 225);
+  color: rgb(5, 73, 90);
+
+  border: 1.7px solid rgba(74, 156, 177, 0.9);
+  border-radius: 0.35rem;
+
+  font-size: 0.8rem;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.review-action-btn:hover {
+  background-color: rgb(5, 73, 88);
+  color: white;
+
+  box-shadow:
+    0 0 0.35rem rgb(5, 73, 90);
+}
+
+.review-action-btn:focus-visible {
+  outline: 3px solid rgb(5, 73, 90);
+  outline-offset: 2px;
 }
 
 .field-error {

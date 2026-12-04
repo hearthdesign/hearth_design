@@ -5,8 +5,8 @@
     class="review-modal"
     hidden
     aria-hidden="true"
+    data-delete-confirm="{% trans 'Are you sure you want to delete this review?' %}"
 >
-
     <div
         class="review-modal-content"
         role="dialog"
@@ -24,53 +24,31 @@
         </button>
 
         <h2 id="review-modal-title">
-            {% trans "Leave a Review" %}
+            {% trans "Artwork Reviews" %}
         </h2>
 
         <p
             id="review-modal-subtitle"
             class="review-modal-subtitle"
+        ></p>
+
+        <h3>
+            {% trans "Customer Reviews" %}
+        </h3>
+
+        <div
+            id="review-list"
+            class="review-list"
+            aria-live="polite"
         >
-        </p>
+            <p>
+                {% trans "Loading reviews..." %}
+            </p>
+        </div>
 
-        <form
-            id="review-form"
-            method="post"
-        >
+        <hr>
 
-            {% csrf_token %}
-
-            <div class="form-group">
-
-                <label for="{{ review_form.rating.id_for_label }}">
-                    {% trans "Rating" %}
-                </label>
-
-                {{ review_form.rating }}
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="{{ review_form.comment.id_for_label }}">
-                    {% trans "Your Review" %}
-                </label>
-
-                {{ review_form.comment }}
-
-            </div>
-
-            {{ review_form.website }}
-
-            <button
-                type="submit"
-                class="cta-button"
-            >
-                {% trans "Post Review" %}
-            </button>
-
-        </form>
+        {% include "shop/review_form.html" %}
 
     </div>
-
 </div>

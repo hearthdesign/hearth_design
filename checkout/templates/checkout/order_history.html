@@ -47,14 +47,14 @@
                 {% if order.is_paid %}
                   <button
                       type="button"
-                      class="review-trigger review-cta"
-                                
+                      class="review-action-btn review-trigger"
                       data-print-id="{{ item.print.id }}"
                       data-print-title="{{ item.print.title }}"
-                                
-                      aria-label="{% blocktrans trimmed with title=item.print.title %}Leave a review for {{ title }}{% endblocktrans %}"
-                  >
-                      {% trans "Would you like to leave a review? It would be greatly appreciated!" %}
+                      data-review-url="{% url 'add_review' item.print.id %}"
+                      data-reviews-url="{% url 'get_reviews' item.print.id %}"
+                      aria-label="{% blocktrans trimmed with title=item.print.title %}
+                      Leave a review for {{ title }}{% endblocktrans %}"
+                      ★ {% trans "Rate" %}>
                   </button>
                 {% endif %}
               </li>

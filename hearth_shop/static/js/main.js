@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    const modal = document.getElementById("imageModal"); // Adjust to your modal ID
+    const modal = document.getElementById("image-modal");
     const modalImg = modal ? modal.querySelector(".modal-image") : null;
     const modalTitle = modal ? modal.querySelector(".modal-title") : null;
     const modalPrice = modal ? modal.querySelector(".modal-price") : null;
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.style.display = "block"; // or your active modal class toggle
     }
 
-    // Fix the Next / Previous buttons
+    //  Next- / Previous- buttons
     const prevBtn = document.querySelector(".gallery-prev");
     const nextBtn = document.querySelector(".gallery-next");
 
@@ -354,23 +354,19 @@ galleryLinks.forEach((link, index) => {
 // REVIEW MODAL ELEMENTS
 // ========================== 
 
+const reviewModal =
+    document.getElementById(
+      "review-modal"
+    );
+
 const csrfToken =
     document.querySelector(
         'meta[name="csrf-token"]'
     )?.content || "";
 
 const deleteMessage =
-    reviewModal.dataset.deleteConfirm;
-
-const confirmed =
-    window.confirm(
-        deleteMessage
-    );
-
-const reviewModal =
-    document.getElementById(
-      "review-modal"
-    );
+    reviewModal?.dataset.deleteConfirm ||
+    "Are you sure you want to delete this review?";
 
 const reviewTitle =
     document.getElementById(
@@ -495,7 +491,8 @@ async function loadReviews(
 //  FOCUS TRAP
 // ==========================
 
-reviewModal.addEventListener(
+if (reviewModal) {
+  reviewModal.addEventListener(
     "keydown",
     (event) => {
 
@@ -536,7 +533,8 @@ reviewModal.addEventListener(
         }
 
     }
-);
+  );
+}
 
 /* ==========================
    OPEN REVIEW MODAL
@@ -571,19 +569,13 @@ function openReviewModal(
 
     reviewForm.action =
         reviewForm.dataset.urlTemplate.replace(
-            "000000",
+            "999999",
             printId
         );
     
         loadReviews(
         reviewsUrl
     );
-
-    reviewForm.action =
-            reviewForm.dataset.urlTemplate.replace(
-              "000000",
-              printId
-            );
 
     reviewModal.hidden = false;
 
@@ -600,13 +592,73 @@ function openReviewModal(
 
     const firstInput =
         reviewModal.querySelector(
-            "select, textarea, input, button"
+            'select, textarea, input:not([type="hidden"]), button'
         );
 
     if (firstInput) {
         firstInput.focus();
     }
 }
+
+/* ==========================
+   EDIT REVIEW MODAL
+========================== */
+document.addEventListener(
+    "click",
+    (event) => {
+
+        const editBtn =
+            event.target.closest(
+                ".review-edit-btn"
+            );
+
+        if (!editBtn) {
+            return;
+        }
+
+        const reviewId =
+            editBtn.dataset.reviewId;
+
+        window.location.href =
+            `/reviews/${reviewId}/edit/`;
+
+    }
+);
+
+/* ==========================
+   DELETE REVIEW MODAL
+========================== */
+
+document.addEventListener(
+    "click",
+    (event) => {
+
+        const deleteBtn =
+            event.target.closest(
+                ".review-delete-btn"
+            );
+
+        if (!deleteBtn) {
+            return;
+        }
+
+        const confirmed =
+            window.confirm(
+                deleteMessage
+            );
+
+        if (!confirmed) {
+            return;
+        }
+
+        const reviewId =
+            deleteBtn.dataset.reviewId;
+
+        window.location.href =
+            `/reviews/${reviewId}/delete/`;
+
+    }
+)
 
 /* ==========================
    CLOSE REVIEW MODAL

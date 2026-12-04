@@ -6,7 +6,7 @@
 {% endcomment %}
 <form
     id="review-form"
-    data-url-template="{% url 'add_review' 000000 %}"
+    data-url-template="{% url 'add_review' 999999 %}"
     method="POST"
     class="review-form"
     novalidate
@@ -15,36 +15,55 @@
 
     {# Non-field review form errors #}
     {% if review_form.non_field_errors %}
-        <div class="alert alert-danger" role="alert" aria-live="polite">
+        <div 
+            class="alert alert-danger" 
+            role="alert" 
+            aria-live="polite">
             {{ review_form.non_field_errors }}
         </div>
     {% endif %}
 
     <!-- Rating Field -->
     <div class="form-group">
-        <label for="{{ review_form.rating.id_for_label }}">{% trans "Rating:" %}</label>
-        {{ review_form.rating }}
-        {% if review_form.rating.errors %}
-            <div class="field-error" role="alert" aria-live="polite">
-                {{ review_form.rating.errors }}
-            </div>
-        {% endif %}
+        <label 
+            for="{{ review_form.rating.id_for_label }}">
+            {% trans "Rating:" %}</label>
+            {{ review_form.rating }}
+            {% if review_form.rating.errors %}
+                <div 
+                    class="field-error" 
+                    role="alert" 
+                    aria-live="polite">
+                    {{ review_form.rating.errors }}
+                </div>
+            {% endif %}
     </div>
 
     <!-- Comment Field -->
     <div class="form-group">
-        <label for="{{ review_form.comment.id_for_label }}">{% trans "Your Review:" %}</label>
+        <label 
+            for="{{ review_form.comment.id_for_label }}">
+            {% trans "Your Review:" %}
+        </label>
         {{ review_form.comment }}
         {% if review_form.comment.errors %}
-            <div class="field-error" role="alert" aria-live="polite">
+            <div 
+                class="field-error" 
+                role="alert" 
+                aria-live="polite">
                 {{ review_form.comment.errors }}
             </div>
         {% endif %}
     </div>
 
     <!-- Honeypot Spam Trap (Hidden via CSS) -->
-    <div aria-hidden="true" style="opacity: 0; position: absolute; top: 0; left: 0; height: 0; width: 0; z-index: -1;">
-        <label for="{{ review_form.website.id_for_label }}" tabindex="-1">Website</label>
+    <div 
+        aria-hidden="true"
+        style="opacity: 0; position: absolute; top: 0; left: 0; height: 0; width: 0; z-index: -1;">
+        <label 
+            for="{{ review_form.website.id_for_label }}"
+            tabindex="-1">Website
+        </label>
         {{ review_form.website }}
     </div>
 

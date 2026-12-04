@@ -96,6 +96,8 @@
           class="rating-badge review-trigger"
           data-print-id="{{ print.id }}"
           data-print-title="{{ print.title }}"
+          data-review-url="{% url 'add_review' print.id %}"
+          data-reviews-url="{% url 'get_reviews' print.id %}"
                 
           {% if print.num_reviews %}
             {% translate "Average rating" as avg_label %}
