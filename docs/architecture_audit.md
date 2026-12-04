@@ -33,8 +33,6 @@ The current implementation uses:
 ### Storage
 
 - storage_cloudinary.py
-- storage_supabase.py
-- storage_backups.py
 
 ### Services
 

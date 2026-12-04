@@ -29,6 +29,21 @@ urlpatterns = [
         views.add_review,
         name="add_review",
     ),
+    path(
+        "reviews/<int:print_id>/",
+        views.get_reviews,
+        name="get_reviews",
+    ),
+    path(
+        "reviews/<int:review_id>/edit/",
+        views.edit_review,
+        name="edit_review",
+    ),
+    path(
+        "reviews/<int:review_id>/delete/",
+        views.delete_review,
+        name="delete_review",
+    ),
     # ==========================================
     #       ACCOUNT, CONTACT & LEGAL PAGES
     # ==========================================

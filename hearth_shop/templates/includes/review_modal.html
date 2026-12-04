@@ -1,0 +1,76 @@
+{% load i18n %}
+
+<div
+    id="review-modal"
+    class="review-modal"
+    hidden
+    aria-hidden="true"
+>
+
+    <div
+        class="review-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="review-modal-title"
+    >
+
+        <button
+            type="button"
+            id="close-review-modal"
+            class="review-modal-close"
+            aria-label="{% trans 'Close review dialog' %}"
+        >
+            ×
+        </button>
+
+        <h2 id="review-modal-title">
+            {% trans "Leave a Review" %}
+        </h2>
+
+        <p
+            id="review-modal-subtitle"
+            class="review-modal-subtitle"
+        >
+        </p>
+
+        <form
+            id="review-form"
+            method="post"
+        >
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="{{ review_form.rating.id_for_label }}">
+                    {% trans "Rating" %}
+                </label>
+
+                {{ review_form.rating }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="{{ review_form.comment.id_for_label }}">
+                    {% trans "Your Review" %}
+                </label>
+
+                {{ review_form.comment }}
+
+            </div>
+
+            {{ review_form.website }}
+
+            <button
+                type="submit"
+                class="cta-button"
+            >
+                {% trans "Post Review" %}
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

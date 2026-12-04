@@ -45,12 +45,17 @@
                 <span class="item-desc">{{ item.quantity }}x {{ item.print.title }}</span>
                 <span class="item-price">{{ item.price }} €</span>
                 {% if order.is_paid %}
-                  <a
-                    href="{% url 'add_review' item.print.id %}"
-                    class="review-link"
-                    aria-label="{% blocktrans trimmed with title=item.print.title %}Write a review for {{ title }}{% endblocktrans %}">
-                    {% trans "Write a review" %}
-                  </a>
+                  <button
+                      type="button"
+                      class="review-trigger review-cta"
+                                
+                      data-print-id="{{ item.print.id }}"
+                      data-print-title="{{ item.print.title }}"
+                                
+                      aria-label="{% blocktrans trimmed with title=item.print.title %}Leave a review for {{ title }}{% endblocktrans %}"
+                  >
+                      {% trans "Would you like to leave a review? It would be greatly appreciated!" %}
+                  </button>
                 {% endif %}
               </li>
             {% endfor %}

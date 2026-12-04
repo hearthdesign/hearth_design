@@ -13,7 +13,7 @@ from django.core.cache import cache
 from django.core.mail import send_mail
 from django.core.paginator import Paginator  # For pagination
 from django.db import transaction
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, translate_url
 from django.utils import timezone, translation
@@ -22,7 +22,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_http_methods
 from django.views.generic import TemplateView
 
-from checkout.models import Cart
+from checkout.models import Cart, OrderItem
 
 from .forms import (
     AccountDeleteForm,
@@ -31,6 +31,8 @@ from .forms import (
     PrintForm,
     ReviewForm,
 )
+
+from shop.models import Print, Review
 
 # Import all models
 from .models import ContactSubmission, Print, Theme
@@ -144,6 +146,7 @@ def illustration_gallery(request):
             "page_obj": page_obj,
             "category": "illustration",
             "theme": None,
+            "review_form": ReviewForm(),
         },
     )
 
@@ -171,6 +174,7 @@ def photography_gallery(request):
             "page_obj": page_obj,
             "category": "photo",
             "theme": None,
+            "review_form": ReviewForm(),
         },
     )
 
@@ -230,16 +234,71 @@ def theme_filter(request):
             "selected_theme": theme,
             "print_type": print_type,
             "category": print_type,
+            "review_form": ReviewForm(),
         },
     )
 
 
+# ==========================================
+#              REVIEWS
+# ==========================================
+# ADD REVIEWS
+
 @login_required  # Ensures only logged-in users can leave reviews
 def add_review(request, print_id):
-    print_item = get_object_or_404(Print, id=print_id)
+    """ 
+    Allow authenticated customers to submit a review only if:
+    - the artwork has been purchased
+    - the order has been paid
+    - the customer has not already reviewed it
+    """
+    print_item = get_object_or_404(
+        Print,
+        id=print_id,
+        is_active=True,
+        )
+    # Prevent reviews from users who never purchased the artwork
+    has_purchased = OrderItem.objects.filter(
+        order__user=request.user,
+        order__is_paid=True,
+        print=print_obj,
+    ).exists()
 
+    if not has_purchased:
+        messages.error(
+            request,
+            _(
+                "You can only review artwork you have purchased."
+            ),
+        )
+        return redirect(request.META.get("HTTP_REFERER", "/"))
+
+    # Prevent duplicate reviews
+    existing_review = Review.objects.filter(
+        print_item=print_obj,
+        user=request.user,
+    ).exists()
+
+    if existing_review:
+        messages.warning(
+            request,
+            _(
+                "You have already reviewed this artwork."
+            ),
+        )
+        return redirect(request.META.get("HTTP_REFERER", "/"))
+    
     if request.method == "POST":
         form = ReviewForm(request.POST)
+        # Honeypot spam protection
+        if request.POST.get("website"):
+            messages.error(
+                request,
+                _("Spam detection triggered.")
+            )
+            return redirect(request.META.get("HTTP_REFERER", "/"))
+
+
         if form.is_valid():
             # Create the review object but don't save to DB yet
             review = form.save(commit=False)
@@ -251,19 +310,123 @@ def add_review(request, print_id):
             # Now save it permanently to the database
             review.save()
 
-            # Redirect back to the print detail page or gallery
+            messages.success(
+                request,
+                _("Thank you for your review.")
+            )
+        else:
+            messages.error(
+                request,
+                _("Please correct the errors below.")
+            )
+            # Redirect back to the page from which the review was submitted
+            return redirect(request.META.get("HTTP_REFERER", "/"))
+
+# GET REVIEWS
+def get_reviews(request, print_id):
+
+    print_obj = get_object_or_404(
+        Print,
+        id=print_id,
+    )
+
+    reviews = print_obj.reviews.select_related(
+        "user"
+    )
+
+    data = []
+
+    for review in reviews:
+
+        can_edit = (
+            request.user.is_authenticated
+            and review.user == request.user
+        )
+
+        data.append({
+            "id": review.id,
+            "rating": review.rating,
+            "comment": review.comment,
+            "author": (
+                review.user.username
+                if review.user
+                else _("Anonymous")
+            ),
+            "can_edit": can_edit,
+        })
+
+    return JsonResponse(
+        {"reviews": data}
+    )
+
+# EDIT REVIEWS
+
+@login_required
+def edit_review(request, review_id):
+    review = get_object_or_404(
+        Review,
+        id=review_id,
+        user=request.user,
+    )
+
+    if request.method == "POST":
+        form = ReviewForm(request.POST, instance=review)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                _("Your review has been updated.")
+            )
+
             return redirect(
-                "homepage"
-            )  # Replace with your actual detail or redirect URL
+                "print_detail",
+                slug=review.print_item.slug
+            )
+
     else:
-        form = ReviewForm()
+        form = ReviewForm(instance=review)
 
     return render(
         request,
-        "shop/add_review.html",
-        {"form": form, "print_item": print_item},
+        "shop/edit_review.html",
+        {
+            "form": form,
+            "review": review,
+        },
     )
 
+# DELETEREVIEWS
+
+@login_required
+def delete_review(request, review_id):
+    review = get_object_or_404(
+        Review,
+        id=review_id,
+        user=request.user,
+    )
+
+    print_slug = review.print_item.slug
+
+    if request.method == "POST":
+        review.delete()
+
+        messages.success(
+            request,
+            _("Your review has been deleted.")
+        )
+
+        return redirect(
+            "print_detail",
+            slug=print_slug,
+        )
+
+    return render(
+        request,
+        "shop/delete_review.html",
+        {"review": review},
+    )
 
 # ==========================================
 #              SET LANGUAGE

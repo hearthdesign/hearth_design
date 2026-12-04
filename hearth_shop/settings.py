@@ -25,17 +25,13 @@ load_dotenv()
 # ---------------------------------------------------------
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-# DEBUG = config("DEBUG", default=False, cast=bool)
-DEBUG=False
+DEBUG = config("DEBUG", default=False, cast=bool)
+# DEBUG=False
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 # SECURITY WARNING: don't run with debug turned on in production!
 SECRET_KEY = config("SECRET_KEY")
-
-# LOCALE_PATHS = [
-#     BASE_DIR / "locale",
-# ]
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG

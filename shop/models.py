@@ -229,6 +229,12 @@ class Review(models.Model):
         ordering = ["-created_at"]
         verbose_name = _("Review")
         verbose_name_plural = _("Reviews")
+        constraints = [
+        models.UniqueConstraint(
+                fields=["print_item", "user"],
+                name="one_review_per_user_per_print",
+            )
+        ]
 
     def __str__(self):
         reviewer = self.user.username if self.user else _("Anonymous")

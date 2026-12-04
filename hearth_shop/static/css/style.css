@@ -883,6 +883,87 @@ img {
   box-shadow: 0 0 0.35rem rgb(5, 73, 90);
 }
 
+.review-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0,0,0,.65);
+
+    z-index: 2000;
+}
+
+.review-modal[hidden] {
+    display: none;
+}
+
+.review-modal-content {
+    position: relative;
+
+    width: min(90vw, 550px);
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 2rem;
+
+    border-radius: 12px;
+
+    background: var(--card-bg, #fff);
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.25);
+}
+
+.review-modal-close {
+    position: absolute;
+
+    top: 1rem;
+    right: 1rem;
+
+    border: 0;
+    background: transparent;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+}
+
+.review-modal-subtitle {
+    margin-bottom: 1.5rem;
+}
+
+.review-trigger {
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    padding: 0;
+}
+
+.review-trigger:hover {
+    opacity: .85;
+}
+
+.review-trigger:focus-visible,
+.review-modal-close:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.field-error {
+    color: #b00020;
+
+    margin-top: .4rem;
+
+    font-size: .9rem;
+}
+
 /* ===========================
    PAGINATION
    =========================== */

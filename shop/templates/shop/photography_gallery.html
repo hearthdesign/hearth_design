@@ -90,18 +90,29 @@
         <!-- ===========================
                 RATING
         ============================ -->
-        <div
-          class="rating-badge"
-          role="img"
+        <button
+          type="button"
+          class="rating-badge review-trigger"
+          data-print-id="{{ print.id }}"
+          data-print-title="{{ print.title }}"
+                
           {% if print.num_reviews %}
             {% translate "Average rating" as avg_label %}
             {% translate "out of 5 from" as out_of_label %}
             {% translate "reviews" as reviews_label %}
-            aria-label="{{ avg_label }} {{ print.avg_rating }} {{ out_of_label }} {{ print.num_reviews }} {{ reviews_label }}"
+                
+            aria-label="{{ avg_label }}
+                        {{ print.avg_rating }}
+                        {{ out_of_label }}
+                        {{ print.num_reviews }}
+                        {{ reviews_label }}.
+                        {% translate 'Click to view or leave a review' %}"
           {% else %}
-            aria-label="{% translate 'No reviews yet' %}"
-          {% endif %}>
+            aria-label="{% translate 'No reviews yet. Click to be the first reviewer.' %}"
+          {% endif %}
+>
           {{ print.avg_rating|render_stars }}
+
           {% if print.num_reviews %}
             <span class="review-count" aria-hidden="true">
               ({{ print.num_reviews }})
@@ -111,7 +122,7 @@
               {% translate "No reviews" %}
             </span>
           {% endif %}
-        </div>
+        </button>
       </div>
 
     </div>
@@ -126,4 +137,5 @@
     </div>
   {% endblock %}
 </section>
+{% include "includes/review_modal.html" %}
 {% endblock %}

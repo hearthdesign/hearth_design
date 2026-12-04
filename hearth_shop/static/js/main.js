@@ -346,9 +346,362 @@ galleryLinks.forEach((link, index) => {
     }
   });
 
+/* ==========================
+   REVIEW MODAL
+========================== */
+
+// ==========================
+// REVIEW MODAL ELEMENTS
+// ========================== 
+const reviewModal =
+    document.getElementById(
+      "review-modal"
+    );
+
+const reviewTitle =
+    document.getElementById(
+      "review-modal-title"
+    );
+
+const reviewSubtitle =
+    document.getElementById(
+        "review-modal-subtitle"
+    );
+
+const reviewForm =
+    document.getElementById(
+      "review-form"
+    );
+
+const reviewList =
+    document.getElementById(
+        "review-list"
+    );
+
+const reviewCloseBtn =
+    document.getElementById(
+      "close-review-modal"
+    );
+
+const reviewTriggers =
+    document.querySelectorAll(
+      ".review-trigger"
+    );
+
+let lastFocusedElement = null;
+
+async function loadReviews(
+    reviewsUrl
+) {
+
+    if (!reviewList) {
+        return;
+    }
+
+    reviewList.innerHTML =
+        "<p>Loading...</p>";
+
+    try {
+        const response =
+            await fetch(
+                reviewsUrl
+            );
+
+        const data =
+            await response.json();
+
+        reviewList.innerHTML = "";
+
+        if (
+            !data.reviews.length
+        ) {
+            reviewList.innerHTML =
+                "<p>No reviews yet.</p>";
+
+            return;
+        }
+
+        data.reviews.forEach(
+            review => {
+                let actions =
+                    "";
+
+                if (
+                    review.can_edit
+                ) {
+                    actions =
+                    `
+                    <div class="review-actions">
+                        <button
+                            class="review-edit-btn"
+                            data-review-id="${review.id}">
+                            Edit
+                        </button>
+
+                        <button
+                            class="review-delete-btn"
+                            data-review-id="${review.id}">
+                            Delete
+                        </button>
+
+                    </div>
+                    `;
+
+                }
+
+                reviewList.insertAdjacentHTML(
+                    "beforeend",
+                    `
+                    <div class="review-card">
+                        <div>
+                            ${"★".repeat(review.rating)}
+                        </div>
+                        <p>
+                            ${review.comment}
+                        </p>
+                        <small>
+                            ${review.author}
+                        </small>
+                        ${actions}
+                    </div>
+                    `
+                );
+            }
+        );
+    }
+
+    catch {
+        reviewList.innerHTML =
+            "<p>Unable to load reviews.</p>";
+    }
+
+}
+
+// ==========================
+//  FOCUS TRAP
+// ==========================
+
+reviewModal.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (event.key !== "Tab") {
+            return;
+        }
+
+        const focusable =
+            reviewModal.querySelectorAll(
+            'button, textarea, select, input:not([type="hidden"]), a[href]'
+        );
+
+        if (!focusable.length) {
+            return;
+      }
+        const first =
+            focusable[0];
+
+        const last =
+            focusable[
+                focusable.length - 1
+            ];
+
+        if (
+            event.shiftKey &&
+            document.activeElement === first
+        ) {
+            event.preventDefault();
+            last.focus();
+        }
+
+        else if (
+            !event.shiftKey &&
+            document.activeElement === last
+        ) {
+            event.preventDefault();
+            first.focus();
+        }
+
+    }
+);
+
+/* ==========================
+   OPEN REVIEW MODAL
+========================== */
+
+function openReviewModal(
+    trigger
+) {
+
+    if (!reviewModal ||
+        !reviewForm
+    ) {
+        return;
+    }
+
+    lastFocusedElement =
+        trigger;
+
+    reviewTitle.textContent =
+        printTitle;
+
+    reviewForm.action =
+            reviewForm.dataset.urlTemplate.replace(
+              "000000",
+              printId
+            );
+
+    reviewModal.hidden = false;
+
+    reviewModal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    reviewModal.classList.add("show");
+
+    document.body.classList.add(
+        "modal-open"
+    );
+
+    const firstInput =
+        reviewModal.querySelector(
+            "select, textarea, input, button"
+        );
+
+    if (firstInput) {
+        firstInput.focus();
+    }
+}
+
+/* ==========================
+   CLOSE REVIEW MODAL
+========================== */
+
+function closeReviewModal() {
+
+    if (!reviewModal) {
+        return;
+    }
+
+    reviewModal.classList.remove(
+        "show"
+    );
+
+    reviewModal.hidden = true;
+
+    reviewModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+    if (
+      lastFocusedElement &&
+      document.contains(lastFocusedElement)
+    ) {
+      lastFocusedElement.focus();
+    }
+}
+
+/* =====================================
+   REVIEW BUTTONS
+===================================== */
+
+reviewTriggers.forEach(
+    (trigger) => {
+
+        trigger.addEventListener(
+            "click",
+            () => {
+                openReviewModal(
+                    trigger
+                );
+            }
+        );
+
+    }
+);
+
+/* ==========================
+   OPEN BUTTONS
+========================== */
+
+reviewTriggers.forEach(trigger => {
+
+    trigger.addEventListener(
+        "click",
+        () => {
+
+            openReviewModal(
+                trigger.dataset.printId,
+                trigger.dataset.printTitle,
+                trigger
+            );
+
+        }
+    );
+});
+
+/* ==========================
+   CLOSE BUTTON
+========================== */
+
+if (reviewCloseBtn) {
+
+    reviewCloseBtn.addEventListener(
+        "click",
+        closeReviewModal
+    );
+
+}
+
+/* ==========================
+   CLICK OUTSIDE TO CLOSE
+========================== */
+
+if (reviewModal) {
+
+    reviewModal.addEventListener(
+        "click",
+        (event) => {
+
+            if (
+                event.target === reviewModal
+            ) {
+                closeReviewModal();
+            }
+        }
+    );
+}
+
+/* ==========================
+   ESC KEY SUPPORT
+========================== */
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (
+            !reviewModal ||
+            reviewModal.hidden
+        ) {
+            return;
+        }
+
+        if (
+            event.key === "Escape"
+        ) {
+            closeReviewModal();
+        }
+    }
+);
 
 // ====================================
-// Back to top button
+// BACK TO THE TOP BUTTON
 // ====================================
 document.addEventListener('DOMContentLoaded', () => {
     const backToTopBtn = document.getElementById('back-to-top');
