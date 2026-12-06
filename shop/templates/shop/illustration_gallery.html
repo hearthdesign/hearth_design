@@ -4,14 +4,7 @@
 {% block title %}{% trans "Illustration" %} — {% trans "HEARTH Shop" %}{% endblock %}
 
 {% block meta_description %}
-<meta name="description" content="{% trans 'Browse A4 laser-engraved original illustrations hand-coloured with acrylics at HEARTH Shop.' %}">
-{% endblock %}
-
-{% block canonical %}
-{% url 'illustration_gallery' as gallery_url %}
-{% if gallery_url and request %}
-<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ gallery_url }}">
-{% endif %}
+{% trans 'Browse A4 laser-engraved original illustrations hand-coloured with acrylics at HEARTH Shop.' %}
 {% endblock %}
 
 {% block content %}
@@ -127,7 +120,6 @@
           {% endif %}
         </button>
       </div>
-
     </div>
     {% empty %}
       <p>{% trans "No prints found." %}</p>

@@ -5,14 +5,7 @@
 {% block title %}{% trans "Privacy Policy" %}{% endblock %}
 
 {% block meta_description %}
-<meta name="description" content="{% trans 'Read the HEARTH Shop Privacy Policy on personal data collection, payment processing, storage, and your GDPR rights.' %}">
-{% endblock %}
-
-{% block canonical %}
-{% url 'privacy_policy' as page_url %}
-{% if page_url and request %}
-<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ page_url }}">
-{% endif %}
+{% trans 'Read the HEARTH Shop Privacy Policy on personal data collection, payment processing, storage, and your GDPR rights.' %}
 {% endblock %}
 
 {% block content %}

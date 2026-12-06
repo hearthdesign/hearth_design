@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token }}">
     <!-- Canonical & Hreflang Alternate Links -->
-    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
     {% for lang_code, _lang_name in AVAILABLE_LANGUAGES %}
       {% language lang_code %}
         {% translate request.path as localized_path %}
@@ -132,7 +132,7 @@
         </div>
       </div>
     </div>
-
+    {% include "includes/review_modal.html" %}
     <!-- Back to Top Button -->
     <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="{% trans 'Back to top' %}">
         <span aria-hidden="true">&uarr;</span>
@@ -303,6 +303,5 @@
     </footer>
 
     {% block extra_scripts %}{% endblock %}
-{% include "includes/review_modal.html" %}
 </body>
 </html>

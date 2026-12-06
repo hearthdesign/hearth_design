@@ -4,14 +4,7 @@
 {% block title %}{% trans "Photography" %} — {% trans "HEARTH Shop" %}{% endblock %}
 
 {% block meta_description %}
-<meta name="description" content="{% trans 'Browse A4 metal photography prints at HEARTH Shop. Contact us for custom sizes or formats.' %}">
-{% endblock %}
-
-{% block canonical %}
-{% url 'photography_gallery' as gallery_url %}
-{% if gallery_url and request %}
-<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ gallery_url }}">
-{% endif %}
+{% trans 'Browse A4 metal photography prints at HEARTH Shop. Contact us for custom sizes or formats.' %}
 {% endblock %}
 
 {% block content %}
@@ -90,43 +83,42 @@
         <!-- ===========================
                 RATING
         ============================ -->
-        <button
-          type="button"
-          class="rating-badge review-trigger"
-          data-print-id="{{ print.id }}"
-          data-print-title="{{ print.title }}"
-          data-review-url="{% url 'add_review' print.id %}"
-          data-reviews-url="{% url 'get_reviews' print.id %}"
-                
-          {% if print.num_reviews %}
-            {% translate "Average rating" as avg_label %}
-            {% translate "out of 5 from" as out_of_label %}
-            {% translate "reviews" as reviews_label %}
-                
-            aria-label="{{ avg_label }}
-                        {{ print.avg_rating }}
-                        {{ out_of_label }}
-                        {{ print.num_reviews }}
-                        {{ reviews_label }}.
-                        {% translate 'Click to view or leave a review' %}"
-          {% else %}
-            aria-label="{% translate 'No reviews yet. Click to be the first reviewer.' %}"
-          {% endif %}
->
-          {{ print.avg_rating|render_stars }}
+          <button
+            type="button"
+            class="rating-badge review-trigger"
+            data-print-id="{{ print.id }}"
+            data-print-title="{{ print.title }}"
+            data-review-url="{% url 'add_review' print.id %}"
+            data-reviews-url="{% url 'get_reviews' print.id %}"
+                  
+            {% if print.num_reviews %}
+              {% translate "Average rating" as avg_label %}
+              {% translate "out of 5 from" as out_of_label %}
+              {% translate "reviews" as reviews_label %}
+                  
+              aria-label="{{ avg_label }}
+                          {{ print.avg_rating }}
+                          {{ out_of_label }}
+                          {{ print.num_reviews }}
+                          {{ reviews_label }}.
+                          {% translate 'Click to view or leave a review' %}"
+            {% else %}
+              aria-label="{% translate 'No reviews yet. Click to be the first reviewer.' %}"
+            {% endif %}>
 
-          {% if print.num_reviews %}
-            <span class="review-count" aria-hidden="true">
-              ({{ print.num_reviews }})
-            </span>
-          {% else %}
-            <span class="no-reviews" aria-hidden="true">
-              {% translate "No reviews" %}
-            </span>
-          {% endif %}
-        </button>
+            {{ print.avg_rating|render_stars }}
+
+            {% if print.num_reviews %}
+              <span class="review-count" aria-hidden="true">
+                ({{ print.num_reviews }})
+              </span>
+            {% else %}
+              <span class="no-reviews" aria-hidden="true">
+                {% translate "No reviews" %}
+              </span>
+            {% endif %}
+          </button>
       </div>
-
     </div>
     {% empty %}
       <p>{% trans "No prints found." %}</p>

@@ -29,7 +29,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Open modal on click
-        card.addEventListener("click", () => {
+        card.addEventListener("click", (event) => {
+            if (event.target.closest(".review-trigger")) {
+                return;
+        }
+
             currentIndex = index;
             openModal(imagesData[currentIndex]);
         });

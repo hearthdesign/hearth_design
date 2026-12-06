@@ -52,9 +52,9 @@
                       data-print-title="{{ item.print.title }}"
                       data-review-url="{% url 'add_review' item.print.id %}"
                       data-reviews-url="{% url 'get_reviews' item.print.id %}"
-                      aria-label="{% blocktrans trimmed with title=item.print.title %}
-                      Leave a review for {{ title }}{% endblocktrans %}"
-                      ★ {% trans "Rate" %}>
+                      aria-label="{% blocktrans trimmed with title=item.print.title %}Leave a review for {{ title }}{% endblocktrans %}"
+                      >
+                      <span class="star-icon">★</span>{% trans "Rate" %}
                   </button>
                 {% endif %}
               </li>

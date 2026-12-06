@@ -6,20 +6,18 @@
     hidden
     aria-hidden="true"
     data-delete-confirm="{% trans 'Are you sure you want to delete this review?' %}"
->
+    >
     <div
         class="review-modal-content"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="review-modal-title"
-    >
+        aria-labelledby="review-modal-title">
 
         <button
             type="button"
             id="close-review-modal"
             class="review-modal-close"
-            aria-label="{% trans 'Close review dialog' %}"
-        >
+            aria-label="{% trans 'Close review dialog' %}">
             ×
         </button>
 
@@ -29,8 +27,8 @@
 
         <p
             id="review-modal-subtitle"
-            class="review-modal-subtitle"
-        ></p>
+            class="review-modal-subtitle">
+        </p>
 
         <h3>
             {% trans "Customer Reviews" %}
@@ -39,8 +37,7 @@
         <div
             id="review-list"
             class="review-list"
-            aria-live="polite"
-        >
+            aria-live="polite">
             <p>
                 {% trans "Loading reviews..." %}
             </p>

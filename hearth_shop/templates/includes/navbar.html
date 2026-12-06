@@ -24,8 +24,7 @@
         
         <select name="theme"
                 id="theme-select"
-                class="nav-control"
-                onchange="this.form.submit()">
+                class="nav-control">
 
             <option value="">
                 {% trans "All Themes" %}
@@ -65,8 +64,8 @@
             {% trans "Delete Account" %}
           </a>
         </li>
-        <li>
-          <form method="post" action="{% url 'logout' %}" style="display:inline;" aria-label="{% trans 'Log out of your account' %}">
+        <li class="nav-item">
+          <form method="post" action="{% url 'logout' %}" aria-label="{% trans 'Log out of your account' %}">
             {% csrf_token %}
             <button type="submit" class="nav-btn">{% trans "Logout" %}</button>
           </form>
@@ -92,7 +91,7 @@
             {% trans "Select Language" %}
           </label>
         
-          <select name="language" class="nav-control" id="language-select" onchange="this.form.submit()">
+          <select name="language" class="nav-control" id="language-select">
             {% get_current_language as CURRENT_LANG %}
             {% get_available_languages as LANGUAGES %}
           

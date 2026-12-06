@@ -666,37 +666,163 @@ img {
   color: rgb(5, 73, 90);
 }
 
-/* Rating block */
+/* ===========================
+   REVIEW
+   =========================== */
+
+.review-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0,0,0,.65);
+
+    z-index: 2000;
+}
+
+.review-modal[hidden] {
+    display: none;
+}
+
+.review-modal-content {
+    position: relative;
+
+    width: min(90vw, 550px);
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 2rem;
+
+    border-radius: 12px;
+
+    background: var(--card-bg, #fff);
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.25);
+}
+
+.review-modal-close {
+    position: absolute;
+
+    top: 1rem;
+    right: 1rem;
+
+    border: 0;
+    background: transparent;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+}
+
+.review-modal-subtitle {
+    margin-bottom: 1.5rem;
+}
+
+.review-trigger {
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    padding: 0;
+}
+
+.review-trigger:hover {
+    opacity: .85;
+}
+
+.review-trigger:focus-visible,
+.review-modal-close:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* Review count */
 .rating-badge {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 0.2rem;
+
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  padding: 0;
+
   font-size: 0.85rem;
   font-weight: 600;
-  color: #f59e0b; /* Warm gold color for stars */
-  gap: 0.2rem;
-  margin-top: 0.05rem;
+  color: #f59e0b;
+
+  transition:
+    color 0.2s ease,
+    transform 0.15s ease;
 }
 
-/* Review count */
-.rating-badge .review-count {
-  flex-basis: 100%;
-  margin-top: 0.15rem;
-  margin-bottom: 1rem;
-  font-size: 0.75rem;
-  font-weight: normal;
-  color: #64748b;
+.rating-badge:hover {
+  color: #d97706;
+  transform: scale(1.03);
 }
 
-/* No reviews */
-.rating-badge .no-reviews {
-  flex-basis: 100%;
-  margin-top: 0.15rem;
-  margin-bottom: 1rem;
-  font-size: 0.75rem;
-  font-style: italic;
-  font-weight: normal;
-  color: #102f3f;
+.rating-badge:hover .review-count,
+.rating-badge:hover .no-reviews {
+  color: rgb(5, 73, 90);
+}
+
+
+.review-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+
+  margin: 0.2rem;
+  min-width: 4.5rem;
+  height: 2rem;
+  padding: 0.25rem;
+
+  background-color: rgb(247, 241, 225);
+  color: rgb(5, 73, 90);
+
+  border: 1.7px solid rgba(74, 156, 177, 0.9);
+  border-radius: 0.45rem;
+
+  font-size: 0.85rem;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.review-action-btn:hover {
+  background-color: rgb(5, 73, 88);
+  color: white;
+
+  box-shadow:
+    0 0 0.35rem rgb(5, 73, 90);
+}
+
+.review-action-btn:focus-visible {
+  outline: 3px solid rgb(5, 73, 90);
+  outline-offset: 2px;
+}
+
+.field-error {
+    color: #b00020;
+
+    margin-top: .4rem;
+
+    font-size: .9rem;
 }
 
 /* ===========================
@@ -881,128 +1007,6 @@ img {
   border: 2px solid rgb(74, 156, 177);
   color: rgb(5, 73, 90);
   box-shadow: 0 0 0.35rem rgb(5, 73, 90);
-}
-
-/* ===========================
-   REVIEW
-   =========================== */
-
-/* .review-modal {
-    position: fixed;
-    inset: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: rgba(0,0,0,.65);
-
-    z-index: 2000;
-}
-
-.review-modal[hidden] {
-    display: none;
-}
-
-.review-modal-content {
-    position: relative;
-
-    width: min(90vw, 550px);
-
-    max-height: 90vh;
-    overflow-y: auto;
-
-    padding: 2rem;
-
-    border-radius: 12px;
-
-    background: var(--card-bg, #fff);
-
-    box-shadow:
-        0 10px 40px rgba(0,0,0,.25);
-}
-
-.review-modal-close {
-    position: absolute;
-
-    top: 1rem;
-    right: 1rem;
-
-    border: 0;
-    background: transparent;
-
-    font-size: 1.5rem;
-
-    cursor: pointer;
-}
-
-.review-modal-subtitle {
-    margin-bottom: 1.5rem;
-}
-
-.review-trigger {
-    border: 0;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    padding: 0;
-}
-
-.review-trigger:hover {
-    opacity: .85;
-}
-
-.review-trigger:focus-visible,
-.review-modal-close:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 3px;
-} */
-.review-action-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-top: 0.5rem;
-  padding: 0.35rem 0.75rem;
-
-  background-color: rgb(247, 241, 225);
-  color: rgb(5, 73, 90);
-
-  border: 1.7px solid rgba(74, 156, 177, 0.9);
-  border-radius: 0.35rem;
-
-  font-size: 0.8rem;
-  font-weight: bold;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.review-action-btn:hover {
-  background-color: rgb(5, 73, 88);
-  color: white;
-
-  box-shadow:
-    0 0 0.35rem rgb(5, 73, 90);
-}
-
-.review-action-btn:focus-visible {
-  outline: 3px solid rgb(5, 73, 90);
-  outline-offset: 2px;
-}
-
-.field-error {
-    color: #b00020;
-
-    margin-top: .4rem;
-
-    font-size: .9rem;
 }
 
 /* ===========================
@@ -1240,8 +1244,31 @@ img {
 }
 
 /* ===========================
-   STATUS PAGES (SUCCESS / CANCEL)
+   STARS
 =========================== */
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 2rem;
+}
+
+.star-rating:hover {
+    color: #ff7a8c;
+}
+
+/* ================================
+   STATUS PAGES (SUCCESS / CANCEL)
+================================ */
 
 .status-container {
   max-width: 600px;

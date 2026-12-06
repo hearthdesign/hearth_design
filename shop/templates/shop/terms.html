@@ -8,14 +8,7 @@
 {% block title %}{% trans "Terms of Service" %}{% endblock %}
 
 {% block meta_description %}
-<meta name="description" content="{% trans 'Review the HEARTH Shop Terms of Service covering order availability, user accounts, and contact information.' %}">
-{% endblock %}
-
-{% block canonical %}
-{% url 'terms_of_service' as page_url %}
-{% if page_url and request %}
-<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ page_url }}">
-{% endif %}
+{% trans "Review the HEARTH Shop Terms of Service covering order availability, user accounts, and contact information." %}
 {% endblock %}
 
 {% block content %}
