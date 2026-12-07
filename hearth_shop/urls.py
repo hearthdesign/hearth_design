@@ -35,6 +35,7 @@ sitemaps = {
     "static": StaticViewSitemap,
 }
 
+
 # ==========================================
 #     NON-LOCALIZED / INFRASTRUCTURE ROUTES
 # ==========================================
@@ -73,6 +74,7 @@ urlpatterns = [
     ),
 ]
 
+
 # ==========================================
 #        LOCALIZED (i18n) ROUTES
 # ==========================================
@@ -100,39 +102,10 @@ urlpatterns += i18n_patterns(
 )
 
 
-# Catalog, galleries, accounts & informational routes
-# path("", shop_views.homepage, name="homepage"),
-# path(
-#     "theme-filter/", shop_views.theme_filter, name="theme_filter"
-# ),
-# path(
-#     "gallery/illustrations/",
-#     shop_views.illustration_gallery,
-#     name="illustration_gallery",
-# ),
-# path(
-#     "gallery/photography/",
-#     shop_views.photography_gallery,
-#     name="photography_gallery",
-# ),
-# path("upload/", shop_views.upload_print, name="upload_print"),
-# path("signup/", shop_views.signup, name="signup"),
-# path(
-#     "thank_you/",
-#     TemplateView.as_view(template_name="shop/thank_you.html"),
-#     name="thank_you",
-# ),
-# path("accounts/", include("django.contrib.auth.urls")),
-# path("contact/", shop_views.contact_view, name="contact"),
-# path("terms/", shop_views.terms_of_service, name="terms_of_service"),
-# path("privacy-policy/", shop_views.privacy_policy, name="privacy_policy"),
-# path("", include("shop.urls")),
-# prefix_default_language=True,
-
-
 # ==========================================
 #     LOCAL MEDIA & STATIC SERVING (DEBUG)
 # ==========================================
+
 if settings.DEBUG:
     urlpatterns += static(
         settings.STATIC_URL, document_root=settings.STATIC_ROOT
