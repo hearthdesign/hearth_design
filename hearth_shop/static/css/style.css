@@ -758,7 +758,7 @@ img {
 
   font-size: 0.85rem;
   font-weight: 600;
-  color: #f59e0b;
+  color:rgb(5, 73, 90);
 
   transition:
     color 0.2s ease,
@@ -772,7 +772,7 @@ img {
 
 .rating-badge:hover .review-count,
 .rating-badge:hover .no-reviews {
-  color: rgb(5, 73, 90);
+  color: #f59e0b;
 }
 
 
@@ -847,16 +847,10 @@ img {
     transition: color 0.2s ease;
 }
 
-.star-rating:hover {
-    color: #ff7a8c;
-}
-
-/* .star-label:hover {
-    color: #f59e0b;
-} */
-
+.star-label:hover,
 .star-label:focus-visible {
     outline: 2px solid #05495a;
+    color: #ff7a8c;;
     outline-offset: 2px;
 }
 

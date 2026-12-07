@@ -320,10 +320,28 @@ def add_review(request, print_id):
                 request.META.get("HTTP_REFERER", "/")
             )
 
-        messages.error(
-            request,
-            _("Please correct the errors below.")
-        )
+        errors = []
+
+        if "rating" in form.errors:
+            errors.append(
+                _("Please select a rating.")
+            )
+
+        if "comment" in form.errors:
+            errors.append(
+                _("Please write a review comment.")
+            )
+
+        if errors:
+            messages.error(
+                request,
+                " ".join(errors)
+            )
+        else:
+            messages.error(
+                request,
+                _("Please correct the errors below.")
+            )
 
         return redirect(
             request.META.get("HTTP_REFERER", "/")
@@ -422,10 +440,28 @@ def edit_review(
                 )
             )
 
-        messages.error(
-            request,
-            _("Please correct the errors below.")
-        )
+        errors = []
+
+        if "rating" in form.errors:
+            errors.append(
+                _("Please select a rating.")
+            )
+        
+        if "comment" in form.errors:
+            errors.append(
+                _("Please write a review comment.")
+            )
+        
+        if errors:
+            messages.error(
+                request,
+                " ".join(errors)
+            )
+        else:
+            messages.error(
+                request,
+                _("Please correct the errors below.")
+            )
 
         return redirect(
             request.META.get(
