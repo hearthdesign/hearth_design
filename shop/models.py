@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 from django.conf import settings
-from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Avg
 from django.utils import timezone
@@ -222,26 +222,19 @@ class Review(models.Model):
     )
     rating = models.IntegerField(
         choices=[(i, str(i)) for i in range(1, 6)],
-        validators=[
-            MinValueValidator(1),
-            MaxValueValidator(5)
-        ]
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
     )
 
-    comment = models.TextField(
-        max_length=500
-    )
+    comment = models.TextField(max_length=500)
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-created_at"]
         verbose_name = _("Review")
         verbose_name_plural = _("Reviews")
         constraints = [
-        models.UniqueConstraint(
+            models.UniqueConstraint(
                 fields=["print_item", "user"],
                 name="one_review_per_user_per_print",
             )

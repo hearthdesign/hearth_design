@@ -76,8 +76,11 @@ class ContactForm(forms.Form):
             raise forms.ValidationError(_("Spam detected."))
         return website
 
+
 print("REVIEW FIELDS:")
 print([field.name for field in Review._meta.fields])
+
+
 class ReviewForm(forms.ModelForm):
     # Honeypot field: real users won't see or fill this out
     website = forms.CharField(

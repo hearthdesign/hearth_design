@@ -42,16 +42,16 @@ msgstr "Commandes"
 
 #: .\checkout\models.py:126
 msgid "Order Item"
-msgstr "Article de commande"
+msgstr "Ligne de commande"
 
 #: .\checkout\models.py:127
 msgid "Order Items"
-msgstr "Articles de commande"
+msgstr "Lignes de commande"
 
 #: .\checkout\services\emails.py:52
 #, python-format
 msgid "Order Confirmation — Order #%(id)s"
-msgstr "Confirmation de commande — Commande n° %(id)s"
+msgstr "Confirmation de commande — Commande #%(id)s"
 
 #: .\checkout\templates\checkout\cart.html:9
 msgid "Shopping Cart"
@@ -157,8 +157,8 @@ msgid ""
 "We appreciate your support. Your submission or order has been successfully "
 "recorded."
 msgstr ""
-"Nous vous remercions pour votre soutien. Votre demande ou commande a bien "
-"été enregistrée."
+"Nous apprécions votre soutien. Votre demande ou commande a bien été "
+"enregistrée."
 
 #: .\checkout\templates\checkout\checkout_thanks.html:18
 msgid "Thank you page actions"
@@ -180,7 +180,7 @@ msgstr "Retour à l'accueil"
 #: .\checkout\templates\checkout\emails\order_confirmation.html:5
 #, python-format
 msgid "Order Confirmation — Order #%(order_id)s"
-msgstr "Confirmation de commande — Commande n° %(order_id)s"
+msgstr "Confirmation de commande — Commande #%(order_id)s"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.html:8
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:1
@@ -217,7 +217,7 @@ msgstr "Total payé :"
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:3
 #, python-format
 msgid "Order Reference: #%(order_id)s"
-msgstr "Référence de commande : n° %(order_id)s"
+msgstr "Référence de commande : #%(order_id)s"
 
 #: .\checkout\templates\checkout\emails\order_confirmation.txt:4
 #, python-format
@@ -251,11 +251,11 @@ msgstr "Liste des commandes passées"
 #: .\checkout\templates\checkout\order_history.html:18
 #, python-format
 msgid "Order #%(order_id)s"
-msgstr "Commande n° %(order_id)s"
+msgstr "Commande #%(order_id)s"
 
 #: .\checkout\templates\checkout\order_history.html:22
 msgid "Order #"
-msgstr "Commande n°"
+msgstr "Commande #"
 
 #: .\checkout\templates\checkout\order_history.html:29
 msgid "Order status: Paid"
@@ -278,7 +278,7 @@ msgstr "En attente"
 #: .\checkout\templates\checkout\order_history.html:42
 #, python-format
 msgid "Items in Order #%(order_id)s"
-msgstr "Articles de la commande n° %(order_id)s"
+msgstr "Articles de la commande #%(order_id)s"
 
 #: .\checkout\templates\checkout\order_history.html:55
 #, python-format
@@ -305,8 +305,7 @@ msgstr "Paiement annulé"
 #: .\checkout\templates\checkout\payment_cancel.html:15
 msgid "Your payment was cancelled or interrupted. No charges were made."
 msgstr ""
-"Votre paiement a été annulé ou interrompu. Aucun prélèvement n'a été "
-"effectué."
+"Votre paiement a été annulé ou interrompu. Aucun montant n'a été débité."
 
 #: .\checkout\templates\checkout\payment_cancel.html:18
 msgid "Payment cancellation actions"
@@ -336,7 +335,7 @@ msgstr "Merci pour votre achat. Votre paiement a été confirmé."
 #: .\checkout\templates\checkout\payment_success.html:22
 #, python-format
 msgid "Order #%(order_id)s has been recorded."
-msgstr "La commande n° %(order_id)s a bien été enregistrée."
+msgstr "La commande #%(order_id)s a bien été enregistrée."
 
 #: .\checkout\templates\checkout\payment_success.html:26
 msgid "Payment status: Pending"
@@ -353,16 +352,16 @@ msgstr ""
 #: .\checkout\templates\checkout\payment_success.html:30
 msgid "Your order status will update automatically once payment is confirmed."
 msgstr ""
-"Le statut de votre commande sera mis à jour automatiquement dès que le "
-"paiement sera confirmé."
+"Le statut de votre commande sera mis à jour automatiquement une fois le "
+"paiement confirmé."
 
 #: .\checkout\templates\checkout\payment_success.html:33
 msgid ""
 "If you completed a checkout, your order status will appear in your orders "
 "once payment is confirmed."
 msgstr ""
-"Si vous avez finalisé votre commande, son statut apparaîtra dans vos "
-"commandes une fois le paiement confirmé."
+"Si vous avez finalisé le paiement, le statut de votre commande apparaîtra "
+"dans vos commandes une fois le paiement confirmé."
 
 #: .\checkout\templates\checkout\payment_success.html:37
 msgid "Payment result actions"
@@ -378,7 +377,7 @@ msgstr "Voir les commandes"
 
 #: .\checkout\templates\checkout\payment_success.html:41
 msgid "Return to the homepage"
-msgstr "Retourner à la page d'accueil"
+msgstr "Retourner à l'accueil"
 
 #: .\checkout\views.py:48
 msgid "Invalid product selection."
@@ -396,7 +395,7 @@ msgstr ""
 #: .\checkout\views.py:81
 #, python-format
 msgid "Only %(stock)s item(s) currently available."
-msgstr "Seulement %(stock)s article(s) disponible(s) pour le moment."
+msgstr "Seulement %(stock)s article(s) disponible(s) actuellement."
 
 #: .\checkout\views.py:88
 msgid "This item is currently out of stock."
@@ -414,7 +413,7 @@ msgstr "« %(title)s » a été ajouté à votre panier."
 #: .\checkout\views.py:175
 #, python-format
 msgid "Quantity of \"%(title)s\" increased to %(qty)s."
-msgstr "La quantité de « %(title)s » a été portée à %(qty)s."
+msgstr "Quantité de « %(title)s » augmentée à %(qty)s."
 
 #: .\checkout\views.py:183
 msgid "No additional stock is available for this item."
@@ -423,7 +422,7 @@ msgstr "Aucun stock supplémentaire n'est disponible pour cet article."
 #: .\checkout\views.py:201
 #, python-format
 msgid "Quantity of \"%(title)s\" decreased to %(qty)s."
-msgstr "La quantité de « %(title)s » a été réduite à %(qty)s."
+msgstr "Quantité de « %(title)s » réduite à %(qty)s."
 
 #: .\checkout\views.py:213 .\checkout\views.py:235
 #, python-format
@@ -484,7 +483,7 @@ msgid ""
 "homepage or browse illustrations and photography prints."
 msgstr ""
 "La page demandée est introuvable sur HEARTH Design Shop. Retournez à "
-"l'accueil ou parcourez nos illustrations et tirages photographiques."
+"l'accueil ou parcourez les illustrations et tirages photographiques."
 
 #: .\hearth_shop\templates\404.html:13
 msgid "The page you are looking for does not exist or may have moved."
@@ -528,7 +527,7 @@ msgid ""
 "Discover illustrations and creative collections celebrating kindness, "
 "acceptance, imagination, and feeling at home in the world."
 msgstr ""
-"Découvrez des illustrations et des collections créatives qui célèbrent la "
+"Découvrez des illustrations et des collections créatives célébrant la "
 "bienveillance, l'acceptation, l'imagination et le fait de se sentir chez soi "
 "dans le monde."
 
@@ -554,7 +553,7 @@ msgstr "Ajouter au panier"
 
 #: .\hearth_shop\templates\base.html:125
 msgid "Gallery controls"
-msgstr "Commandes de la galerie"
+msgstr "Contrôles de la galerie"
 
 #: .\hearth_shop\templates\base.html:126
 msgid "Previous image"
@@ -574,11 +573,11 @@ msgstr "Pied de page du site"
 
 #: .\hearth_shop\templates\base.html:144 .\hearth_shop\templates\base.html:158
 msgid "Newsletter"
-msgstr "Infolettre"
+msgstr "Lettre d'information"
 
 #: .\hearth_shop\templates\base.html:154
 msgid "Newsletter signup form"
-msgstr "Formulaire d'inscription à l'infolettre"
+msgstr "Formulaire d'inscription à la lettre d'information"
 
 #: .\hearth_shop\templates\base.html:162
 msgid "Required information"
@@ -730,8 +729,8 @@ msgstr "J'ai lu et j'accepte la notice de confidentialité"
 #: .\shop\forms.py:61 .\shop\templates\shop\contact.html:98
 msgid "I would like to receive updates about new art, offers, and newsletters"
 msgstr ""
-"Je souhaite recevoir des actualités sur les nouvelles œuvres, offres et "
-"infolettres"
+"Je souhaite recevoir des nouvelles sur les créations, les offres et les "
+"lettres d'information"
 
 #: .\shop\forms.py:70
 msgid "Please enter your name."
@@ -753,7 +752,8 @@ msgstr "Saisissez votre mot de passe actuel"
 msgid ""
 "I understand that deleting my account is permanent and cannot be undone."
 msgstr ""
-"Je comprends que la suppression de mon compte est définitive et irréversible."
+"Je comprends que la suppression de mon compte est définitive et "
+"irréversible."
 
 #: .\shop\forms.py:161
 msgid "Incorrect password."
@@ -761,7 +761,7 @@ msgstr "Mot de passe incorrect."
 
 #: .\shop\models.py:29
 msgid "Info"
-msgstr "Info"
+msgstr "Infos"
 
 #: .\shop\models.py:31
 msgid "Blog"
@@ -837,17 +837,17 @@ msgid ""
 "Deleting your account will permanently remove your login credentials, "
 "profile, and active shopping cart."
 msgstr ""
-"La suppression de votre compte effacera définitivement vos identifiants de "
-"connexion, votre profil et votre panier actif."
+"La suppression de votre compte supprimera définitivement vos identifiants "
+"de connexion, votre profil et votre panier actif."
 
 #: .\shop\templates\registration\delete_account.html:21
 msgid ""
 "Previously placed orders are retained for record-keeping without your "
 "account link, and any reviews you wrote will remain visible as Anonymous."
 msgstr ""
-"Les commandes déjà passées sont conservées à des fins comptables sans lien "
-"avec votre compte, et les avis que vous avez publiés resteront visibles sous "
-"le nom Anonyme."
+"Les commandes passées précédemment sont conservées à des fins d'archivage "
+"sans lien avec votre compte, et les avis que vous avez rédigés resteront "
+"visibles sous le nom d'Anonyme."
 
 #: .\shop\templates\registration\delete_account.html:62
 #: .\shop\templates\registration\delete_account.html:63
@@ -882,11 +882,11 @@ msgstr "Connectez-vous à votre compte"
 
 #: .\shop\templates\registration\logged_out.html:17
 msgid "Log In"
-msgstr "Se connecter"
+msgstr "Connexion"
 
 #: .\shop\templates\registration\login.html:11
 msgid "Account login form"
-msgstr "Formulaire de connexion"
+msgstr "Formulaire de connexion au compte"
 
 #: .\shop\templates\registration\login.html:40
 msgid "Submit login form"
@@ -907,24 +907,24 @@ msgstr "Navigation du compte"
 
 #: .\shop\templates\registration\password_change_form.html:5
 msgid "Change Password"
-msgstr "Changer de mot de passe"
+msgstr "Changer le mot de passe"
 
 #: .\shop\templates\registration\password_change_form.html:9
 msgid "Change your password"
-msgstr "Modifiez votre mot de passe"
+msgstr "Modifier votre mot de passe"
 
 #: .\shop\templates\registration\password_change_form.html:11
 msgid "Change password form"
-msgstr "Formulaire de changement de mot de passe"
+msgstr "Formulaire de modification du mot de passe"
 
 #: .\shop\templates\registration\password_change_form.html:40
 #: .\shop\templates\registration\password_reset_confirm.html:45
 msgid "Submit new password"
-msgstr "Enregistrer le nouveau mot de passe"
+msgstr "Valider le nouveau mot de passe"
 
 #: .\shop\templates\registration\password_change_form.html:41
 msgid "Change password"
-msgstr "Changer le mot de passe"
+msgstr "Modifier le mot de passe"
 
 #: .\shop\templates\registration\password_reset.html:5
 #: .\shop\templates\registration\password_reset.html:9
@@ -974,20 +974,20 @@ msgstr "Aller à la page de connexion"
 #: .\shop\templates\registration\password_reset_confirm.html:5
 #: .\shop\templates\registration\password_reset_confirm.html:9
 msgid "Enter new password"
-msgstr "Saisissez un nouveau mot de passe"
+msgstr "Saisir un nouveau mot de passe"
 
 #: .\shop\templates\registration\password_reset_confirm.html:13
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used. Please request a new password reset."
 msgstr ""
-"Le lien de réinitialisation du mot de passe n'est pas valide, peut-être "
+"Le lien de réinitialisation du mot de passe n'était pas valide, peut-être "
 "parce qu'il a déjà été utilisé. Veuillez demander une nouvelle "
 "réinitialisation."
 
 #: .\shop\templates\registration\password_reset_confirm.html:16
 msgid "Set new password form"
-msgstr "Formulaire de définition d'un nouveau mot de passe"
+msgstr "Formulaire de définition du nouveau mot de passe"
 
 #: .\shop\templates\registration\password_reset_confirm.html:46
 #: .\shop\templates\registration\password_reset_email.html:5
@@ -1004,12 +1004,12 @@ msgstr "E-mail de réinitialisation envoyé"
 #: .\shop\templates\registration\password_reset_done.html:12
 msgid "Check your inbox for a link to reset your password."
 msgstr ""
-"Consultez votre boîte de réception pour trouver le lien de réinitialisation "
+"Consultez votre boîte de réception pour obtenir un lien de réinitialisation "
 "de votre mot de passe."
 
 #: .\shop\templates\registration\password_reset_done.html:15
 msgid "Password reset follow-up actions"
-msgstr "Actions suivantes après réinitialisation du mot de passe"
+msgstr "Actions suivant la réinitialisation du mot de passe"
 
 #: .\shop\templates\registration\password_reset_done.html:16
 msgid "Return to login page"
@@ -1074,8 +1074,8 @@ msgid ""
 "Get in touch with HEARTH Shop for custom print sizes, order inquiries, or "
 "general questions."
 msgstr ""
-"Contactez HEARTH Shop pour des formats de tirages personnalisés, des "
-"questions sur vos commandes ou toute demande générale."
+"Contactez HEARTH Shop pour des formats de tirage personnalisés, des "
+"questions sur une commande ou toute demande générale."
 
 #: .\shop\templates\shop\contact.html:22
 msgid "Contact us form"
@@ -1113,9 +1113,9 @@ msgstr ""
 "hachée et les informations du navigateur) peuvent également être traitées "
 "afin d'assurer la sécurité et de prévenir les abus. Vos données ne seront "
 "pas utilisées à des fins marketing sans votre consentement explicite. Les "
-"messages sont stockés de manière sécurisée et supprimés lorsqu'ils ne sont "
-"plus nécessaires. Vous disposez à tout moment d'un droit d'accès, de "
-"rectification ou de suppression de vos données."
+"soumissions sont stockées de manière sécurisée et supprimées lorsqu'elles ne "
+"sont plus nécessaires. Vous avez le droit de demander l'accès, la "
+"rectification ou la suppression de vos données à tout moment."
 
 #: .\shop\templates\shop\contact.html:104
 #: .\shop\templates\shop\contact.html:105
@@ -1124,16 +1124,16 @@ msgstr "Envoyer le message"
 
 #: .\shop\templates\shop\homepage.html:4 .\shop\templates\shop\homepage.html:12
 msgid "Welcome to HEARTH Shop"
-msgstr "Bienvenue sur HEARTH Shop"
+msgstr "Bienvenue chez HEARTH Shop"
 
 #: .\shop\templates\shop\homepage.html:7
 msgid ""
 "Explore nature, family, and kid-friendly illustrations and photographs at "
 "HEARTH Shop—art made to bring calm and warmth into everyday spaces."
 msgstr ""
-"Découvrez des illustrations et des photographies inspirées par la nature, la "
-"famille et l'enfance chez HEARTH Shop — de l'art conçu pour apporter calme "
-"et chaleur au quotidien."
+"Découvrez des illustrations et des photographies adaptées aux familles, aux "
+"enfants et inspirées par la nature chez HEARTH Shop — de l'art conçu pour "
+"apporter calme et chaleur au quotidien."
 
 #: .\shop\templates\shop\homepage.html:14
 msgid ""
@@ -1141,17 +1141,17 @@ msgid ""
 "photographs made to bring calm and warmth into everyday spaces. Feel free to "
 "browse through the collections at your own pace."
 msgstr ""
-"Une sélection d'illustrations et de photographies adaptées à la famille et "
-"aux enfants, inspirées par la nature, pour apporter calme et chaleur dans "
-"les espaces du quotidien. Parcourez les collections librement à votre rythme."
+"Une sélection d'illustrations et de photographies inspirées de la nature, "
+"familiales et adaptées aux enfants, conçues pour apporter calme et chaleur "
+"au quotidien. Parcourez les collections à votre rythme."
 
 #: .\shop\templates\shop\homepage.html:24
 msgid "Discover Our Art — read the story behind HEARTH"
-msgstr "Découvrir notre art — lire l'histoire derrière HEARTH"
+msgstr "Découvrir notre univers — lire l'histoire de HEARTH"
 
 #: .\shop\templates\shop\homepage.html:25
 msgid "Discover Our Art"
-msgstr "Découvrir notre art"
+msgstr "Découvrir notre univers"
 
 #: .\shop\templates\shop\homepage.html:36
 msgid "A place for art between the earth and the heart."
@@ -1162,9 +1162,9 @@ msgid ""
 "While a hearth already carries its own quiet meaning, HEARTH is also a "
 "gentle wordplay on two values behind our work: heart and earth."
 msgstr ""
-"Si « hearth » (le foyer) porte déjà son propre sens paisible, HEARTH est "
-"aussi un doux jeu de mots autour de deux valeurs essentielles à notre "
-"travail : le cœur (heart) et la terre (earth)."
+"Si le mot « hearth » porte déjà sa propre signification paisible, HEARTH est "
+"aussi un doux jeu de mots autour de deux valeurs qui animent notre travail : "
+"le cœur (heart) et la terre (earth)."
 
 #: .\shop\templates\shop\homepage.html:43
 msgid ""
@@ -1172,7 +1172,7 @@ msgid ""
 "significant—should look attentively at my pictures and there seek to "
 "recognize what I am and what I want.”"
 msgstr ""
-"« Quiconque veut savoir quelque chose de moi — en tant qu'artiste, ce qui "
+"« Celui qui veut savoir quelque chose de moi — en tant qu'artiste, ce qui "
 "seul importe — doit regarder attentivement mes tableaux et chercher à y "
 "reconnaître ce que je suis et ce que je veux. »"
 
@@ -1185,7 +1185,7 @@ msgid ""
 "Browse A4 laser-engraved original illustrations hand-coloured with acrylics "
 "at HEARTH Shop."
 msgstr ""
-"Découvrez des illustrations originales gravées au laser au format A4 et "
+"Parcourez des illustrations originales gravées au laser au format A4 et "
 "mises en couleur à la main à l'acrylique chez HEARTH Shop."
 
 #: .\shop\templates\shop\illustration_gallery.html:20
@@ -1199,10 +1199,9 @@ msgid ""
 "format. If you would like other sizes or formats, please reach out through "
 "the contact form in the navigation bar."
 msgstr ""
-"Créations graphiques originales gravées au laser et coloriées à la main à la "
-"peinture acrylique au format A4. Si vous souhaitez d'autres dimensions ou "
-"formats, n'hésitez pas à nous écrire via le formulaire de contact dans la "
-"barre de navigation."
+"Graphismes originaux gravés au laser et mis en couleur à la main à "
+"l'acrylique au format A4. Si vous souhaitez d'autres tailles ou formats, "
+"contactez-nous via le formulaire de contact dans la barre de navigation."
 
 #: .\shop\templates\shop\illustration_gallery.html:40
 msgid "Illustration gallery"
@@ -1218,7 +1217,7 @@ msgstr "Note moyenne"
 #: .\shop\templates\shop\photography_gallery.html:96
 #: .\shop\templates\shop\themed_gallery.html:102
 msgid "out of 5 from"
-msgstr "sur 5 à partir de"
+msgstr "sur 5 d'après"
 
 #: .\shop\templates\shop\illustration_gallery.html:98
 #: .\shop\templates\shop\photography_gallery.html:97
@@ -1236,8 +1235,7 @@ msgstr "Cliquez pour voir ou laisser un avis"
 #: .\shop\templates\shop\photography_gallery.html:106
 #: .\shop\templates\shop\themed_gallery.html:112
 msgid "No reviews yet. Click to be the first reviewer."
-msgstr ""
-"Aucun avis pour le moment. Cliquez pour être le premier à donner votre avis."
+msgstr "Aucun avis pour le moment. Cliquez pour être le premier à donner votre avis."
 
 #: .\shop\templates\shop\illustration_gallery.html:118
 #: .\shop\templates\shop\photography_gallery.html:117
@@ -1255,7 +1253,7 @@ msgid ""
 "Browse A4 metal photography prints at HEARTH Shop. Contact us for custom "
 "sizes or formats."
 msgstr ""
-"Découvrez des tirages photographiques sur métal au format A4 chez HEARTH "
+"Parcourez des tirages photographiques sur métal au format A4 chez HEARTH "
 "Shop. Contactez-nous pour des tailles ou formats personnalisés."
 
 #: .\shop\templates\shop\photography_gallery.html:26
@@ -1263,9 +1261,9 @@ msgid ""
 "Printed on metal in A4 format. If you would like other sizes or formats, "
 "please reach out through the contact form in the navigation bar."
 msgstr ""
-"Imprimé sur métal au format A4. Si vous souhaitez d'autres dimensions ou "
-"formats, n'hésitez pas à nous contacter via le formulaire de contact dans la "
-"barre de navigation."
+"Imprimés sur métal au format A4. Si vous souhaitez d'autres tailles ou "
+"formats, contactez-nous via le formulaire de contact dans la barre de "
+"navigation."
 
 #: .\shop\templates\shop\photography_gallery.html:39
 msgid "Photography gallery"
@@ -1276,9 +1274,9 @@ msgid ""
 "Read the HEARTH Shop Privacy Policy on personal data collection, payment "
 "processing, storage, and your GDPR rights."
 msgstr ""
-"Lisez la politique de confidentialité de HEARTH Shop concernant la collecte "
+"Lisez la Politique de confidentialité de HEARTH Shop concernant la collecte "
 "des données personnelles, le traitement des paiements, la conservation et "
-"vos droits selon le RGPD."
+"vos droits au titre du RGPD."
 
 #: .\shop\templates\shop\privacy_policy.html:17
 msgid ""
@@ -1287,14 +1285,14 @@ msgid ""
 "Protection Regulation (GDPR) and applicable German and European data "
 "protection laws."
 msgstr ""
-"Nous prenons la protection de vos données personnelles très au sérieux. Ce "
-"site traite les informations personnelles conformément au Règlement général "
-"sur la protection des données (RGPD) et aux lois allemandes et européennes "
+"Nous prenons la protection de vos données personnelles au sérieux. Ce site "
+"traite les informations personnelles conformément au Règlement général sur la "
+"protection des données (RGPD) et aux lois allemandes et européennes "
 "applicables en matière de protection des données."
 
 #: .\shop\templates\shop\privacy_policy.html:21
 msgid "Data We Collect"
-msgstr "Données que nous collectons"
+msgstr "Données collectées"
 
 #: .\shop\templates\shop\privacy_policy.html:23
 msgid ""
@@ -1302,9 +1300,9 @@ msgid ""
 "may collect your name, email address, billing and shipping information, and "
 "details necessary to process your request."
 msgstr ""
-"Lorsque vous passez une commande, nous contactez via un formulaire ou créez "
-"un compte, nous pouvons collecter votre nom, votre adresse e-mail, vos "
-"informations de facturation et de livraison, ainsi que les détails "
+"Lorsque vous passez commande, nous contactez via un formulaire ou créez un "
+"compte, nous pouvons collecter votre nom, votre adresse e-mail, vos "
+"informations de facturation et de livraison ainsi que les détails "
 "nécessaires au traitement de votre demande."
 
 #: .\shop\templates\shop\privacy_policy.html:28
@@ -1317,9 +1315,9 @@ msgid ""
 "fulfilling orders, responding to inquiries, maintaining security, and "
 "complying with legal obligations."
 msgstr ""
-"Les données personnelles sont traitées uniquement afin de fournir nos "
-"services, honorer les commandes, répondre aux demandes, assurer la sécurité "
-"et respecter nos obligations légales."
+"Les données personnelles sont traitées uniquement dans le but de fournir "
+"nos services, d'honorer les commandes, de répondre aux demandes, d'assurer "
+"la sécurité et de respecter nos obligations légales."
 
 #: .\shop\templates\shop\privacy_policy.html:35
 msgid "Payments"
@@ -1343,9 +1341,9 @@ msgid ""
 "Personal data is stored only for as long as necessary to fulfil contractual, "
 "legal, or operational requirements and is deleted when no longer needed."
 msgstr ""
-"Les données personnelles ne sont conservées qu'aussi longtemps que "
-"nécessaire pour répondre aux exigences contractuelles, légales ou "
-"opérationnelles, puis sont supprimées lorsqu'elles ne sont plus utiles."
+"Les données personnelles ne sont conservées que pendant la durée nécessaire "
+"pour satisfaire aux exigences contractuelles, légales ou opérationnelles et "
+"sont supprimées dès qu'elles ne sont plus utiles."
 
 #: .\shop\templates\shop\privacy_policy.html:49
 msgid "Your Rights"
@@ -1357,10 +1355,10 @@ msgid ""
 "transfer your personal data, as well as the right to object to certain "
 "processing activities."
 msgstr ""
-"En vertu du RGPD, vous disposez du droit d'accéder à vos données "
-"personnelles, de les rectifier, d'en limiter le traitement, de les supprimer "
-"ou de les transférer, ainsi que du droit de vous opposer à certains "
-"traitements."
+"En vertu du RGPD, vous avez le droit d'accéder à vos données personnelles, "
+"de les rectifier, d'en limiter le traitement, de les supprimer ou de les "
+"transférer, ainsi que le droit de vous opposer à certaines activités de "
+"traitement."
 
 #: .\shop\templates\shop\privacy_policy.html:56
 msgid "Contact"
@@ -1380,7 +1378,7 @@ msgstr "Dernière mise à jour :"
 
 #: .\shop\templates\shop\review_form.html:15
 msgid "Write a review form"
-msgstr "Formulaire pour rédiger un avis"
+msgstr "Formulaire de rédaction d'avis"
 
 #: .\shop\templates\shop\review_form.html:32
 msgid "Rating:"
@@ -1400,7 +1398,7 @@ msgid ""
 "Review the HEARTH Shop Terms of Service covering order availability, user "
 "accounts, and contact information."
 msgstr ""
-"Consultez les conditions d'utilisation de HEARTH Shop concernant la "
+"Consultez les Conditions d'utilisation de HEARTH Shop couvrant la "
 "disponibilité des commandes, les comptes utilisateurs et les coordonnées."
 
 #: .\shop\templates\shop\terms.html:17
@@ -1417,7 +1415,7 @@ msgid ""
 "terms and provision of this agreement."
 msgstr ""
 "En accédant à HEARTH Shop et en l'utilisant, vous acceptez d'être lié par "
-"les termes et dispositions de cet accord."
+"les termes et dispositions du présent accord."
 
 #: .\shop\templates\shop\terms.html:28
 msgid "Products and Orders"
@@ -1428,9 +1426,9 @@ msgid ""
 "All orders are subject to availability and confirmation of the order price. "
 "We reserve the right to refuse any order placed with us."
 msgstr ""
-"Toutes les commandes sont soumises à disponibilité et à confirmation du prix "
-"de commande. Nous nous réservons le droit de refuser toute commande passée "
-"auprès de nous."
+"Toutes les commandes sont soumises à disponibilité et à confirmation du "
+"prix. Nous nous réservons le droit de refuser toute commande passée auprès "
+"de nous."
 
 #: .\shop\templates\shop\terms.html:35
 msgid "User Accounts"
@@ -1443,8 +1441,8 @@ msgid ""
 "activities that occur under the account."
 msgstr ""
 "Si vous créez un compte sur le site, vous êtes responsable du maintien de la "
-"sécurité de votre compte et pleinement responsable de toutes les activités "
-"effectuées sous ce compte."
+"sécurité de votre compte et entièrement responsable de toutes les activités "
+"qui s'y déroulent."
 
 #: .\shop\templates\shop\terms.html:42
 msgid "Contact Information"
@@ -1455,8 +1453,8 @@ msgid ""
 "If you have any questions about these Terms, please contact us via our "
 "contact page."
 msgstr ""
-"Si vous avez des questions concernant ces conditions, veuillez nous "
-"contacter via notre page de contact."
+"Si vous avez des questions concernant ces Conditions, veuillez nous contacter "
+"via notre page de contact."
 
 #: .\shop\templates\shop\thank_you.html:12
 msgid "Thank You for Reaching Out!"
@@ -1467,8 +1465,8 @@ msgid ""
 "We have received your message and will get back to you as soon as possible. "
 "Usually, this takes within 24 to 48 hours."
 msgstr ""
-"Nous avons bien reçu votre message et vous répondrons dès que possible. Cela "
-"prend généralement entre 24 et 48 heures."
+"Nous avons bien reçu votre message et nous vous répondrons dès que "
+"possible. Cela prend généralement entre 24 et 48 heures."
 
 #: .\shop\templates\shop\thank_you.html:20
 msgid "Contact confirmation actions"
@@ -1483,12 +1481,12 @@ msgstr "Retourner à l'accueil"
 #: .\shop\templates\shop\themed_gallery.html:6
 #, python-format
 msgid "%(theme_name)s Gallery"
-msgstr "Galerie : %(theme_name)s"
+msgstr "Galerie %(theme_name)s"
 
 #: .\shop\templates\shop\themed_gallery.html:8
 #, python-format
 msgid "%(name)s Gallery"
-msgstr "Galerie : %(name)s"
+msgstr "Galerie %(name)s"
 
 #: .\shop\templates\shop\themed_gallery.html:10
 #: .\shop\templates\shop\themed_gallery.html:26
@@ -1541,15 +1539,15 @@ msgstr "Actions de téléversement"
 
 #: .\shop\views.py:271
 msgid "You can only review artwork you have purchased."
-msgstr "Vous ne pouvez évaluer que les œuvres que vous avez achetées."
+msgstr "Vous ne pouvez laisser un avis que sur une œuvre que vous avez achetée."
 
 #: .\shop\views.py:286
 msgid "You have already reviewed this artwork."
-msgstr "Vous avez déjà évalué cette œuvre."
+msgstr "Vous avez déjà laissé un avis sur cette œuvre."
 
 #: .\shop\views.py:298 .\shop\views.py:413
 msgid "Spam detection triggered."
-msgstr "La détection de spam a été déclenchée."
+msgstr "Détection de spam déclenchée."
 
 #: .\shop\views.py:316
 msgid "Thank you for your review."
@@ -1557,13 +1555,11 @@ msgstr "Merci pour votre avis."
 
 #: .\shop\views.py:327 .\shop\views.py:447
 msgid "Please select a rating."
-msgstr ""
+msgstr "Veuillez sélectionner une note."
 
 #: .\shop\views.py:332 .\shop\views.py:452
-#, fuzzy
-#| msgid "Write a review form"
 msgid "Please write a review comment."
-msgstr "Formulaire pour rédiger un avis"
+msgstr "Veuillez rédiger un commentaire pour votre avis."
 
 #: .\shop\views.py:343 .\shop\views.py:463
 msgid "Please correct the errors below."
@@ -1571,16 +1567,16 @@ msgstr "Veuillez corriger les erreurs ci-dessous."
 
 #: .\shop\views.py:433
 msgid "Your review has been updated."
-msgstr "Votre avis a été mis à jour."
+msgstr "Votre avis a bien été mis à jour."
 
 #: .\shop\views.py:498
 msgid "Your review has been deleted."
-msgstr "Votre avis a été supprimé."
+msgstr "Votre avis a bien été supprimé."
 
 #: .\shop\views.py:637
 #, python-format
 msgid "New Contact Form Submission from %(name)s"
-msgstr "Nouveau message du formulaire de contact de %(name)s"
+msgstr "Nouveau message de contact de %(name)s"
 
 #: .\shop\views.py:640
 #, python-format

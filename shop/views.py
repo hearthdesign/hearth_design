@@ -23,6 +23,7 @@ from django.views.decorators.http import require_http_methods
 from django.views.generic import TemplateView
 
 from checkout.models import Cart, OrderItem
+from shop.models import Print, Review
 
 from .forms import (
     AccountDeleteForm,
@@ -31,8 +32,6 @@ from .forms import (
     PrintForm,
     ReviewForm,
 )
-
-from shop.models import Print, Review
 
 # Import all models
 from .models import ContactSubmission, Print, Theme
@@ -53,6 +52,7 @@ def _get_client_ip(request):
 # ==========================================
 #               HOMEPAGE
 # ==========================================
+
 
 def homepage(request):
     # Get filters from query string
@@ -97,6 +97,7 @@ def homepage(request):
 #               UPLOAD PRINT
 # ==========================================
 
+
 @staff_member_required
 def upload_print(request):
     if request.method == "POST":
@@ -127,6 +128,7 @@ def upload_print(request):
 #          ILLUSTRATION GALLERY
 # ==========================================
 
+
 def illustration_gallery(request):
     prints = Print.objects.filter(
         type="illustration",
@@ -154,6 +156,7 @@ def illustration_gallery(request):
 # ==========================================
 #         PHOTOGRAPHY GALLERY
 # ==========================================
+
 
 def photography_gallery(request):
     prints = Print.objects.filter(
@@ -183,6 +186,7 @@ def photography_gallery(request):
 #          THEME FILTER
 # ==========================================
 # with optional print type
+
 
 def theme_filter(request):
     slug = request.GET.get("theme")
@@ -244,9 +248,10 @@ def theme_filter(request):
 # ==========================================
 # ADD REVIEWS
 
+
 @login_required  # Ensures only logged-in users can leave reviews
 def add_review(request, print_id):
-    """ 
+    """
     Allow authenticated customers to submit a review only if:
     - the artwork has been purchased
     - the order has been paid
@@ -256,7 +261,7 @@ def add_review(request, print_id):
         Print,
         id=print_id,
         is_active=True,
-        )
+    )
     # Prevent reviews from users who never purchased the artwork
     has_purchased = OrderItem.objects.filter(
         order__user=request.user,
@@ -267,9 +272,7 @@ def add_review(request, print_id):
     if not has_purchased:
         messages.error(
             request,
-            _(
-                "You can only review artwork you have purchased."
-            ),
+            _("You can only review artwork you have purchased."),
         )
         return redirect(request.META.get("HTTP_REFERER", "/"))
 
@@ -282,23 +285,17 @@ def add_review(request, print_id):
     if existing_review:
         messages.warning(
             request,
-            _(
-                "You have already reviewed this artwork."
-            ),
+            _("You have already reviewed this artwork."),
         )
         return redirect(request.META.get("HTTP_REFERER", "/"))
-    
+
     if request.method == "POST":
         form = ReviewForm(request.POST)
 
         # Honeypot spam protection
         if request.POST.get("website"):
-            messages.error(
-                request,
-                _("Spam detection triggered.")
-            )
+            messages.error(request, _("Spam detection triggered."))
             return redirect(request.META.get("HTTP_REFERER", "/"))
-
 
         if form.is_valid():
             # Create the review object but don't save to DB yet
@@ -311,45 +308,27 @@ def add_review(request, print_id):
             # Now save it permanently to the database
             review.save()
 
-            messages.success(
-                request,
-                _("Thank you for your review.")
-            )
+            messages.success(request, _("Thank you for your review."))
             # Redirect back to the page from which the review was submitted
-            return redirect(
-                request.META.get("HTTP_REFERER", "/")
-            )
+            return redirect(request.META.get("HTTP_REFERER", "/"))
 
         errors = []
 
         if "rating" in form.errors:
-            errors.append(
-                _("Please select a rating.")
-            )
+            errors.append(_("Please select a rating."))
 
         if "comment" in form.errors:
-            errors.append(
-                _("Please write a review comment.")
-            )
+            errors.append(_("Please write a review comment."))
 
         if errors:
-            messages.error(
-                request,
-                " ".join(errors)
-            )
+            messages.error(request, " ".join(errors))
         else:
-            messages.error(
-                request,
-                _("Please correct the errors below.")
-            )
+            messages.error(request, _("Please correct the errors below."))
 
-        return redirect(
-            request.META.get("HTTP_REFERER", "/")
-        )
+        return redirect(request.META.get("HTTP_REFERER", "/"))
 
-    return redirect(
-        request.META.get("HTTP_REFERER", "/")
-    )
+    return redirect(request.META.get("HTTP_REFERER", "/"))
+
 
 # GET REVIEWS
 def get_reviews(request, print_id):
@@ -359,43 +338,36 @@ def get_reviews(request, print_id):
         id=print_id,
     )
 
-    reviews = print_item.reviews.select_related(
-        "user"
-    )
+    reviews = print_item.reviews.select_related("user")
 
     data = []
 
     for review in reviews:
-
         can_edit = (
-            request.user.is_authenticated
-            and review.user == request.user
+            request.user.is_authenticated and review.user == request.user
         )
 
-        data.append({
-            "id": review.id,
-            "rating": review.rating,
-            "comment": review.comment,
-            "author": (
-                review.user.username
-                if review.user
-                else _("Anonymous")
-            ),
-            "can_edit": can_edit,
-            "is_owner": can_edit,
-        })
+        data.append(
+            {
+                "id": review.id,
+                "rating": review.rating,
+                "comment": review.comment,
+                "author": (
+                    review.user.username if review.user else _("Anonymous")
+                ),
+                "can_edit": can_edit,
+                "is_owner": can_edit,
+            }
+        )
 
-    return JsonResponse(
-        {"reviews": data}
-    )
+    return JsonResponse({"reviews": data})
+
 
 # EDIT REVIEWS
 
+
 @login_required
-def edit_review(
-    request, 
-    review_id
-):
+def edit_review(request, review_id):
     """
     Allow users to edit only their own reviews.
     """
@@ -408,76 +380,39 @@ def edit_review(
     if request.method == "POST":
         # Honeypot protection
         if request.POST.get("website"):
-            messages.error(
-                request,
-                _("Spam detection triggered.")
-            )
+            messages.error(request, _("Spam detection triggered."))
 
-            return redirect(
-                request.META.get(
-                    "HTTP_REFERER",
-                    "/"
-                )
-            )
+            return redirect(request.META.get("HTTP_REFERER", "/"))
 
-        form = ReviewForm(
-            request.POST, 
-            instance=review
-            )
+        form = ReviewForm(request.POST, instance=review)
 
         if form.is_valid():
             form.save()
 
-            messages.success(
-                request,
-                _("Your review has been updated.")
-            )
+            messages.success(request, _("Your review has been updated."))
 
-            return redirect(
-                request.META.get(
-                    "HTTP_REFERER",
-                    "/"
-                )
-            )
+            return redirect(request.META.get("HTTP_REFERER", "/"))
 
         errors = []
 
         if "rating" in form.errors:
-            errors.append(
-                _("Please select a rating.")
-            )
-        
+            errors.append(_("Please select a rating."))
+
         if "comment" in form.errors:
-            errors.append(
-                _("Please write a review comment.")
-            )
-        
+            errors.append(_("Please write a review comment."))
+
         if errors:
-            messages.error(
-                request,
-                " ".join(errors)
-            )
+            messages.error(request, " ".join(errors))
         else:
-            messages.error(
-                request,
-                _("Please correct the errors below.")
-            )
+            messages.error(request, _("Please correct the errors below."))
 
-        return redirect(
-            request.META.get(
-                "HTTP_REFERER",
-                "/"
-            )
-        )
+        return redirect(request.META.get("HTTP_REFERER", "/"))
 
-    return redirect(
-        request.META.get(
-            "HTTP_REFERER",
-            "/"
-        )
-    )
+    return redirect(request.META.get("HTTP_REFERER", "/"))
+
 
 # DELETE REVIEWS
+
 
 @login_required
 def delete_review(request, review_id):
@@ -493,28 +428,17 @@ def delete_review(request, review_id):
     if request.method == "POST":
         review.delete()
 
-        messages.success(
-            request,
-            _("Your review has been deleted.")
-        )
+        messages.success(request, _("Your review has been deleted."))
 
-        return redirect(
-            request.META.get(
-                "HTTP_REFERER",
-                "/"
-            )
-        )
+        return redirect(request.META.get("HTTP_REFERER", "/"))
 
-    return redirect(
-        request.META.get(
-            "HTTP_REFERER",
-            "/"
-        )
-    )
+    return redirect(request.META.get("HTTP_REFERER", "/"))
+
 
 # ==========================================
 #              SET LANGUAGE
 # ==========================================
+
 
 def custom_set_language(request):
     """
@@ -601,12 +525,14 @@ def custom_set_language(request):
 #             CONTACT FORM
 # ==========================================
 
+
 def _get_contact_recipient():
     return getattr(
         settings,
         "CONTACT_RECIPIENT_EMAIL",
         getattr(settings, "DEFAULT_FROM_EMAIL", "noreply@hearth.design"),
     )
+
 
 def contact_view(request):
     if request.method == "POST":
@@ -636,9 +562,7 @@ def contact_view(request):
             send_mail(
                 subject=_("New Contact Form Submission from %(name)s")
                 % {"name": form.cleaned_data["name"]},
-                message=_(
-                    "From: %(name)s <%(email)s>\n\n%(message)s"
-                )
+                message=_("From: %(name)s <%(email)s>\n\n%(message)s")
                 % {
                     "name": form.cleaned_data["name"],
                     "email": form.cleaned_data["email"],
@@ -649,9 +573,7 @@ def contact_view(request):
                 fail_silently=False,
             )
 
-            confirmation_subject = _(
-                "Thank you for contacting Hearth Design"
-            )
+            confirmation_subject = _("Thank you for contacting Hearth Design")
             confirmation_body = _(
                 "Hi %(name)s,\n\n"
                 "Thank you for reaching out to us. "
@@ -685,6 +607,7 @@ def contact_view(request):
 #          CONTACT RESPONSE
 # ==========================================
 
+
 def thank_you(request):
     return render(request, "shop/thank_you.html")
 
@@ -692,6 +615,7 @@ def thank_you(request):
 # ==========================================
 #              SIGNUP
 # ==========================================
+
 
 def signup(request):
     if request.user.is_authenticated:
@@ -716,6 +640,7 @@ def signup(request):
 # ==========================================
 #              DELETE ACCOUNT
 # ==========================================
+
 
 @login_required
 @require_http_methods(["GET", "POST"])
@@ -783,6 +708,7 @@ def delete_account(request):
 # ==========================================
 #          FOOTER LINKS
 # ==========================================
+
 
 # Terms of Service
 def terms_of_service(request):

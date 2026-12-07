@@ -32,6 +32,7 @@ logger = logging.getLogger(__name__)
 #               CART MANAGEMENT
 # ==========================================
 
+
 # ==========================================
 #               ADD TO CART
 # ==========================================
@@ -314,13 +315,14 @@ def order_history(request):
         .prefetch_related("items__print")
         .order_by("-created_at", "-id")
     )
-    return render(request,
-                  "checkout/order_history.html",
-                  {
-                      "orders": orders,
-                  "review_form": ReviewForm(), 
-                  }
-                  )
+    return render(
+        request,
+        "checkout/order_history.html",
+        {
+            "orders": orders,
+            "review_form": ReviewForm(),
+        },
+    )
 
 
 # ==========================================

@@ -141,7 +141,7 @@ WSGI_APPLICATION = "hearth_shop.wsgi.application"
 # -------------------------
 if DEBUG:
     ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
-else:        
+else:
     ALLOWED_HOSTS = [
         host.strip()
         for host in config(
