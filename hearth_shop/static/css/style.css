@@ -370,10 +370,10 @@ form {
   border-radius: 0.35rem;
 }
 
+form textarea,
 form input[type="text"], 
 form input[type="password"], 
-form input[type="email"],
-form input[type="form textarea"]{
+form input[type="email"] {
   border: 1px solid rgb(5, 73, 90);
   border-radius: 0.35rem;
   outline: none;
@@ -683,6 +683,40 @@ img {
     z-index: 2000;
 }
 
+.review-modal-content h2,
+.review-modal-content h3,
+.review-modal-content p {
+    margin-left: 0;
+}
+
+.review-modal-subtitle {
+    margin: 0 0 1.5rem;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.review-form textarea {
+    width: 100%;
+    min-height: 7rem;
+
+    padding: 0.75rem;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+
+    resize: vertical;
+}
+
+.review-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
 .review-modal[hidden] {
     display: none;
 }
@@ -690,14 +724,15 @@ img {
 .review-modal-content {
     position: relative;
 
-    width: min(90vw, 550px);
+    width: min(92vw, 650px);
 
     max-height: 90vh;
     overflow-y: auto;
 
-    padding: 2rem;
+    padding: 2rem 2rem 1.5rem;
 
     border-radius: 12px;
+    background: #fff;
 
     background: var(--card-bg, #fff);
 
@@ -719,8 +754,14 @@ img {
     cursor: pointer;
 }
 
-.review-modal-subtitle {
-    margin-bottom: 1.5rem;
+.review-card {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+
+    border: 1px solid #dbe4ea;
+    border-radius: 8px;
+
+    background-color: #fafafa;
 }
 
 .review-trigger {
@@ -775,7 +816,6 @@ img {
   color: #f59e0b;
 }
 
-
 .review-action-btn {
   display: inline-flex;
   align-items: center;
@@ -804,6 +844,12 @@ img {
     box-shadow 0.2s ease;
 }
 
+.review-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
 .review-action-btn:hover {
   background-color: rgb(5, 73, 88);
   color: white;
@@ -827,6 +873,8 @@ img {
     flex-direction: row;
     justify-content: center;
     gap: 0.25rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .star-rating label {
