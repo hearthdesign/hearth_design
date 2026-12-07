@@ -76,7 +76,8 @@ class ContactForm(forms.Form):
             raise forms.ValidationError(_("Spam detected."))
         return website
 
-
+print("REVIEW FIELDS:")
+print([field.name for field in Review._meta.fields])
 class ReviewForm(forms.ModelForm):
     # Honeypot field: real users won't see or fill this out
     website = forms.CharField(
@@ -90,7 +91,7 @@ class ReviewForm(forms.ModelForm):
         model = Review
         fields = ["rating", "comment"]
         widgets = {
-            "rating": forms.Select(attrs={"class": "form-control"}),
+            "rating": forms.RadioSelect(),
             "comment": forms.Textarea(
                 attrs={
                     "rows": 4,

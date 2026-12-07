@@ -7,6 +7,8 @@
 <form
     id="review-form"
     data-url-template="{% url 'add_review' 999999 %}"
+    data-edit-url-template="{% url 'edit_review' 999999 %}"
+    data-delete-url-template="{% url 'delete_review' 999999 %}"
     method="POST"
     class="review-form"
     novalidate
@@ -28,7 +30,19 @@
         <label 
             for="{{ review_form.rating.id_for_label }}">
             {% trans "Rating:" %}</label>
-            {{ review_form.rating }}
+            <div class="star-rating">
+                {% for choice in review_form.rating %}
+                    {% if choice.data.value %}
+                        <span class="star-option">
+                            {{ choice.tag }}
+                            <label class="star-label" 
+                                for="{{ choice.id_for_label }}">
+                                    ★
+                            </label>
+                        </span>
+                    {% endif %}
+                {% endfor %}
+            </div>
             {% if review_form.rating.errors %}
                 <div 
                     class="field-error" 

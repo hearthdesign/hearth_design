@@ -139,11 +139,11 @@ document.querySelectorAll(".gallery-info-trigger").forEach((btn) => {
   });
 });
 
-  // =============================================
+// ================================================
 // Attach click listeners to all gallery items
 // Open modal using data attributes when available
 // Fall back to visible card text if necessary
-// =============================================
+// ================================================
 
 galleryLinks.forEach((link, index) => {
 
@@ -404,6 +404,108 @@ const reviewTriggers =
 
 let lastFocusedElement = null;
 
+let editingReviewId = null;
+
+function updateStarDisplay(
+    selectedValue
+) {
+
+    const stars =
+        reviewForm.querySelectorAll(
+            ".star-label"
+        );
+
+    stars.forEach(
+        (star, index) => {
+
+            if (
+                index < selectedValue
+            ) {
+                star.classList.add(
+                    "selected"
+                );
+            }
+
+            else {
+
+                star.classList.remove(
+                    "selected"
+                );
+            }
+        }
+    );
+
+}
+
+reviewForm
+    ?.querySelectorAll(
+        '[name="rating"]'
+    )
+    .forEach(
+        radio => {
+
+            radio.addEventListener(
+                "change",
+                () => {
+
+                    updateStarDisplay(
+                        Number(radio.value)
+                    );
+
+                }
+            );
+
+        }
+    );
+
+function enterEditMode(
+    reviewId,
+    rating,
+    comment
+    ) {
+
+    editingReviewId = reviewId;
+
+    reviewForm.action =
+    reviewForm.dataset.editUrlTemplate.replace(
+        "999999",
+        reviewId
+    );
+
+    const selectedRadio =
+        reviewForm.querySelector(
+            `[name="rating"][value="${rating}"]`
+        );
+
+    if (selectedRadio) {
+        selectedRadio.checked = true;
+    
+        updateStarDisplay(
+            Number(rating)
+        );
+    }
+
+    const commentField =
+        reviewForm.querySelector(
+            '[name="comment"]'
+        );
+
+    if (commentField) {
+        commentField.value = comment;
+    }
+
+    const submitBtn =
+        reviewForm.querySelector(
+            'button[type="submit"]'
+        );
+
+    if (submitBtn) {
+        submitBtn.textContent =
+            "Update Review";
+    }
+
+}
+
 async function loadReviews(
     reviewsUrl
 ) {
@@ -416,10 +518,21 @@ async function loadReviews(
         "<p>Loading...</p>";
 
     try {
+        console.log(
+            "Loading reviews from:",
+            reviewsUrl
+        );
+
         const response =
             await fetch(
                 reviewsUrl
             );
+
+        console.log(
+            "Response status:",
+            response.status
+        );
+
 
         const data =
             await response.json();
@@ -466,7 +579,11 @@ async function loadReviews(
                 reviewList.insertAdjacentHTML(
                     "beforeend",
                     `
-                    <div class="review-card">
+                    <div
+                        class="review-card"
+                        data-rating="${review.rating}"
+                        data-comment="${review.comment}"
+                    >
                         <div>
                             ${"★".repeat(review.rating)}
                         </div>
@@ -484,10 +601,15 @@ async function loadReviews(
         );
     }
 
-    catch {
+    catch (error) {
+        console.error(
+            "Review loading error:",
+            error
+        );
+
         reviewList.innerHTML =
-            "<p>Unable to load reviews.</p>";
-    }
+          "<p>Unable to load reviews.</p>";
+    } 
 
 }
 
@@ -576,6 +698,10 @@ function openReviewModal(
             "999999",
             printId
         );
+    editingReviewId = null;
+    reviewForm.reset();
+
+    updateStarDisplay(0);
     
         loadReviews(
         reviewsUrl
@@ -596,7 +722,7 @@ function openReviewModal(
 
     const firstInput =
         reviewModal.querySelector(
-            'select, textarea, input:not([type="hidden"]), button'
+            'input[type="radio"], textarea, button'
         );
 
     if (firstInput) {
@@ -620,11 +746,16 @@ document.addEventListener(
             return;
         }
 
-        const reviewId =
-            editBtn.dataset.reviewId;
+        const reviewCard =
+            editBtn.closest(
+                ".review-card"
+            );
 
-        window.location.href =
-            `/reviews/${reviewId}/edit/`;
+        enterEditMode(
+            editBtn.dataset.reviewId,
+            reviewCard.dataset.rating,
+            reviewCard.dataset.comment
+        );
 
     }
 );
@@ -646,23 +777,55 @@ document.addEventListener(
             return;
         }
 
-        const confirmed =
-            window.confirm(
+        if (
+            !window.confirm(
                 deleteMessage
-            );
-
-        if (!confirmed) {
+            )
+        ) {
             return;
         }
 
         const reviewId =
             deleteBtn.dataset.reviewId;
 
-        window.location.href =
-            `/reviews/${reviewId}/delete/`;
+        const form =
+            document.createElement(
+                "form"
+            );
+
+        form.method = "POST";
+
+        form.action =
+            reviewForm.dataset.deleteUrlTemplate.replace(
+              "999999",
+              reviewId
+          );
+
+        const csrfInput =
+            document.createElement(
+                "input"
+            );
+
+        csrfInput.type = "hidden";
+
+        csrfInput.name =
+            "csrfmiddlewaretoken";
+
+        csrfInput.value =
+            csrfToken;
+
+        form.appendChild(
+            csrfInput
+        );
+
+        document.body.appendChild(
+            form
+        );
+
+        form.submit();
 
     }
-)
+);
 
 /* ==========================
    CLOSE REVIEW MODAL

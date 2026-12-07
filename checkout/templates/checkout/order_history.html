@@ -17,7 +17,7 @@
       {% for order in orders %}
         <article class="order-card" role="listitem" aria-label="{% blocktrans with order_id=order.id %}Order #{{ order_id }}{% endblocktrans %}">
 
-          <!-- Order Meta Header -->
+          <!-- Order Header -->
           <div class="order-header">
             <span class="order-id"><strong>{% trans "Order #" %}{{ order.id }}</strong></span>
             <time class="order-date" datetime="{{ order.created_at|date:'c' }}">
@@ -54,7 +54,7 @@
                       data-reviews-url="{% url 'get_reviews' item.print.id %}"
                       aria-label="{% blocktrans trimmed with title=item.print.title %}Leave a review for {{ title }}{% endblocktrans %}"
                       >
-                      <span class="star-icon">★</span>{% trans "Rate" %}
+                      <span class="star-icon" aria-hidden="true">★</span>{% trans "Rate" %}
                   </button>
                 {% endif %}
               </li>

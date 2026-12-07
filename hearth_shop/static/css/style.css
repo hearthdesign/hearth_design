@@ -817,6 +817,53 @@ img {
   outline-offset: 2px;
 }
 
+
+/* ===========================
+   STARS
+=========================== */
+
+.star-rating {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.star-rating label {
+    font-size: 2rem;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.star-rating input[type="radio"] {
+    display: none;
+}
+
+.star-label {
+    font-size: 2rem;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.star-rating:hover {
+    color: #ff7a8c;
+}
+
+/* .star-label:hover {
+    color: #f59e0b;
+} */
+
+.star-label:focus-visible {
+    outline: 2px solid #05495a;
+    outline-offset: 2px;
+}
+
+.star-label.selected {
+    color: #f59e0b;
+}
+
 .field-error {
     color: #b00020;
 
@@ -1241,29 +1288,6 @@ img {
   margin-top: 2rem;
   font-size: 1.1rem;
   color: rgb(20, 90, 120);
-}
-
-/* ===========================
-   STARS
-=========================== */
-
-.star-rating {
-    display: flex;
-    flex-direction: row-reverse;
-}
-
-.star-rating input {
-    display: none;
-}
-
-.star-rating label {
-    color: #cbd5e1;
-    cursor: pointer;
-    font-size: 2rem;
-}
-
-.star-rating:hover {
-    color: #ff7a8c;
 }
 
 /* ================================

@@ -15,6 +15,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.csrf import csrf_exempt
 
 from checkout.services.webhooks import handle_stripe_webhook
+from shop.forms import ReviewForm
 from shop.models import Print
 
 from .models import Cart, CartItem, Order
@@ -30,7 +31,6 @@ logger = logging.getLogger(__name__)
 # ==========================================
 #               CART MANAGEMENT
 # ==========================================
-
 
 # ==========================================
 #               ADD TO CART
@@ -314,7 +314,13 @@ def order_history(request):
         .prefetch_related("items__print")
         .order_by("-created_at", "-id")
     )
-    return render(request, "checkout/order_history.html", {"orders": orders})
+    return render(request,
+                  "checkout/order_history.html",
+                  {
+                      "orders": orders,
+                  "review_form": ReviewForm(), 
+                  }
+                  )
 
 
 # ==========================================

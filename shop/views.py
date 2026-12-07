@@ -364,6 +364,7 @@ def get_reviews(request, print_id):
                 else _("Anonymous")
             ),
             "can_edit": can_edit,
+            "is_owner": can_edit,
         })
 
     return JsonResponse(
@@ -373,7 +374,10 @@ def get_reviews(request, print_id):
 # EDIT REVIEWS
 
 @login_required
-def edit_review(request, review_id):
+def edit_review(
+    request, 
+    review_id
+):
     """
     Allow users to edit only their own reviews.
     """
