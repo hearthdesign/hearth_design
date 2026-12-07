@@ -153,8 +153,6 @@ else:
         if host.strip()
     ]
 
-    ALLOWED_HOSTS="hearth-design-044ecd91e469.herokuapp.com"
-
     # Secure cookies for production (Heroku uses HTTPS)
     LANGUAGE_COOKIE_SECURE = not DEBUG
 
