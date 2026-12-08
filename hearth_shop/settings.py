@@ -26,7 +26,8 @@ load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# set to False in the .env file
+# DEBUG is controlled via environment variables.
+# Set DEBUG=False in production.
 DEBUG = config(
     "DEBUG",
     default=False,
@@ -80,7 +81,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "shop.apps.ShopConfig",
-    # 'django_extensions',
     "cloudinary",
     "cloudinary_storage",
     "django.contrib.sitemaps",
@@ -165,7 +165,7 @@ else:
     # Secure cookies for production (Heroku uses HTTPS)
     LANGUAGE_COOKIE_SECURE = not DEBUG
 
-    SECURE_SSL_REDIRECT = True
+
     SESSION_COOKIE_SECURE = True
     SESSION_COOKIE_HTTPONLY = True
     CSRF_COOKIE_SECURE = True
@@ -194,7 +194,7 @@ if DEBUG:
 else:
     # Production on Heroku — Heroku injects DATABASE_URL automatically
     DATABASES = {
-        "default": dj_database_url.config(conn_max_age=0, ssl_require=True)
+        "default": dj_database_url.config(conn_max_age=600, ssl_require=True)
     }
 
 # -----------------------------

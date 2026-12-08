@@ -1,5 +1,7 @@
 # Hearth Shop — Manual Testing
 
+## Testing Scope
+
 Areas tested:
 
 - Navigation
@@ -10,16 +12,44 @@ Areas tested:
 - Checkout flow
 - Contact form validation
 - Responsive layouts
+- Review and rating functionality
 
-**Manual testing completed.**
+**Manual testing completed successfully.**
 
 Results:
 
-All critical user journeys completed successfully.
-Theme filtering verified across all supported languages.
-Language switching verified without data loss.
-Automated tests: 13 passed.
-Manual tests: completed successfully.
+- All critical user journeys completed successfully.
+- Theme filtering verified across all supported languages.
+- Language switching verified without data loss.
+- Automated tests: 22 passed.
+- Manual tests: completed successfully.
+
+## Cross-Browser Testing
+
+The application was manually tested across multiple modern browsers to verify consistent behaviour, layout rendering, navigation, internationalisation, forms, checkout workflow, and responsive design.
+
+Browsers tested:
+
+- Microsoft Edge
+- Google Chrome
+- Brave Browser
+- DuckDuckGo Browser
+
+Areas verified across browsers:
+
+- Navigation and routing
+- Internationalisation and language switching
+- Theme filtering
+- User registration and authentication
+- Product galleries
+- Shopping cart functionality
+- Stripe checkout flow
+- Contact form validation
+- Order history
+- Responsive layouts
+- Review and rating functionality
+
+**Result:** All tested functionality behaved consistently across supported browsers without critical issues.
 
 ## US-01 Audit Existing Application
 
