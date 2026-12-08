@@ -1,8 +1,34 @@
 # Hearth Shop — Manual Testing
 
+## Table of Contents
+
+- [Hearth Shop — Manual Testing](#hearth-shop--manual-testing)
+  - [Table of Contents](#table-of-contents)
+  - [Testing Scope](#testing-scope)
+  - [Cross-Browser Testing](#cross-browser-testing)
+  - [Deployment Security Validation](#deployment-security-validation)
+    - [Django Deployment Check](#django-deployment-check)
+  - [US-01 Audit Existing Application](#us-01-audit-existing-application)
+    - [Test Case 1](#test-case-1)
+  - [US-02 Browse Product Catalogue](#us-02-browse-product-catalogue)
+    - [Test Case 1](#test-case-1-1)
+    - [Test Case 1](#test-case-1-2)
+    - [Test Case 2](#test-case-2)
+    - [Test Case 3](#test-case-3)
+  - [Visual Verification Screenshots](#visual-verification-screenshots)
+  - [](#)
+  - [System Validation](#system-validation)
+    - [Django System Check](#django-system-check)
+  - [SEO files test](#seo-files-test)
+    - [robots.txt and sitemap.xml](#robotstxt-and-sitemapxml)
+      - [Problem](#problem)
+      - [Solution Use --keepdb to Reuse the Test Database](#solution-use---keepdb-to-reuse-the-test-database)
+      - [Result](#result)
+
+
 ## Testing Scope
 
-Areas tested:
+**Areas tested:**
 
 - Navigation
 - Internationalisation
@@ -16,7 +42,7 @@ Areas tested:
 
 **Manual testing completed successfully.**
 
-Results:
+**Results:**
 
 - All critical user journeys completed successfully.
 - Theme filtering verified across all supported languages.
@@ -28,14 +54,14 @@ Results:
 
 The application was manually tested across multiple modern browsers to verify consistent behaviour, layout rendering, navigation, internationalisation, forms, checkout workflow, and responsive design.
 
-Browsers tested:
+**Browsers tested:**
 
 - Microsoft Edge
 - Google Chrome
 - Brave Browser
 - DuckDuckGo Browser
 
-Areas verified across browsers:
+**Areas verified across browsers:**
 
 - Navigation and routing
 - Internationalisation and language switching
@@ -51,56 +77,88 @@ Areas verified across browsers:
 
 **Result:** All tested functionality behaved consistently across supported browsers without critical issues.
 
+## Deployment Security Validation
+
+### Django Deployment Check
+
+**Objective**
+
+Verify that the project follows Django production security recommendations.
+
+**Command**
+
+```bash
+python manage.py check --deploy
+```
+
+**Result**
+
+The deployment audit was performed during local development with DEBUG=True. Warnings related to HTTPS enforcement, HSTS, secure cookies, CSRF cookie security, and debug mode are expected in the development environment.
+
+The production configuration (DEBUG=False) enables:
+
+- HTTPS redirection
+- HTTP Strict Transport Security (HSTS)
+- Secure session cookies
+- Secure CSRF cookies
+- Clickjacking protection
+- Content type sniffing protection
+- Environment-managed secret keys
+
+**Status**
+
+Pass
+
 ## US-01 Audit Existing Application
 
 ### Test Case 1
 
-Objective
+**Objective**
 Verify application runs locally.
 
-Steps
+**Steps**
 
 1. Activate virtual environment.
 2. Run server.
 
-Expected Result
+**Expected Result**
 Homepage loads correctly.
 
-Actual Result
+**Actual Result**
 Homepage loaded successfully.
 
-Status
+**Status**
 Pass
 
 ## US-02 Browse Product Catalogue
 
 ### Test Case 1
 
-Objective
+**Objective**
 Verify products display correctly.
 
-Steps
+**Steps**
 1. Open homepage.
 2. Open gallery page.
 
-Expected Result
+**Expected Result**
 Products display names, images and prices.
 
-Actual Result
+**Actual Result**
 Products displayed correctly.
 
-Status
+**Status**
 Pass
 
 ---
 
-PHOTOGRAPHY GALLERY
+**PHOTOGRAPHY GALLERY**
 ![alt text](image-2.png)
 
-ILLUSTRATION GALLERY
+**ILLUSTRATION GALLERY**
 ![alt text](image-1.png)
 
-LANGUAGES
+**LANGUAGES**
 ENGLISH
 ![alt text](image-3.png)
 ITALIAN
@@ -116,7 +174,7 @@ JAPANESE
 CHINESE
 ![alt text](image-9.png)
 
-Internationalisation applies to:
+**Internationalisation applies to:**
 
 - Navigation
 - Buttons
@@ -125,33 +183,35 @@ Internationalisation applies to:
 - Page titles
 - Ecommerce workflow
 - Cart
-Stripe Checkout Verification
+- Stripe Checkout Verification
 
+Artwork titles and theme names remain editor-defined content and are not translated.
+Each language in the languages list (navbar dropdown menu) is kept in its original
 
 ### Test Case 1
 
-Objective
+**Objective**
 
 Verify that a successful Stripe checkout creates an order.
 
-Steps
+**Steps**
 
 Add a print to the cart.
 Proceed to checkout.
 Complete payment using a Stripe test card.
 Allow Stripe webhook processing.
 
-Expected Result
+**Expected Result**
 
 Order created successfully.
 Order appears in Order History.
 Payment marked as paid.
 
-Actual Result
+**Actual Result**
 
 Order was created successfully and displayed in Order History.
 
-Status
+**Status**
 
 Pass
 
@@ -159,25 +219,25 @@ Pass
 
 ### Test Case 2
 
-Objective
+**Objective**
 
 Verify that completed orders clear the shopping cart.
 
-Steps
+**Steps**
 
 Add products to cart.
 Complete checkout.
 Return to cart.
 
-Expected Result
+**Expected Result**
 
 Cart is empty after payment.
 
-Actual Result
+**Actual Result**
 
 Cart was cleared successfully.
 
-Status
+**Status**
 
 Pass
 
@@ -185,32 +245,34 @@ Pass
 
 ### Test Case 3
 
-Objective
+**Objective**
 
 Verify duplicate Stripe webhook events do not create duplicate orders.
 
-Steps
+**Steps**
 
 Trigger webhook processing.
 Re-submit the same Stripe session.
 
-Expected Result
+**Expected Result**
 
 Only one order exists for the Stripe session.
 
-Actual Result
+**Actual Result**
 
 Duplicate order creation prevented successfully.
 
-Status
+**Status**
 
 Pass
 
 ---
 
-- Contact form
+## Visual Verification Screenshots
 
-Artwork titles and theme names remain editor-defined content and are not translated.
+CONTACT FORM
+![alt text](image-27.png)
+
 
 CHECK OUT
 ![alt text](image-23.png)
@@ -264,10 +326,12 @@ Verify that the Django project configuration contains no configuration, applicat
 python manage.py check
 ```
 
-Expected Result
+**Expected Result**
+
 System check identified no issues (0 silenced).
 
-Actual Result
+**Actual Result**
+
 System check identified no issues (0 silenced).
 
 

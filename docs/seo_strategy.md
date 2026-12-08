@@ -9,3 +9,19 @@
 ## On-Page & Content Strategy
 - **Theme-Based Discovery:** Dedicated themed gallery views (*Nature*, *Animals*, *Architecture*, *Family*, *Abstract*) target high-intent long-tail queries (e.g., *"nature photography prints"*, *"minimalist animal illustration print"*).
 - **Descriptive Metadata:** Each `Print` record maintains unique titles, clean slugs, medium classification (`photo` vs. `illustration`), and descriptive copy to strengthen relevance for medium- and subject-specific searches.
+
+### International SEO
+
+Language-specific URLs are implemented through Django internationalisation.
+
+Each page automatically includes:
+
+- A canonical URL to identify the preferred version of the page.
+- Alternate language (`hreflang`) links for all supported languages.
+- Language-prefixed routes generated through Django's internationalisation system.
+
+These elements help search engines correctly index and serve the most relevant language version of a page to users.
+
+
+**Sitemap.xml available and tested.**
+**Robots.txt available and tested.**
